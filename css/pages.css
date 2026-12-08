@@ -280,10 +280,9 @@ body[data-page="404"] .error-message { color: var(--ink-2); }
 body[data-page="404"] .home-link { background: var(--ink); color: var(--yellow); }
 
 /* ============================================================
-   Back-office tools built on CSS variables: mondial26, guttis-sender
-   The dark palettes are swapped for paper and ink.
+   Back-office tool built on CSS variables: guttis-sender
+   The dark palette is swapped for paper and ink.
    ============================================================ */
-body[data-page="mondial26"],
 body[data-page="guttis-sender"] {
   --bg: var(--paper);
   --surface: var(--white);
@@ -303,56 +302,20 @@ body[data-page="guttis-sender"] {
   background: var(--paper);
   padding-top: 8px;
 }
-body[data-page="mondial26"] { padding: 32px 24px 24px; }
-body[data-page="mondial26"] .page-header,
-body[data-page="mondial26"] .card,
-body[data-page="mondial26"] .preview-container,
+
 body[data-page="guttis-sender"] .order-card,
 body[data-page="guttis-sender"] .modal {
   border: var(--bw) solid var(--ink); border-radius: 0; box-shadow: var(--sh);
 }
-body[data-page="mondial26"] .page-header { background: var(--yellow); }
-body[data-page="mondial26"] .page-title,
-body[data-page="guttis-sender"] .modal h2 { font-family: var(--font-display); font-weight: 900; color: var(--ink); }
-body[data-page="mondial26"] .page-sub { color: var(--ink-2); }
-body[data-page="mondial26"] .card-header { border-bottom: var(--bw) solid var(--ink); }
-body[data-page="mondial26"] .logo-img { background: var(--white); border-radius: 0; border: var(--bw) solid var(--ink); }
-body[data-page="mondial26"] #countdown-display { background: var(--ink); border-radius: 0; }
-body[data-page="mondial26"] #countdown-display .countdown-box { background: var(--ink-2); border-color: var(--yellow); border-radius: 0; }
-body[data-page="mondial26"] #countdown-display .countdown-value { color: var(--yellow); }
-body[data-page="mondial26"] #countdown-display .countdown-label,
-body[data-page="mondial26"] #countdown-display .countdown-sep { color: #b9b5aa; }
-body[data-page="mondial26"] .toggle-switch input:checked + .toggle-slider { background: var(--green); border-color: var(--ink); }
-body[data-page="mondial26"] .toggle-slider::before { background: var(--ink); }
-body[data-page="mondial26"] .progress-bar-fill { background: var(--ink); }
-body[data-page="mondial26"] .match-item.has-shirts { border-color: var(--green); box-shadow: inset -6px 0 0 var(--green); }
-body[data-page="mondial26"] .match-item.is-live { border-color: var(--red); box-shadow: inset -6px 0 0 var(--red); }
-body[data-page="mondial26"] .match-header:hover { background: #fffbe0; }
-body[data-page="mondial26"] .img-preview-wrap img { filter: none; }
-body[data-page="mondial26"] #pm-modal { border: var(--bw) solid var(--ink); border-radius: 0; box-shadow: var(--sh-lg); }
-body[data-page="mondial26"] #pm-overlay { background: rgba(11, 11, 12, .6); }
-body[data-page="mondial26"] .pm-product:hover { border-color: var(--ink); box-shadow: var(--sh-sm); }
-body[data-page="mondial26"] .match-shirt-dot { background: var(--paper-2); border: 1.5px solid var(--ink); }
 
-body[data-page="mondial26"] input[type="text"],
-body[data-page="mondial26"] input[type="datetime-local"],
-body[data-page="mondial26"] textarea,
-body[data-page="mondial26"] select,
-body[data-page="mondial26"] .matches-search,
-body[data-page="mondial26"] .pm-search,
+body[data-page="guttis-sender"] .modal h2 { font-family: var(--font-display); font-weight: 900; color: var(--ink); }
+
 body[data-page="guttis-sender"] .search-box input,
 body[data-page="guttis-sender"] .field input {
   background: var(--white); border: var(--bw) solid var(--ink); border-radius: 0; color: var(--ink);
 }
-body[data-page="mondial26"] input:focus,
-body[data-page="mondial26"] textarea:focus,
-body[data-page="mondial26"] select:focus,
 body[data-page="guttis-sender"] .search-box input:focus,
 body[data-page="guttis-sender"] .field input:focus { border-color: var(--ink); box-shadow: var(--sh-sm); background: #fffbe0; }
-
-body[data-page="mondial26"] .refresh-btn,
-body[data-page="mondial26"] .pick-btn,
-body[data-page="mondial26"] .pm-close,
 body[data-page="guttis-sender"] .refresh-btn,
 body[data-page="guttis-sender"] .filter-btn,
 body[data-page="guttis-sender"] .card-expand-btn,
@@ -362,9 +325,7 @@ body[data-page="guttis-sender"] .btn-cancel {
 }
 body[data-page="guttis-sender"] .filter-btn.active,
 body[data-page="guttis-sender"] .filter-btn:hover,
-body[data-page="guttis-sender"] .refresh-btn:hover,
-body[data-page="mondial26"] .refresh-btn:hover,
-body[data-page="mondial26"] .pick-btn:hover { background: var(--yellow); color: var(--ink); border-color: var(--ink); }
+body[data-page="guttis-sender"] .refresh-btn:hover { background: var(--yellow); color: var(--ink); border-color: var(--ink); }
 body[data-page="guttis-sender"] .send-btn,
 body[data-page="guttis-sender"] .btn-send-now {
   background: var(--ink); color: var(--yellow); border: var(--bw) solid var(--ink); border-radius: 0;
@@ -399,13 +360,9 @@ body[data-page="guttis-sender"] .radio-opt label { background: var(--white); bor
 body[data-page="guttis-sender"] .radio-opt input[type=radio]:checked + label { background: var(--yellow); color: var(--ink); border-color: var(--ink); }
 body[data-page="guttis-sender"] .modal-overlay { background: rgba(11, 11, 12, .6); }
 body[data-page="guttis-sender"] .spinner { border-color: var(--paper-2); border-top-color: var(--ink); }
-body[data-page="mondial26"] #toast,
-body[data-page="mondial26"] .save-indicator,
 body[data-page="guttis-sender"] .toast { background: var(--white); border: var(--bw) solid var(--ink); border-radius: 0; box-shadow: var(--sh-sm); }
-body[data-page="guttis-sender"] .toast.success,
-body[data-page="mondial26"] #toast.success { background: #dcf3e4; color: #0d5a2e; border-color: var(--ink); }
-body[data-page="guttis-sender"] .toast.error,
-body[data-page="mondial26"] #toast.error { background: #ffe3e0; color: #b3160b; border-color: var(--ink); }
+body[data-page="guttis-sender"] .toast.success { background: #dcf3e4; color: #0d5a2e; border-color: var(--ink); }
+body[data-page="guttis-sender"] .toast.error { background: #ffe3e0; color: #b3160b; border-color: var(--ink); }
 
 /* ---------- Print: invoices print clean, black on white ---------- */
 @media print {
