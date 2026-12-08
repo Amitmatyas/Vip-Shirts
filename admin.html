@@ -1845,6 +1845,8 @@ const db = firebase.firestore();
 // את ערוץ התקשורת המהיר ביותר הזמין (WebChannel/long-polling) במקום
 // לבצע רצף בדיקות שעלול לגרום לעיכוב של מספר שניות ברשתות/פרוקסי מסוימים.
 db.settings({ experimentalAutoDetectLongPolling: true, merge: true });
+// Local cache: repeat visits paint instantly from IndexedDB while the server refresh runs in the background.
+db.enablePersistence({ synchronizeTabs: true }).catch(() => {});
 
 // ===================================================================
 // ===== fetchSettingsMain: מונע קריאות כפולות למסמך ההגדרות =====
@@ -2058,7 +2060,8 @@ async function onSuccessfulLogin() {
         // אם הטעינה כבר התחילה (כמעט תמיד המצב, כי היא יוצאת לדרך
         // מרגע כניסה לעמוד) - פשוט ממתינים לה שתסתיים. אם מסיבה כלשהי
         // עוד לא התחילה, הקריאה הזו תתחיל אותה עכשיו.
-        await startPreload();
+        await startCriticalPreload();
+        startPreload();            // small settings continue in the background
         scheduleHeavyPrefetch();
 
         setupImageUpload('product-image-file','product-image-preview','product-upload-status','product-image-url','product-image-upload');
@@ -2545,12 +2548,33 @@ function showSkeletonProducts(containerId, count = 6) {
 // ============================================
 // PRODUCTS - LOAD ALL
 // ============================================
-async function loadAllProducts(searchTerm = '') {
-    const allProductsGrid = document.getElementById('all-products-grid');
-    showSkeletonProducts('all-products-grid', 6);
+const _adminImg = (u, w) => (u && /^https?:\/\//i.test(u) && u.indexOf('https://wsrv.nl/') !== 0)
+    ? 'https://wsrv.nl/?url=' + encodeURIComponent(u) + '&w=' + w + '&output=webp&q=75&we' : u;
 
-    const productsSnapshot = await db.collection('soccer_shirts').get();
-    products = productsSnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+async function loadAllProducts(searchTerm = '') {
+    const ref = db.collection('soccer_shirts');
+    const toList = snap => snap.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+    // First load: show cached products immediately and refresh from the server in the background.
+    if (!products.length && !searchTerm) {
+        showSkeletonProducts('all-products-grid', 6);
+        try {
+            const cached = await ref.get({ source: 'cache' });
+            if (!cached.empty) {
+                products = toList(cached);
+                renderAllProducts(searchTerm);
+                ref.get().then(snap => { products = toList(snap); renderAllProducts(searchTerm); }).catch(() => {});
+                return;
+            }
+        } catch (e) { /* no cache yet */ }
+    } else {
+        showSkeletonProducts('all-products-grid', 6);
+    }
+    products = toList(await ref.get());
+    renderAllProducts(searchTerm);
+}
+
+function renderAllProducts(searchTerm = '') {
+    const allProductsGrid = document.getElementById('all-products-grid');
 
     let filteredProducts = products;
     if (searchTerm) {
@@ -2592,13 +2616,13 @@ async function loadAllProducts(searchTerm = '') {
 
         productCard.innerHTML = `
             ${saleBadge}
-            <img src="${product.image}" alt="${product.name}" loading="lazy">
+            <img src="${_adminImg(product.image, 320)}" data-orig="${product.image}" alt="${product.name}" loading="lazy" decoding="async" onerror="if(this.dataset.orig&&this.src!==this.dataset.orig){this.src=this.dataset.orig}">
             <div>${catBadges || '<span style="color:#999;font-size:0.9em;">ללא קטגוריה</span>'}</div>
             <h3>${product.name}</h3>
             ${priceHTML}
             <div class="product-card-actions">
-                <button class="btn btn-dar€k btn-edit-product-main" data-product-id="${product.id}">ערוך</button>
-                <button class="btn btn-danger btn-delete-product-main" data-product-id="${product.id}">מחק</button>€
+                <button class="btn btn-dark btn-edit-product-main" data-product-id="${product.id}">ערוך</button>
+                <button class="btn btn-danger btn-delete-product-main" data-product-id="${product.id}">מחק</button>
                 <button class="btn btn-success btn-copy-link-main" data-product-id="${product.id}" title="בנה קישור">🔗</button>
             </div>
         `;
