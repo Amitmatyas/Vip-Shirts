@@ -413,10 +413,10 @@ if (o.orderNotes && o.orderNotes !== "אין הערות" && o.orderNotes !== "ל
             document.getElementById('inv-shipping').textContent =
                 shipping === 0 ? 'חינם' : fmt(shipping);
 
-            if (o.appliedCoupon) {
+            const discount = o.discountAmount != null ? o.discountAmount : (o.subtotal || 0) + shipping - (o.totalAmount || 0);
+            if (o.appliedCoupon || discount > 0.005) {
                 document.getElementById('inv-coupon-row').style.display = 'flex';
-                document.getElementById('inv-coupon-code').textContent = o.appliedCoupon;
-                const discount = (o.subtotal || 0) + shipping - (o.totalAmount || 0);
+                document.getElementById('inv-coupon-code').parentNode.textContent = o.appliedCoupon ? 'קופון (' + o.appliedCoupon + ')' : 'הנחה';
                 document.getElementById('inv-coupon-val').textContent = '−' + fmt(discount);
             }
 
