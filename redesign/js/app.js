@@ -62,7 +62,7 @@ let cart = [];
         // Every <img> keeps the original in data-orig and falls back to it if the CDN fails.
         const IMG_PROXY = 'https://wsrv.nl/';
         function imgUrl(u, w) {
-            if (!u || !/^https?:\/\//i.test(u) || u.indexOf(IMG_PROXY) === 0) return u;
+            if (!u || !/^https?:\/\//i.test(u) || u.indexOf(IMG_PROXY) === 0 || (window.VIPDB_URL && u.indexOf(window.VIPDB_URL) === 0)) return u; // wsrv.nl cannot resolve the NAS (ts.net) address
             return IMG_PROXY + '?url=' + encodeURIComponent(u) + '&w=' + w + '&output=webp&q=78&we';
         }
         function preloadImage(url) {

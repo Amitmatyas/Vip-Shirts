@@ -6,8 +6,7 @@
 <title>הגדרות ספירה לאחור – VIP Shirts</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
-<script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-firestore-compat.js"></script>
+<script src="/js/vipdb.js"></script>
 <style>
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 :root {
@@ -808,7 +807,7 @@ async function uploadBg(file) {
   const iv = setInterval(() => { fp = Math.min(fp + Math.random()*12, 85); fill.style.width = fp+'%'; }, 200);
   const fd = new FormData(); fd.append('image', file);
   try {
-    const res = await fetch(`https://api.imgbb.com/1/upload?key=${IMGBB_API_KEY}`, { method:'POST', body:fd });
+    const res = await fetch(window.VIPDB_URL + "/api/upload", { method:'POST', body:fd });
     const json = await res.json();
     clearInterval(iv);
     if (json.success) {
