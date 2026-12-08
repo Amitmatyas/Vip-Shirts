@@ -4994,6 +4994,7 @@ function giftCardStatusLabel(status) {
     switch (status) {
         case 'redeemed': return '<span style="color:#999;font-weight:700;">' + ico('dot') + ' נוצל במלואו</span>';
         case 'partially_used': return '<span style="color:#d4a000;font-weight:700;">' + ico('dot') + ' נוצל חלקית</span>';
+        case 'pending_payment': return '<span style="color:#b45309;font-weight:700;">' + ico('alert') + ' ממתין לאישור תשלום</span>';
         default: return '<span style="color:#27ae60;font-weight:700;">' + ico('dot') + ' פעיל</span>';
     }
 }
@@ -5018,7 +5019,7 @@ async function fetchGiftCards(searchTerm = '') {
         cards.forEach(c => {
             if (c.status === 'redeemed') redeemedCount++;
             else if (c.status === 'partially_used') partialCount++;
-            else activeCount++;
+            else if (c.status !== 'pending_payment') activeCount++;
             totalBalance += (c.remainingAmount || 0);
         });
         document.getElementById('gc-stat-active').textContent = activeCount;
@@ -5066,6 +5067,7 @@ async function fetchGiftCards(searchTerm = '') {
                         <p><strong>מקבל:</strong> ${card.recipientName||''} (${card.recipientEmail||''})</p>
                         <p><strong>אופן מסירה:</strong> ${card.deliveryMethod === 'email' ? 'מייל' : 'קישור ישיר'}</p>
                         <p><strong>נוצר בתאריך:</strong> ${createdDate}</p>
+                        ${card.status === 'pending_payment' ? `<div class="om-pay-check om-pay-bad"><strong>${ico('alert')} השובר לא פעיל: התשלום עליו לא אומת מול PayPal.</strong><ul>${((card.payment && card.payment.problems) || []).map(p => `<li>${String(p).replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";")}</li>`).join('')}</ul><span>בדקו ב-PayPal שהכסף נכנס, ואז לחצו "אשר שובר".</span></div>` : ''}
                         ${(card.redemptions && card.redemptions.length > 0) ? `
                             <div style="margin-top:8px;background:#f8f9fa;border-radius:6px;padding:8px 12px;font-size:0.88em;">
                                 <strong>היסטוריית מימוש:</strong>
@@ -5074,6 +5076,7 @@ async function fetchGiftCards(searchTerm = '') {
                         ` : ''}
                     </div>
                     <div style="display:flex;flex-direction:column;gap:8px;min-width:160px;">
+                        ${card.status === 'pending_payment' ? `<button class="btn btn-success btn-approve-giftcard" data-id="${card.id}">${ico('check')} אשר שובר</button>` : ''}
                         <button class="btn btn-dark btn-edit-giftcard" data-id="${card.id}">ערוך</button>
                         <button class="btn btn-secondary btn-copy-gift-link" data-link="${giftLink}">קישור שובר</button>
                         <button class="btn btn-secondary btn-copy-gift-invoice" data-link="${invoiceLink}">קישור קבלה</button>
@@ -5088,6 +5091,16 @@ async function fetchGiftCards(searchTerm = '') {
             btn.addEventListener('click', () => {
                 const card = cards.find(c => c.id === btn.dataset.id);
                 openEditGiftCardModal(btn.dataset.id, card);
+            });
+        });
+        document.querySelectorAll('.btn-approve-giftcard').forEach(btn => {
+            btn.addEventListener('click', async () => {
+                if (!confirm('לאשר את השובר? רק אחרי שבדקתם ב-PayPal שהכסף נכנס.')) return;
+                btn.disabled = true;
+                try {
+                    await db.collection('GiftCards').doc(btn.dataset.id).update({ status: 'active', 'payment.approvedByAdmin': firebase.firestore.FieldValue.serverTimestamp() });
+                    fetchGiftCards(searchTerm);
+                } catch (e) { btn.disabled = false; alert('שגיאה באישור השובר: ' + e.message); }
             });
         });
         document.querySelectorAll('.btn-delete-giftcard').forEach(btn => {
@@ -5134,6 +5147,7 @@ function openEditGiftCardModal(id, card) {
                     <option value="active" ${card.status === 'active' ? 'selected' : ''}>פעיל</option>
                     <option value="partially_used" ${card.status === 'partially_used' ? 'selected' : ''}>נוצל חלקית</option>
                     <option value="redeemed" ${card.status === 'redeemed' ? 'selected' : ''}>נוצל במלואו</option>
+                    <option value="pending_payment" ${card.status === 'pending_payment' ? 'selected' : ''}>ממתין לאישור תשלום</option>
                 </select>
             </div>
 

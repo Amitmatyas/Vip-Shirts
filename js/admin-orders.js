@@ -40,7 +40,10 @@ const PAYMENTS = {
     admin_manual: 'ידנית', free_order: 'ללא תשלום', test_order: 'בדיקה',
 };
 const statusOf = (o) => (o.fulfillment && STATUSES[o.fulfillment]) ? o.fulfillment : (o.completed ? 'completed' : 'new');
-const isPaid = (o) => o.paid != null ? !!o.paid : ['paypal', 'free_order'].includes(o.paymentType);
+// An order from the site counts as paid only if the server verified the payment with PayPal (o.payment);
+// the admin's own "paid" switch (o.paid) always wins.
+const isPaid = (o) => o.paid != null ? !!o.paid : o.payment ? !!o.payment.verified : ['paypal', 'free_order'].includes(o.paymentType);
+const unverified = (o) => o.paid == null && o.payment && !o.payment.verified;
 const counts = (o) => statusOf(o) !== 'cancelled' && o.paymentType !== 'test_order';
 const itemsOf = (o) => Array.isArray(o.items) ? o.items : [];
 const productById = (id) => (products || []).find((p) => p.id === id);
@@ -135,7 +138,7 @@ function rowHtml(o) {
         <div class="om-c-id"><strong>#${shortId(o.id)}</strong><span>${fmtDate(toDate(o.orderDate))}</span></div>
         <div class="om-c-cust"><strong>${esc(o.customerName || 'ללא שם')}</strong><span dir="ltr">${esc(o.customerPhone || o.customerEmail || '')}</span></div>
         <div class="om-c-items"><div class="om-thumbs">${thumbs}</div><div class="om-items-text"><span>${names || '—'}</span><small>${qty} יח׳${o.orderNotes ? ` · ${ico('note')} הערה` : ''}${o.adminStatus ? ` · ${ico('lock')} פנימי` : ''}</small></div></div>
-        <div class="om-c-total"><strong>${money(o.totalAmount)}</strong><span class="om-pay ${isPaid(o) ? '' : 'om-unpaid'}">${esc(pay)}${isPaid(o) ? '' : ' · לא שולם'}</span></div>
+        <div class="om-c-total"><strong>${money(o.totalAmount)}</strong><span class="om-pay ${isPaid(o) ? '' : 'om-unpaid'}">${esc(pay)}${isPaid(o) ? (o.payment?.verified ? ` · ${ico('check')} אומת` : '') : unverified(o) ? ` · ${ico('alert')} תשלום לא אומת` : ' · לא שולם'}</span></div>
         <div class="om-c-status om-stop">
             <select class="om-status-select om-badge-${st}" aria-label="סטטוס">${Object.entries(STATUSES).map(([k, v]) => `<option value="${k}" ${k === st ? 'selected' : ''}>${v}</option>`).join('')}</select>
         </div>
@@ -420,6 +423,9 @@ function drawEditor() {
             ${d.giftCardUsed ? `<p class="om-muted">שובר מתנה ${esc(d.giftCardUsed.code)} נוצל בהזמנה: ${money(d.giftCardUsed.amountUsed)}</p>` : ''}
             ${num(d.pointsUsed) ? `<p class="om-muted">נוצלו ${num(d.pointsUsed)} נקודות מועדון</p>` : ''}
             ${d.paypalOrderId ? `<p class="om-muted">מזהה PayPal: <span dir="ltr">${esc(d.paypalOrderId)}</span></p>` : ''}
+            ${d.payment ? (d.payment.verified
+                ? `<p class="om-pay-check om-pay-ok">${ico('check')} התשלום אומת מול PayPal: ${money(d.payment.paid || 0)} (לפי המחירים באתר: ${money(d.payment.due)})</p>`
+                : `<div class="om-pay-check om-pay-bad"><strong>${ico('alert')} התשלום לא אומת. לפני משלוח, בדקו ב-PayPal שהכסף נכנס.</strong><ul>${(d.payment.problems || []).map((p) => `<li>${esc(p)}</li>`).join('')}</ul><span>לפי המחירים באתר ההזמנה עולה ${money(d.payment.due)}. אחרי בדיקה, סמנו "שולם".</span></div>`) : ''}
             <div class="om-totals" id="om-totals"></div>
         </section>
 

@@ -519,3 +519,10 @@ body.om-locked { overflow: hidden; }
 .close-button { display: grid !important; place-items: center; }
 .close-button .ico { width: 18px; height: 18px; }
 .om-icon-danger { color: var(--red); }
+
+/* Payment check from the server (payments.mjs on the NAS) */
+.om-pay-check { margin: 10px 0 0; padding: 10px 12px; border-radius: 10px; font-size: .86rem; line-height: 1.5; }
+.om-pay-check .ico { vertical-align: -2px; }
+.om-pay-ok { background: var(--green-soft); color: var(--green); }
+.om-pay-bad { background: #fff4e5; color: #8a4b00; border: 1.5px solid #f3c47a; }
+.om-pay-bad ul { margin: 6px 18px 6px 0; padding: 0; }

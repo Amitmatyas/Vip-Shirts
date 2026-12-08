@@ -846,6 +846,7 @@ function addGiftCardToCart() {
             if (snapshot.empty) return null;
             const doc = snapshot.docs[0];
             const gift = { id: doc.id, ...doc.data() };
+            if (gift.status === 'pending_payment') return { error: 'השובר ממתין לאישור התשלום. נסו שוב בעוד קצת זמן.' };
             if (gift.status === 'redeemed' || gift.remainingAmount <= 0) return { error: 'שובר זה נוצל במלואו' };
             return gift;
         }
@@ -1787,8 +1788,7 @@ function calculateShipping() {
             if (!appliedCoupon) return 0;
             let discount = 0;
             if (appliedCoupon.Type === 'free_shipping') {
-                discount = shippingCost;
-                shippingCost = 0;
+                discount = shippingCost; // shown as a discount line; shipping stays in the sum so it is taken off once
             } else if (appliedCoupon.Type === 'fixed_discount') {
                 discount = Math.min(appliedCoupon.Value, subtotal);
             } else if (appliedCoupon.Type === 'percentage_discount') {
