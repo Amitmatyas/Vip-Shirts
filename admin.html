@@ -5231,7 +5231,7 @@ async function openEditMailingModal(mailingId) {
 }
 
 // ===== שליחת הודעת דיוור =====
-const SITE_BASE_URL = 'https://vipshirts.ftp.sh';
+const SITE_BASE_URL = 'https://vipshirts.pages.dev'; // the live store (vipshirts.ftp.sh no longer exists)
 const MAILING_EMAILJS_PUBLIC_KEY = 'E4AqisF7OUebNLzVB';
 const MAILING_EMAILJS_SERVICE_ID = 'service_av4ta2b';
 const MAILING_EMAILJS_TEMPLATE_ID = 'VIPDIVOR';
@@ -5490,17 +5490,33 @@ document.getElementById('send-mailing-btn').addEventListener('click', async () =
     feedback.textContent = 'שולח הודעה...';
 
     try {
-        const templateParams = {
-            to_email: emails.join(','),
-            subject: subject,
-            message_html: bodyHtml,
-            logo_url: 'https://vipshirts.ftp.sh/logo.png',
-            unsubscribe_link: 'https://vipshirts.ftp.sh/canceldivor.html'
-        };
-        await emailjs.send(MAILING_EMAILJS_SERVICE_ID, MAILING_EMAILJS_TEMPLATE_ID, templateParams);
+        // One email per recipient, so nobody sees the other addresses, each with their own unsubscribe link.
+        const idByEmail = {};
+        allMailingSubscribers.forEach(sub => { if (sub.email) idByEmail[sub.email.toLowerCase()] = sub.id; });
+        const failed = [];
+        for (let i = 0; i < emails.length; i++) {
+            const email = emails[i];
+            const id = idByEmail[email.toLowerCase()];
+            feedback.textContent = `שולח ${i + 1} מתוך ${emails.length}...`;
+            try {
+                await emailjs.send(MAILING_EMAILJS_SERVICE_ID, MAILING_EMAILJS_TEMPLATE_ID, {
+                    to_email: email,
+                    subject: subject,
+                    message_html: bodyHtml,
+                    logo_url: `${SITE_BASE_URL}/logo.png`,
+                    unsubscribe_link: id ? `${SITE_BASE_URL}/canceldivor?id=${encodeURIComponent(id)}` : `${SITE_BASE_URL}/canceldivor`
+                });
+            } catch (err) {
+                console.error('Mailing send failed for', email, err);
+                failed.push(email);
+            }
+        }
+        if (failed.length === emails.length) throw new Error('all sends failed');
 
-        feedback.style.color = '#28a745';
-        feedback.textContent = `✓ ההודעה נשלחה בהצלחה ל-${emails.length} נמענים!`;
+        feedback.style.color = failed.length ? '#e67e22' : '#28a745';
+        feedback.textContent = failed.length
+            ? `נשלח ל-${emails.length - failed.length} מתוך ${emails.length}. לא נשלח ל: ${failed.join(', ')}`
+            : `✓ ההודעה נשלחה בהצלחה ל-${emails.length} נמענים!`;
         sendBtn.disabled = false;
         sendBtn.textContent = 'שלח הודעה';
 

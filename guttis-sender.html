@@ -323,7 +323,7 @@ function buildCard(o) {
     const total     = '₪' + (parseFloat(o.totalAmount) || 0).toLocaleString('he-IL');
     const shipping  = parseFloat(o.shippingCost) || 0;
     const subtotal  = parseFloat(o.subtotal) || 0;
-    const invoiceURL = `https://vipshirts.ftp.sh/guttis-invoice#${o.id}`;
+    const invoiceURL = `https://vipshirts.pages.dev/guttis-invoice#${o.id}`;
 
     // items rows for expanded view
     const itemsRows = items.map(item => {
@@ -459,7 +459,7 @@ async function confirmSend() {
             ? o.orderDate.toDate().toLocaleString('he-IL', { year:'numeric', month:'long', day:'numeric', hour:'2-digit', minute:'2-digit' })
             : new Date().toLocaleString('he-IL');
 
-        const invoiceURL = `https://vipshirts.ftp.sh/guttis-invoice#${o.id}`;
+        const invoiceURL = `https://vipshirts.pages.dev/guttis-invoice#${o.id}`;
 
         const params = {
             to_email:        toEmail,
