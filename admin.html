@@ -2545,7 +2545,7 @@ function showSkeletonProducts(containerId, count = 6) {
 // ============================================
 // PRODUCTS - LOAD ALL
 // ============================================
-const _adminImg = (u, w) => (u && /^https?:\/\//i.test(u) && u.indexOf('https://wsrv.nl/') !== 0)
+const _adminImg = (u, w) => (u && /^https?:\/\//i.test(u) && u.indexOf('https://wsrv.nl/') !== 0 && !(window.VIPDB_URL && u.indexOf(window.VIPDB_URL) === 0))
     ? 'https://wsrv.nl/?url=' + encodeURIComponent(u) + '&w=' + w + '&output=webp&q=75&we' : u;
 
 async function loadAllProducts(searchTerm = '') {
