@@ -290,8 +290,9 @@
     </style>
     <link rel="stylesheet" href="css/icons.css">
     <script src="js/icons.js"></script>
+    <link rel="stylesheet" href="css/pages.css">
 </head>
-<body>
+<body data-page="guttis-invoice">
 
 <div class="container">
 
@@ -316,7 +317,7 @@
             <div class="logos-wrapper">
                 <!-- לוגו שמאל – גוטיס -->
                 <div class="logo-left">
-                    <img src="https://i.ibb.co/6cNLFzfQ/image-psd.png" alt="גוטיס חקלאות והשקיה">
+                    <span class="guttis-wordmark">גוטיס<small>חקלאות והשקיה</small></span>
                 </div>
                 <div class="logo-divider"></div>
                 <!-- לוגו ימין – VIP Shirts -->
@@ -396,15 +397,7 @@
 
 <script src="js/vipdb.js"></script>
 <script>
-    const firebaseConfig = {
-        apiKey: "AIzaSyDLHENaXTeorjL87sExB1EJrH7mrEnNYOA",
-        authDomain: "timetable-titus.firebaseapp.com",
-        projectId: "timetable-titus",
-        storageBucket: "timetable-titus.firebasestorage.app",
-        messagingSenderId: "199146911555",
-        appId: "1:199146911155:web:5d9436d716dfc6de7361f6"
-    };
-    firebase.initializeApp(firebaseConfig);
+    firebase.initializeApp(); // data lives on the NAS (js/vipdb.js)
     const db = firebase.firestore();
 
     function fmt(n) { return '₪' + (parseFloat(n) || 0).toFixed(2); }

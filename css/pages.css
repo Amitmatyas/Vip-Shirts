@@ -1,0 +1,420 @@
+/* ============================================================
+   VIP Shirts – "Matchday" skin for every page besides the store and the admin.
+   Same language as css/design.css: paper, ink, yellow, thick borders, hard shadows,
+   no rounded corners, no gradients. Loaded after each page's own <style>, so it
+   only restyles; class names and scripts stay as they were.
+   Pages opt in with <body data-page="...">.
+   ============================================================ */
+@import url('https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&family=Rubik:wght@700;800;900&display=swap');
+
+:root {
+  --paper: #f1eee6;
+  --paper-2: #e7e3d8;
+  --ink: #0b0b0c;
+  --ink-2: #1b1b1e;
+  --yellow: #ffd60a;
+  --red: #ff3d2e;
+  --blue: #2457ff;
+  --green: #1f9d55;
+  --white: #fff;
+  --muted: #6d6a62;
+  --bw: 2.5px;
+  --sh: 6px 6px 0 var(--ink);
+  --sh-sm: 4px 4px 0 var(--ink);
+  --sh-lg: 10px 10px 0 var(--ink);
+  --font-display: 'Rubik', 'Heebo', Arial, sans-serif;
+  --ease: cubic-bezier(.2, .8, .2, 1);
+
+  /* the old per-page variables, pointed at the new palette */
+  --primary-color: var(--ink);
+  --bg-color: var(--paper);
+  --border-color: var(--ink);
+  --text-main: var(--ink);
+  --text-muted: var(--muted);
+  --text-color: var(--ink);
+  --accent-color: var(--red);
+  --success: var(--green);
+}
+
+body[data-page] {
+  font-family: 'Heebo', Arial, sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+body[data-page]::before { /* the yellow matchday stripe on top of every page */
+  content: ""; position: fixed; top: 0; left: 0; right: 0; height: 8px; z-index: 50;
+  background: var(--yellow); border-bottom: var(--bw) solid var(--ink); pointer-events: none;
+}
+body[data-page] ::selection { background: var(--yellow); color: var(--ink); }
+body[data-page] :focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+body[data-page] h1, body[data-page] h2 { font-family: var(--font-display); letter-spacing: -.02em; }
+
+/* ---------- The main sheet (card / container) ---------- */
+body[data-page] .container,
+body[data-page] .card,
+body[data-page] .message-box {
+  background: var(--white);
+  border: var(--bw) solid var(--ink);
+  border-radius: 0;
+  box-shadow: var(--sh-lg);
+}
+
+/* ---------- Buttons ---------- */
+body[data-page] .btn,
+body[data-page] .btn-primary,
+body[data-page] .invoice-btn,
+body[data-page] .cta-btn,
+body[data-page] .home-link {
+  font-family: var(--font-display); font-weight: 800; line-height: 1.1;
+  background: var(--ink); color: var(--yellow);
+  border: var(--bw) solid var(--ink); border-radius: 0;
+  box-shadow: var(--sh-sm); opacity: 1;
+  transition: transform .2s var(--ease), box-shadow .2s var(--ease), background .2s;
+}
+body[data-page] .btn:hover,
+body[data-page] .btn-primary:hover,
+body[data-page] .invoice-btn:hover,
+body[data-page] .cta-btn:hover,
+body[data-page] .home-link:hover {
+  transform: translate(-2px, -2px); box-shadow: var(--sh); opacity: 1; text-decoration: none;
+}
+body[data-page] .btn:active,
+body[data-page] .btn-primary:active,
+body[data-page] .cta-btn:active { transform: translate(2px, 2px); box-shadow: 0 0 0 var(--ink); }
+body[data-page] .btn-copy,
+body[data-page] .btn-secondary { background: var(--white); color: var(--ink); }
+body[data-page] .btn-danger { background: var(--red); color: var(--white); }
+body[data-page] .btn-danger:hover { background: var(--red); }
+body[data-page] .btn:disabled,
+body[data-page] .btn-primary:disabled { background: var(--paper-2); color: var(--muted); box-shadow: none; transform: none; cursor: not-allowed; }
+
+/* ---------- Forms ---------- */
+body[data-page] .form-group label { font-weight: 700; color: var(--ink); }
+body[data-page] .form-group input,
+body[data-page] .form-group select,
+body[data-page] .form-group textarea {
+  background: var(--white); color: var(--ink);
+  border: var(--bw) solid var(--ink); border-radius: 0; box-shadow: none;
+}
+body[data-page] .form-group input:focus,
+body[data-page] .form-group select:focus,
+body[data-page] .form-group textarea:focus {
+  outline: none; border-color: var(--ink); box-shadow: var(--sh-sm); background: #fffbe0;
+}
+
+/* ---------- Messages ---------- */
+body[data-page] .message { border: var(--bw) solid var(--ink); border-radius: 0; font-weight: 700; }
+body[data-page] .message.error,
+body[data-page] .error.message { background: #ffe3e0; color: #b3160b; }
+body[data-page] .message.success,
+body[data-page] .success.message { background: #e2f6e9; color: #136c39; }
+body[data-page] .message.loading { background: var(--yellow); color: var(--ink); }
+
+/* ---------- Shared invoice / account building blocks ---------- */
+body[data-page] .section-title {
+  display: inline-block; font-family: var(--font-display); font-weight: 800; font-size: .75rem;
+  letter-spacing: 1px; color: var(--ink); background: var(--yellow); padding: 3px 9px; margin-bottom: 12px;
+}
+body[data-page] .info-block,
+body[data-page] .stat-card,
+body[data-page] .subscriber-info,
+body[data-page] .how-to-use {
+  background: var(--paper); border: var(--bw) solid var(--ink); border-radius: 0; box-shadow: none;
+}
+body[data-page] .info-block.recipient-block { border-right: 8px solid var(--red); }
+body[data-page] .stat-value { font-family: var(--font-display); color: var(--ink); }
+body[data-page] .freebie-tag,
+body[data-page] .tag { border-radius: 0; border: 1.5px solid var(--ink); }
+body[data-page] .freebie-tag,
+body[data-page] .tag-success { background: #d9f5e3; color: #0d5a2e; }
+body[data-page] .tag-pending { background: var(--yellow); color: var(--ink); }
+body[data-page] .coupon-row,
+body[data-page] .totals-row.coupon { color: var(--green); }
+body[data-page] .totals-row { border-bottom-color: var(--paper-2); }
+body[data-page] .totals-row.total-final,
+body[data-page] .totals-row.final {
+  font-family: var(--font-display); font-weight: 900; border-top: var(--bw) solid var(--ink);
+}
+
+/* tables (invoices) */
+body[data-page] table { border: var(--bw) solid var(--ink); }
+body[data-page] thead tr { background: var(--ink); color: var(--yellow); }
+body[data-page] thead th { border-radius: 0 !important; font-family: var(--font-display); font-weight: 800; }
+body[data-page] tbody tr { border-bottom: 1.5px solid var(--paper-2); }
+body[data-page] tbody tr:nth-child(even) { background: #faf8f3; }
+
+/* ============================================================
+   Invoices: invoice, gift-invoice, guttis-invoice
+   ============================================================ */
+body[data-page$="invoice"] { padding-top: 48px; }
+body[data-page$="invoice"] .invoice-header { border-bottom: var(--bw) solid var(--ink); }
+body[data-page$="invoice"] .invoice-meta h2 {
+  display: inline-block; font-size: 2.1rem; font-weight: 900; background: var(--yellow);
+  padding: 0 .2em; transform: rotate(-1.5deg); box-shadow: .08em .08em 0 var(--ink); margin-bottom: 14px;
+}
+body[data-page$="invoice"] .invoice-footer { border-top: var(--bw) solid var(--ink); color: var(--muted); }
+body[data-page$="invoice"] .invoice-footer strong { font-family: var(--font-display); color: var(--ink); }
+body[data-page$="invoice"] .gift-ribbon { background: var(--red); color: var(--white); border: var(--bw) solid var(--ink); border-radius: 0; box-shadow: var(--sh-sm); }
+body[data-page$="invoice"] .gift-card-box { background: var(--ink); border-radius: 0; border: var(--bw) solid var(--ink); box-shadow: var(--sh) ; }
+body[data-page$="invoice"] .gift-card-box .amt-value { color: var(--yellow); font-family: var(--font-display); }
+body[data-page$="invoice"] .message-quote { background: #fffbe0; border: var(--bw) dashed var(--ink); border-radius: 0; color: var(--ink); }
+body[data-page="guttis-invoice"] .logo-divider { background: var(--ink); width: var(--bw); }
+.guttis-wordmark {
+  display: inline-flex; flex-direction: column; align-items: center; line-height: 1;
+  font-family: var(--font-display); font-weight: 900; font-size: 1.7rem; color: #1d6b2c;
+}
+.guttis-wordmark small { font-family: 'Heebo', Arial, sans-serif; font-weight: 700; font-size: .7rem; color: var(--muted); margin-top: 5px; letter-spacing: .5px; }
+
+/* ============================================================
+   Club member area: customer
+   ============================================================ */
+body[data-page="customer"] { padding-top: 48px; }
+body[data-page="customer"] h1 { font-weight: 900; font-size: 2rem; }
+body[data-page="customer"] .address-section,
+body[data-page="customer"] .info-section { border-top: var(--bw) solid var(--ink); }
+body[data-page="customer"] .stat-card { border-right: 10px solid var(--yellow); box-shadow: var(--sh-sm); }
+body[data-page="customer"] .order-box { border: var(--bw) solid var(--ink); border-radius: 0; box-shadow: var(--sh-sm); margin-bottom: 16px; }
+body[data-page="customer"] .order-summary:hover { background: #fffbe0; }
+body[data-page="customer"] .order-details { background: var(--paper); }
+body[data-page="customer"] .order-box.active .order-details { border-top: var(--bw) solid var(--ink); }
+body[data-page="customer"] .btn-primary { width: 100%; padding: 16px; font-size: 1.1rem; }
+@media (max-width: 500px) {
+  body[data-page="customer"] { background: var(--paper); }
+  body[data-page="customer"] .container { box-shadow: var(--sh); }
+}
+
+/* ============================================================
+   Newsletter unsubscribe: canceldivor
+   ============================================================ */
+body[data-page="canceldivor"] .card h1 { color: var(--ink); font-weight: 900; font-size: 1.8em; }
+body[data-page="canceldivor"] .card p { color: var(--muted); }
+body[data-page="canceldivor"] .subscriber-info strong { color: var(--ink); }
+body[data-page="canceldivor"] a.home-link { background: none; border: 0; box-shadow: none; color: var(--ink); text-decoration: underline; text-decoration-color: var(--red); text-decoration-thickness: 3px; text-underline-offset: 4px; }
+body[data-page="canceldivor"] a.home-link:hover { transform: none; box-shadow: none; }
+
+/* ============================================================
+   Gift voucher: gift
+   ============================================================ */
+body[data-page="gift"] { background: var(--paper); }
+body[data-page="gift"]::after { /* faint pitch lines, as in the store hero */
+  content: ""; position: fixed; inset: 0; pointer-events: none; opacity: .07; z-index: 0;
+  background:
+    radial-gradient(circle at 50% 50%, transparent 0 168px, var(--ink) 169px 172px, transparent 173px),
+    linear-gradient(90deg, transparent calc(50% - 1.5px), var(--ink) calc(50% - 1.5px) calc(50% + 1.5px), transparent calc(50% + 1.5px));
+}
+body[data-page="gift"]::before { background: var(--yellow); }
+body[data-page="gift"] .voucher { background: var(--white); border: var(--bw) solid var(--ink); border-radius: 0; box-shadow: var(--sh-lg); }
+body[data-page="gift"] .voucher-top { background: var(--yellow); border-bottom: var(--bw) solid var(--ink); }
+body[data-page="gift"] .voucher-top::after { color: var(--ink); opacity: .08; }
+body[data-page="gift"] .voucher-logo { filter: none; }
+body[data-page="gift"] .voucher-eyebrow { display: inline-block; color: var(--yellow); background: var(--ink); padding: 5px 14px; border-radius: 50px; font-weight: 700; }
+body[data-page="gift"] .voucher-title { color: var(--ink); font-family: var(--font-display); font-weight: 900; text-shadow: none; font-size: 2.3em; }
+body[data-page="gift"] .notch { background: var(--paper); border: var(--bw) solid var(--ink); }
+body[data-page="gift"] .voucher-amount-tag { border: var(--bw) solid var(--ink); border-radius: 0; box-shadow: var(--sh-sm); transform: translateX(-50%) rotate(-2deg); }
+body[data-page="gift"] .voucher-amount-tag .amount-num { color: var(--red); font-family: var(--font-display); }
+body[data-page="gift"] .voucher-amount-tag .amount-label { color: var(--ink); }
+body[data-page="gift"] .recipient-line { color: var(--muted); }
+body[data-page="gift"] .recipient-name { color: var(--ink); font-family: var(--font-display); font-weight: 900; }
+body[data-page="gift"] .gift-message { background: #fffbe0; border: var(--bw) dashed var(--ink); border-radius: 0; color: var(--ink); }
+body[data-page="gift"] .gift-message::before { color: var(--red); opacity: .5; }
+body[data-page="gift"] .sender-line { color: var(--muted); }
+body[data-page="gift"] .sender-line strong { color: var(--ink); }
+body[data-page="gift"] .code-section { background: var(--ink); border-radius: 0; box-shadow: 5px 5px 0 var(--red); }
+body[data-page="gift"] .code-value { color: var(--yellow); }
+body[data-page="gift"] .copy-code-btn { border-radius: 0; background: var(--yellow); color: var(--ink); border: var(--bw) solid var(--yellow); font-weight: 800; }
+body[data-page="gift"] .copy-code-btn:hover { background: var(--white); border-color: var(--white); }
+body[data-page="gift"] .copy-code-btn.copied { background: var(--green); border-color: var(--green); color: var(--white); }
+body[data-page="gift"] .how-to-use-title { color: var(--ink); font-family: var(--font-display); }
+body[data-page="gift"] .how-to-use ol { color: var(--ink-2); }
+body[data-page="gift"] .cta-btn { background: var(--red); color: var(--white); padding: 16px 44px; font-size: 1.1em; }
+body[data-page="gift"] .voucher-footer { color: var(--muted); }
+body[data-page="gift"] .status-banner { border: var(--bw) solid var(--ink); border-radius: 0; }
+body[data-page="gift"] .status-banner.used { background: var(--yellow); color: var(--ink); }
+body[data-page="gift"] .status-banner.partial { background: #dbe4ff; color: #12307f; }
+body[data-page="gift"] .message-box h2 { color: var(--ink); }
+body[data-page="gift"] .message-box p { color: var(--muted); }
+body[data-page="gift"] .card-wrap { z-index: 2; }
+
+/* ============================================================
+   Terms
+   ============================================================ */
+body[data-page="terms"] { line-height: 1.7; padding: 48px 20px 40px; }
+body[data-page="terms"] header { border-bottom: var(--bw) solid var(--ink); }
+body[data-page="terms"] h1 {
+  display: inline-block; color: var(--ink); font-weight: 900; font-size: clamp(2rem, 5vw, 3rem);
+  background: var(--yellow); padding: 0 .2em; transform: rotate(-1.5deg); box-shadow: .08em .08em 0 var(--red); margin-bottom: 14px;
+}
+body[data-page="terms"] .update-date { color: var(--muted); }
+body[data-page="terms"] h2 {
+  color: var(--yellow); background: var(--ink); border-right: 10px solid var(--red);
+  padding: 10px 16px; font-size: 1.35rem; font-weight: 800;
+}
+body[data-page="terms"] li::before { content: ""; width: 8px; height: 8px; background: var(--red); top: .6em; }
+body[data-page="terms"] .highlight { color: var(--ink); background: var(--yellow); text-decoration: none; padding: 0 .2em; }
+body[data-page="terms"] .important-note,
+body[data-page="terms"] .vip-club-note,
+body[data-page="terms"] .warning-note,
+body[data-page="terms"] .info-note { border: var(--bw) solid var(--ink); border-radius: 0; box-shadow: var(--sh-sm); }
+body[data-page="terms"] .important-note { background: #fff5c2; }
+body[data-page="terms"] .vip-club-note { background: #dcf3e4; border-right: 10px solid var(--green); }
+body[data-page="terms"] .warning-note { background: #ffe3e0; border-right: 10px solid var(--red); }
+body[data-page="terms"] .info-note { background: #dfe7ff; border-right: 10px solid var(--blue); }
+body[data-page="terms"] footer { border-top: var(--bw) solid var(--ink); color: var(--muted); }
+
+/* ============================================================
+   404
+   ============================================================ */
+body[data-page="404"] { background: var(--yellow); color: var(--ink); }
+body[data-page="404"]::before { background: var(--ink); }
+body[data-page="404"] #particles-js { display: none; }
+body[data-page="404"] .content-wrapper {
+  background: var(--white); color: var(--ink); border: var(--bw) solid var(--ink); border-radius: 0;
+  box-shadow: var(--sh-lg); backdrop-filter: none;
+}
+body[data-page="404"] .error-code {
+  font-family: var(--font-display); font-weight: 900; color: var(--ink); text-shadow: 6px 6px 0 var(--red);
+  animation: none; letter-spacing: -.03em;
+}
+body[data-page="404"] .error-message { color: var(--ink-2); }
+body[data-page="404"] .home-link { background: var(--ink); color: var(--yellow); }
+
+/* ============================================================
+   Back-office tools built on CSS variables: mondial26, guttis-sender
+   The dark palettes are swapped for paper and ink.
+   ============================================================ */
+body[data-page="mondial26"],
+body[data-page="guttis-sender"] {
+  --bg: var(--paper);
+  --surface: var(--white);
+  --surface2: var(--paper);
+  --surface3: var(--paper-2);
+  --border: var(--ink);
+  --border-strong: var(--ink);
+  --text: var(--ink);
+  --text2: var(--ink-2);
+  --text3: var(--muted);
+  --accent: var(--ink);
+  --accent-dim: var(--yellow);
+  --radius: 0px;
+  --red: #ff3d2e;
+  --danger: #d0200f;
+  --success: var(--green);
+  background: var(--paper);
+  padding-top: 8px;
+}
+body[data-page="mondial26"] { padding: 32px 24px 24px; }
+body[data-page="mondial26"] .page-header,
+body[data-page="mondial26"] .card,
+body[data-page="mondial26"] .preview-container,
+body[data-page="guttis-sender"] .order-card,
+body[data-page="guttis-sender"] .modal {
+  border: var(--bw) solid var(--ink); border-radius: 0; box-shadow: var(--sh);
+}
+body[data-page="mondial26"] .page-header { background: var(--yellow); }
+body[data-page="mondial26"] .page-title,
+body[data-page="guttis-sender"] .modal h2 { font-family: var(--font-display); font-weight: 900; color: var(--ink); }
+body[data-page="mondial26"] .page-sub { color: var(--ink-2); }
+body[data-page="mondial26"] .card-header { border-bottom: var(--bw) solid var(--ink); }
+body[data-page="mondial26"] .logo-img { background: var(--white); border-radius: 0; border: var(--bw) solid var(--ink); }
+body[data-page="mondial26"] #countdown-display { background: var(--ink); border-radius: 0; }
+body[data-page="mondial26"] #countdown-display .countdown-box { background: var(--ink-2); border-color: var(--yellow); border-radius: 0; }
+body[data-page="mondial26"] #countdown-display .countdown-value { color: var(--yellow); }
+body[data-page="mondial26"] #countdown-display .countdown-label,
+body[data-page="mondial26"] #countdown-display .countdown-sep { color: #b9b5aa; }
+body[data-page="mondial26"] .toggle-switch input:checked + .toggle-slider { background: var(--green); border-color: var(--ink); }
+body[data-page="mondial26"] .toggle-slider::before { background: var(--ink); }
+body[data-page="mondial26"] .progress-bar-fill { background: var(--ink); }
+body[data-page="mondial26"] .match-item.has-shirts { border-color: var(--green); box-shadow: inset -6px 0 0 var(--green); }
+body[data-page="mondial26"] .match-item.is-live { border-color: var(--red); box-shadow: inset -6px 0 0 var(--red); }
+body[data-page="mondial26"] .match-header:hover { background: #fffbe0; }
+body[data-page="mondial26"] .img-preview-wrap img { filter: none; }
+body[data-page="mondial26"] #pm-modal { border: var(--bw) solid var(--ink); border-radius: 0; box-shadow: var(--sh-lg); }
+body[data-page="mondial26"] #pm-overlay { background: rgba(11, 11, 12, .6); }
+body[data-page="mondial26"] .pm-product:hover { border-color: var(--ink); box-shadow: var(--sh-sm); }
+body[data-page="mondial26"] .match-shirt-dot { background: var(--paper-2); border: 1.5px solid var(--ink); }
+
+body[data-page="mondial26"] input[type="text"],
+body[data-page="mondial26"] input[type="datetime-local"],
+body[data-page="mondial26"] textarea,
+body[data-page="mondial26"] select,
+body[data-page="mondial26"] .matches-search,
+body[data-page="mondial26"] .pm-search,
+body[data-page="guttis-sender"] .search-box input,
+body[data-page="guttis-sender"] .field input {
+  background: var(--white); border: var(--bw) solid var(--ink); border-radius: 0; color: var(--ink);
+}
+body[data-page="mondial26"] input:focus,
+body[data-page="mondial26"] textarea:focus,
+body[data-page="mondial26"] select:focus,
+body[data-page="guttis-sender"] .search-box input:focus,
+body[data-page="guttis-sender"] .field input:focus { border-color: var(--ink); box-shadow: var(--sh-sm); background: #fffbe0; }
+
+body[data-page="mondial26"] .refresh-btn,
+body[data-page="mondial26"] .pick-btn,
+body[data-page="mondial26"] .pm-close,
+body[data-page="guttis-sender"] .refresh-btn,
+body[data-page="guttis-sender"] .filter-btn,
+body[data-page="guttis-sender"] .card-expand-btn,
+body[data-page="guttis-sender"] .inv-link-btn,
+body[data-page="guttis-sender"] .btn-cancel {
+  background: var(--white); color: var(--ink); border: var(--bw) solid var(--ink); border-radius: 0; font-weight: 700;
+}
+body[data-page="guttis-sender"] .filter-btn.active,
+body[data-page="guttis-sender"] .filter-btn:hover,
+body[data-page="guttis-sender"] .refresh-btn:hover,
+body[data-page="mondial26"] .refresh-btn:hover,
+body[data-page="mondial26"] .pick-btn:hover { background: var(--yellow); color: var(--ink); border-color: var(--ink); }
+body[data-page="guttis-sender"] .send-btn,
+body[data-page="guttis-sender"] .btn-send-now {
+  background: var(--ink); color: var(--yellow); border: var(--bw) solid var(--ink); border-radius: 0;
+  font-family: var(--font-display); box-shadow: var(--sh-sm);
+}
+body[data-page="guttis-sender"] .send-btn:hover,
+body[data-page="guttis-sender"] .btn-send-now:hover { background: var(--ink); transform: translate(-2px, -2px); box-shadow: var(--sh); }
+body[data-page="guttis-sender"] .send-btn:disabled { background: var(--paper-2); color: var(--muted); box-shadow: none; transform: none; }
+
+body[data-page="guttis-sender"] .topnav { background: var(--yellow); border-bottom: var(--bw) solid var(--ink); top: 8px; }
+body[data-page="guttis-sender"] .brand img { filter: none; opacity: 1; }
+body[data-page="guttis-sender"] .brand .sep { background: var(--ink); width: var(--bw); }
+body[data-page="guttis-sender"] .brand .title { color: var(--ink); font-family: var(--font-display); }
+body[data-page="guttis-sender"] .stat-pill { background: var(--white); border: var(--bw) solid var(--ink); border-radius: 0; }
+body[data-page="guttis-sender"] .dot { background: var(--red); }
+body[data-page="guttis-sender"] .order-card:hover { border-color: var(--ink); transform: translate(-2px, -2px); box-shadow: var(--sh-lg); }
+body[data-page="guttis-sender"] .order-card::before { width: 8px; background: var(--paper-2); }
+body[data-page="guttis-sender"] .order-card:hover::before { background: var(--yellow); }
+body[data-page="guttis-sender"] .order-total,
+body[data-page="guttis-sender"] .items-list td:last-child,
+body[data-page="guttis-sender"] .tm-row.fin .v { color: var(--ink); font-family: var(--font-display); font-weight: 900; }
+body[data-page="guttis-sender"] .meta-tag { background: var(--paper); border: 1.5px solid var(--ink); border-radius: 0; color: var(--ink-2); }
+body[data-page="guttis-sender"] .meta-tag.em { background: #dfe7ff; color: #12307f; border-color: var(--ink); }
+body[data-page="guttis-sender"] .inv-link-btn { color: var(--blue); }
+body[data-page="guttis-sender"] .items-list th { background: var(--ink); color: var(--yellow); border-radius: 0 !important; }
+body[data-page="guttis-sender"] .card-preview,
+body[data-page="guttis-sender"] .card-details,
+body[data-page="guttis-sender"] .totals-mini,
+body[data-page="guttis-sender"] .tm-row.fin { border-color: var(--paper-2); }
+body[data-page="guttis-sender"] .sent-badge { background: #dcf3e4; color: #0d5a2e; border: 1.5px solid var(--ink); border-radius: 0; }
+body[data-page="guttis-sender"] .radio-opt label { background: var(--white); border: var(--bw) solid var(--ink); border-radius: 0; color: var(--ink); }
+body[data-page="guttis-sender"] .radio-opt input[type=radio]:checked + label { background: var(--yellow); color: var(--ink); border-color: var(--ink); }
+body[data-page="guttis-sender"] .modal-overlay { background: rgba(11, 11, 12, .6); }
+body[data-page="guttis-sender"] .spinner { border-color: var(--paper-2); border-top-color: var(--ink); }
+body[data-page="mondial26"] #toast,
+body[data-page="mondial26"] .save-indicator,
+body[data-page="guttis-sender"] .toast { background: var(--white); border: var(--bw) solid var(--ink); border-radius: 0; box-shadow: var(--sh-sm); }
+body[data-page="guttis-sender"] .toast.success,
+body[data-page="mondial26"] #toast.success { background: #dcf3e4; color: #0d5a2e; border-color: var(--ink); }
+body[data-page="guttis-sender"] .toast.error,
+body[data-page="mondial26"] #toast.error { background: #ffe3e0; color: #b3160b; border-color: var(--ink); }
+
+/* ---------- Print: invoices print clean, black on white ---------- */
+@media print {
+  body[data-page] { background: #fff; padding-top: 0; }
+  body[data-page]::before, body[data-page]::after { display: none; }
+  body[data-page] .container { box-shadow: none; border: 0; }
+  body[data-page] .invoice-meta h2 { box-shadow: none; transform: none; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body[data-page] * { transition: none !important; animation: none !important; }
+}

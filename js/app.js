@@ -1,13 +1,4 @@
-const firebaseConfig = {
-            apiKey: "AIzaSyDLHENaXTeorjL87sExB1EJrH7mrEnNYOA",
-            authDomain: "timetable-titus.firebaseapp.com",
-            projectId: "timetable-titus",
-            storageBucket: "timetable-titus.firebasestorage.app",
-            messagingSenderId: "199146911555",
-            appId: "1:199146911555:web:5d9436d716dfc6de7361f6",
-            measurementId: "G-JQ02VEC325"
-        };
-firebase.initializeApp(firebaseConfig);
+firebase.initializeApp(); // data lives on the NAS (js/vipdb.js)
 const db = firebase.firestore();
 
            firebase.firestore().settings({

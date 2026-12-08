@@ -245,8 +245,9 @@
     </style>
     <link rel="stylesheet" href="css/icons.css">
     <script src="js/icons.js"></script>
+    <link rel="stylesheet" href="css/pages.css">
 </head>
-<body>
+<body data-page="gift-invoice">
 
 <div class="container">
 
@@ -317,16 +318,7 @@
 
 <script src="js/vipdb.js"></script>
 <script>
-    const firebaseConfig = {
-        apiKey: "AIzaSyDLHENaXTeorjL87sExB1EJrH7mrEnNYOA",
-        authDomain: "timetable-titus.firebaseapp.com",
-        projectId: "timetable-titus",
-        storageBucket: "timetable-titus.firebasestorage.app",
-        messagingSenderId: "199146911555",
-        appId: "1:199146911555:web:5d9436d716dfc6de7361f6",
-        measurementId: "G-JQ02VEC325"
-    };
-    firebase.initializeApp(firebaseConfig);
+    firebase.initializeApp(); // data lives on the NAS (js/vipdb.js)
     const db = firebase.firestore();
 
     function fmt(n) { return '₪' + (parseFloat(n) || 0).toFixed(2); }
