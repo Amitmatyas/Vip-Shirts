@@ -58,7 +58,15 @@ let cart = [];
         let settings = null;
         const imageCache = new Map();
 
+        // Resize + WebP through an image CDN so phones don't download full-size originals.
+        // Every <img> keeps the original in data-orig and falls back to it if the CDN fails.
+        const IMG_PROXY = 'https://wsrv.nl/';
+        function imgUrl(u, w) {
+            if (!u || !/^https?:\/\//i.test(u) || u.indexOf(IMG_PROXY) === 0) return u;
+            return IMG_PROXY + '?url=' + encodeURIComponent(u) + '&w=' + w + '&output=webp&q=78&we';
+        }
         function preloadImage(url) {
+            url = imgUrl(url, 480);
             if (!url || imageCache.has(url)) return;
             const img = new Image();
             img.onload = () => imageCache.set(url, url);
@@ -69,7 +77,7 @@ let cart = [];
         // Only warm the first main product images, a few at a time when the browser is idle.
         // Preloading every size chart / option image at once saturated the connection and delayed everything else.
         function preloadAllProductImages(productList) {
-            const urls = productList.map(p => p.image).filter(Boolean).slice(0, 24);
+            const urls = productList.map(p => p.image).filter(Boolean).slice(0, 8);
             const run = () => {
                 urls.splice(0, 4).forEach(preloadImage);
                 if (urls.length) setTimeout(schedule, 400);
@@ -208,6 +216,12 @@ function clearCart() {
         }
 
         // ===== ENHANCED CART TOGGLE WITH BUTTON STATE CHANGE =====
+        function setModalImage(url) {
+            modalProductImage.classList.remove('img-loaded');
+            modalProductImage.dataset.orig = url || '';
+            modalProductImage.dataset.failed = '';
+            modalProductImage.src = imgUrl(url, 900);
+        }
         function updateCartButton() {
             const btn = document.getElementById('cart-toggle-button');
             if (btn) {
@@ -429,7 +443,7 @@ async function loadMemberOrders() {
 
     } catch (error) {
         console.error('Error loading orders:', error);
-        ordersList.innerHTML = `<p style="text-align: center; color: #dc3545;">שגיאה בטעינת הזמנות: ${error.message}</p>`;
+        ordersList.innerHTML = `<p style="text-align: center; color: #ff3d2e;">שגיאה בטעינת הזמנות: ${error.message}</p>`;
     }
 }
 
@@ -1400,7 +1414,7 @@ document.getElementById('points-slider').addEventListener('input', (e) => {
                 const item = document.createElement('div');
                 item.className = 'search-result-item';
                 item.innerHTML = `
-                    <img src="${product.image}" alt="${product.name}" loading="lazy">
+                    <img src="${imgUrl(product.image, 120)}" data-orig="${product.image}" alt="${product.name}" loading="lazy" decoding="async">
                     <div class="search-result-info">
                         <div class="search-result-name">${highlightMatch(product.name, query)}</div>
                         ${cats ? `<div class="search-result-cats">${cats}</div>` : ''}
@@ -1447,7 +1461,7 @@ document.getElementById('points-slider').addEventListener('input', (e) => {
                 return;
             }
 
-            list.forEach(product => {
+            list.forEach((product, cardIndex) => {
                 const card = document.createElement('div');
                 card.className = 'product-card';
 
@@ -1470,7 +1484,7 @@ document.getElementById('points-slider').addEventListener('input', (e) => {
 
                 card.innerHTML = `
                     ${saleBadge}
-                    <img src="${product.image}">
+                    <img src="${imgUrl(product.image, 480)}" data-orig="${product.image}" alt="${product.name}" width="400" height="440" decoding="async" ${cardIndex < 4 ? 'fetchpriority="high"' : 'loading="lazy"'}>
                     ${badgeHTML}
                     <h3>${product.name}</h3>
                     ${priceHTML}
@@ -1528,7 +1542,7 @@ document.getElementById('points-slider').addEventListener('input', (e) => {
                 const card = document.createElement('div');
                 card.className = 'category-card';
                 card.innerHTML = `
-                    <img src="${catImg}" alt="${cat}" loading="lazy">
+                    <img src="${imgUrl(catImg, 360)}" data-orig="${catImg}" alt="${cat}" loading="lazy" decoding="async">
                     <div class="cat-card-name">${cat}</div>
                 `;
                 card.addEventListener('click', () => enterCategory(cat));
@@ -1546,7 +1560,7 @@ document.getElementById('points-slider').addEventListener('input', (e) => {
             if (featuredProducts.length === 0) { section.style.display = 'none'; return; }
             section.style.display = 'block';
             container.innerHTML = '';
-            featuredProducts.forEach(product => {
+            featuredProducts.forEach((product, featuredIndex) => {
                 const onSale = isProductOnSale(product);
                 const effectivePrice = getEffectivePrice(product);
                 let priceHTML = `${effectivePrice.toFixed(2)} ₪`;
@@ -1556,7 +1570,7 @@ document.getElementById('points-slider').addEventListener('input', (e) => {
                 const card = document.createElement('div');
                 card.className = 'featured-card';
                 card.innerHTML = `
-                    <img src="${product.image}" alt="${product.name}" loading="eager" fetchpriority="high">
+                    <img src="${imgUrl(product.image, 360)}" data-orig="${product.image}" alt="${product.name}" decoding="async" ${featuredIndex < 3 ? 'fetchpriority="high"' : 'loading="lazy"'}>
                     <div class="featured-name">${product.name}</div>
                     <div class="featured-price">${priceHTML}</div>
                 `;
@@ -1703,8 +1717,8 @@ function fetchProducts() {
     const showError = () => {
         productsContainer.innerHTML = `<div style="text-align:center;padding:60px;width:100%;grid-column:1/-1;">
             <div style="font-size:3em;margin-bottom:15px;">⚠️</div>
-            <p style="font-size:1.1em;color:#dc3545;font-weight:bold;">שגיאה בטעינת המוצרים</p>
-            <button onclick="location.reload()" style="background:#dc3545;color:white;border:none;padding:12px 24px;border-radius:12px;cursor:pointer;font-size:1em;font-weight:bold;">רענן דף</button>
+            <p style="font-size:1.1em;color:#ff3d2e;font-weight:bold;">שגיאה בטעינת המוצרים</p>
+            <button onclick="location.reload()" style="background:#ff3d2e;color:white;border:none;padding:12px 24px;border-radius:0;cursor:pointer;font-size:1em;font-weight:bold;">רענן דף</button>
         </div>`;
     };
 
@@ -1868,7 +1882,7 @@ function updateCartDisplay() {
 
                     listItem.innerHTML = `
                         <div class="cart-item-details">
-                            <img src="${item.displayImage || item.image}" alt="${item.name}">
+                            <img src="${imgUrl(item.displayImage || item.image, 140)}" data-orig="${item.displayImage || item.image}" alt="${item.name}" loading="lazy" decoding="async">
                             <div class="cart-item-info">
                                 <span><strong>${freebieTag}${item.name}</strong></span>
                                 ${optionsText ? `<span style="font-size:0.85em;color:#666;">${optionsText}</span>` : ''}
@@ -2068,7 +2082,7 @@ applyCouponBtn.addEventListener('click', async () => {
         const product = products.find(p => p.id === productId);
         if (!product) return;
 
-        modalProductImage.src = product.image;
+        setModalImage(product.image);
         modalProductImage.alt = product.name;
         modalProductTitle.textContent = product.name;
         modalProductDescription.innerHTML = (product.description || '').replace(/\n/g, '<br>');
@@ -2213,19 +2227,19 @@ if (product.customFields && product.customFields.length > 0) {
                         select.classList.add('locked-option');
                         currentProductOptions[field.name] = couponLockedOptions[field.name];
                         const lockedOption = field.options.find(o => o.value === couponLockedOptions[field.name]);
-                        if (lockedOption && lockedOption.image) modalProductImage.src = lockedOption.image;
+                        if (lockedOption && lockedOption.image) setModalImage(lockedOption.image);
                     } else if (preselectedValue) {
                         currentProductOptions[field.name] = preselectedValue;
                         const preOpt = field.options.find(o => o.value === preselectedValue);
-                        if (preOpt && preOpt.image) modalProductImage.src = preOpt.image;
+                        if (preOpt && preOpt.image) setModalImage(preOpt.image);
                         updateModalPrice();
                     }
 
                     select.addEventListener('change', (e) => {
                         currentProductOptions[field.name] = e.target.value;
                         const selectedOption = field.options.find(o => o.value === e.target.value);
-                        if (selectedOption && selectedOption.image) modalProductImage.src = selectedOption.image;
-                        else modalProductImage.src = product.image;
+                        if (selectedOption && selectedOption.image) setModalImage(selectedOption.image);
+                        else setModalImage(product.image);
                         if (!isCouponFreebie) updateModalPrice();
                     });
                     optionGroup.appendChild(select);
@@ -2322,7 +2336,7 @@ productModal.style.display = 'flex';
                 }
             }
 
-            const currentDisplayImage = modalProductImage.src;
+            const currentDisplayImage = modalProductImage.dataset.orig || modalProductImage.src;
             addToCart(currentModalProductId, { ...currentProductOptions }, currentDisplayImage, currentProductPrice, isCouponProduct);
 
             if (isCouponProduct) {
@@ -2546,16 +2560,16 @@ if (emailSent) {
                     display: flex; align-items: center; justify-content: center;
                 `;
                 overlay.innerHTML = `
-                    <div style="background: white; border-radius: 16px; padding: 40px; max-width: 400px; width: 90%; text-align: center; direction: rtl;">
+                    <div style="background: white; border-radius: 0; padding: 40px; max-width: 400px; width: 90%; text-align: center; direction: rtl;">
                         <div style="font-size: 2.5em; margin-bottom: 15px;">✅</div>
                         <h2 style="color: #1a1a1a; margin-bottom: 10px;">ההזמנה בוצעה בהצלחה!</h2>
                         <p style="color: #555; margin-bottom: 8px;">תודה לך, ${name}!</p>
                         <p style="color: #555; margin-bottom: 20px;">סך הכל: <strong>${total.toFixed(2)} ₪</strong></p>
-                        <div style="background: #fff5e6; border: 1px solid #ffd54f; border-radius: 10px; padding: 15px; margin-bottom: 20px;">
+                        <div style="background: #fff5e6; border: 1px solid #ffd54f; border-radius: 0; padding: 15px; margin-bottom: 20px;">
                             <p style="color: #d35400; font-weight: 600; margin-bottom: 5px;">שגיאה בשליחת הקבלה למייל</p>
                             <p style="color: #666; font-size: 0.9em;">מעביר אותך לחשבונית בעוד...</p>
                         </div>
-                        <div style="font-size: 3em; font-weight: 900; color: #dc3545;" id="countdown-num">3</div>
+                        <div style="font-size: 3em; font-weight: 900; color: #ff3d2e;" id="countdown-num">3</div>
                     </div>
                 `;
                 document.body.appendChild(overlay);
@@ -2621,12 +2635,12 @@ function renderPayPalButton() {
                     color: #fff;
                     border: none;
                     padding: 14px;
-                    border-radius: 50px;
+                    border-radius: 0;
                     font-size: 1.05em;
                     font-weight: 800;
                     cursor: pointer;
                     font-family: 'Heebo', Arial, sans-serif;
-                    box-shadow: 0 4px 14px rgba(40,167,69,0.4);
+                    box-shadow: none;
                     transition: background 0.2s, transform 0.15s;
                 `;
                 freeOrderBtn.addEventListener('click', async () => {
@@ -2656,12 +2670,12 @@ function renderPayPalButton() {
                     color: #fff;
                     border: none;
                     padding: 14px;
-                    border-radius: 50px;
+                    border-radius: 0;
                     font-size: 1.05em;
                     font-weight: 800;
                     cursor: pointer;
                     font-family: 'Heebo', Arial, sans-serif;
-                    box-shadow: 0 4px 14px rgba(40,167,69,0.4);
+                    box-shadow: none;
                     transition: background 0.2s, transform 0.15s;
                 `;
                 adminBtn.addEventListener('click', async () => {
@@ -3090,7 +3104,7 @@ function renderCard(t) {
         : '';
     card.innerHTML = `
         <div class="testimonial-photo-wrap">
-            <img class="testimonial-photo" src="${t.image || 'logo.png'}" alt="${displayName}" loading="lazy">
+            <img class="testimonial-photo" src="${imgUrl(t.image || 'logo.png', 400)}" data-orig="${t.image || 'logo.png'}" alt="${displayName}" loading="lazy" decoding="async">
         </div>
         <div class="testimonial-body">
             <p class="testimonial-text">${(t.text || '').replace(/</g, '&lt;')}</p>
@@ -3172,7 +3186,7 @@ function renderCard(t) {
         let wheelIsSpinning = false;
         let wheelPendingWinnerId = null;
 
-        const WHEEL_COLORS = ['#dc3545', '#28a745', '#ffb300', '#007bff', '#8e44ad', '#17a2b8', '#e67e22', '#2c3e50'];
+        const WHEEL_COLORS = ['#ff3d2e', '#28a745', '#ffb300', '#007bff', '#8e44ad', '#17a2b8', '#e67e22', '#0b0b0c'];
 
         function openWheelModal() {
             document.getElementById('wheel-modal').classList.add('active');
@@ -3490,3 +3504,31 @@ document.addEventListener('DOMContentLoaded', async () => {
         openProductModal(product.id);
     }
 }
+
+
+// ---- Image loading: fade-in when ready, fall back to the logo if a picture fails ----
+(function () {
+    const FALLBACK = 'logo.png';
+    const mark = img => img.classList.add('img-loaded');
+    document.addEventListener('load', e => { if (e.target.tagName === 'IMG') mark(e.target); }, true);
+    document.addEventListener('error', e => {
+        const img = e.target;
+        if (img.tagName !== 'IMG' || img.dataset.failed) return;
+        if (img.dataset.orig && img.src !== img.dataset.orig) { img.src = img.dataset.orig; return; }
+        img.dataset.failed = '1';
+        // Product/category pictures fall back to the logo; any other broken picture is simply hidden.
+        if (img.closest('.product-card, .featured-card, .category-card, .search-result-item, .modal-image, .testimonial-card, .category-filter')) {
+            img.src = FALLBACK;
+            mark(img);
+        } else {
+            img.style.display = 'none';
+        }
+    }, true);
+    // Images served from cache can finish before the listener sees them.
+    new MutationObserver(muts => {
+        muts.forEach(m => m.addedNodes.forEach(n => {
+            if (n.nodeType !== 1) return;
+            (n.tagName === 'IMG' ? [n] : n.querySelectorAll('img')).forEach(img => { if (img.complete && img.naturalWidth) mark(img); });
+        }));
+    }).observe(document.body, { childList: true, subtree: true });
+})();
