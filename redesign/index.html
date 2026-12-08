@@ -270,12 +270,12 @@
 
 <!-- ===== באנר שוברי מתנה ===== -->
     <div id="gift-banner-section" style="max-width:1200px;margin:30px auto 0;padding:0 20px;">
-        <div id="gift-banner" style="background:linear-gradient(135deg,#1a1a1a 0%,#2d2d2d 100%);border-radius:22px;padding:26px 30px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;box-shadow:0 8px 28px rgba(0,0,0,0.25);">
+        <div id="gift-banner" style="background:#1a1a1a;border-radius:0;padding:26px 30px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;box-shadow:none;">
             <div style="flex:1;min-width:240px;">
                 <div style="color:#ffd700;font-weight:800;font-size:1.15em;margin-bottom:6px;">רוצים לפנק מישהו?</div>
                 <div style="color:rgba(255,255,255,0.75);font-size:0.95em;">שלחו לו שובר מתנה של VIP Shirts!</div>
             </div>
-            <button id="open-gift-modal-btn" style="background:#dc3545;color:#fff;border:none;padding:14px 32px;border-radius:50px;font-weight:800;font-size:1.05em;cursor:pointer;font-family:'Heebo',Arial,sans-serif;box-shadow:0 6px 18px rgba(220,53,69,0.45);transition:transform 0.2s,box-shadow 0.2s;flex-shrink:0;">
+            <button id="open-gift-modal-btn" style="background:#ff3d2e;color:#fff;border:none;padding:14px 32px;border-radius:0;font-weight:800;font-size:1.05em;cursor:pointer;font-family:'Heebo',Arial,sans-serif;box-shadow:none;transition:transform 0.2s,box-shadow 0.2s;flex-shrink:0;">
                 רכישת שובר מתנה
             </button>
         </div>
@@ -406,8 +406,8 @@
                         <label for="order-notes">הערות להזמנה (אופציונלי)</label>
                         <textarea id="order-notes" name="order-notes" 
                                   placeholder="כתוב את הערותיך כאן" 
-                                  style="width:100%; padding:10px; border:1.5px solid #d0d0d0; border-radius:8px; font-size:0.95em; min-height:80px; resize:vertical; font-family:inherit; background:#fffafa; transition:border 0.15s;"
-                                  onfocus="this.style.borderColor='#dc3545'" 
+                                  style="width:100%; padding:10px; border:1.5px solid #d0d0d0; border-radius:0; font-size:0.95em; min-height:80px; resize:vertical; font-family:inherit; background:#ffffff; transition:border 0.15s;"
+                                  onfocus="this.style.borderColor='#ff3d2e'" 
                                   onblur="this.style.borderColor='#d0d0d0'"></textarea>
                     </div>
                     
@@ -435,7 +435,7 @@
                     
                     <div class="terms-agreement">
                         זמן משלוח מוערך: חודש<br>
-                        בביצוע התשלום אני מאשר/ת את <a href="../terms.html" target="_blank" style="color: #dc3545; font-weight: bold;">התקנון</a>
+                        בביצוע התשלום אני מאשר/ת את <a href="../terms.html" target="_blank" style="color: #ff3d2e; font-weight: bold;">התקנון</a>
                     </div>
 
                     <div id="paypal-button-container"></div>
@@ -461,7 +461,7 @@
 
                 <!-- שלב 1: סכום -->
                 <div class="gift-step active" data-step="1">
-                    <h3 style="margin-bottom:16px;color:#2c3e50;">בחרו סכום לשובר</h3>
+                    <h3 style="margin-bottom:16px;color:#0b0b0c;">בחרו סכום לשובר</h3>
                     <div class="gift-amount-grid" id="gift-amount-grid"></div>
                     <div class="gift-custom-amount" id="gift-custom-amount-wrap">
                         <span style="color:#888;">₪</span>
@@ -475,7 +475,7 @@
 
                 <!-- שלב 2: פרטי שולח -->
                 <div class="gift-step" data-step="2">
-                    <h3 style="margin-bottom:16px;color:#2c3e50;">הפרטים שלך (השולח)</h3>
+                    <h3 style="margin-bottom:16px;color:#0b0b0c;">הפרטים שלך (השולח)</h3>
                     <div class="gift-form-group">
                         <label>שם מלא *</label>
                         <input type="text" id="gift-sender-name">
@@ -501,7 +501,7 @@
 
                 <!-- שלב 3: פרטי מקבל -->
                 <div class="gift-step" data-step="3">
-                    <h3 style="margin-bottom:16px;color:#2c3e50;">פרטי המקבל</h3>
+                    <h3 style="margin-bottom:16px;color:#0b0b0c;">פרטי המקבל</h3>
                     <div class="gift-form-group">
                         <label>שם מלא *</label>
                         <input type="text" id="gift-recipient-name">
@@ -527,7 +527,7 @@
 
 <!-- שלב 4: אופן קבלה -->
                 <div class="gift-step" data-step="4">
-                    <h3 style="margin-bottom:16px;color:#2c3e50;">איך תרצו למסור את המתנה?</h3>
+                    <h3 style="margin-bottom:16px;color:#0b0b0c;">איך תרצו למסור את המתנה?</h3>
                     <div class="gift-delivery-options">
                         <div class="gift-delivery-card" data-delivery="email">
                             <div class="icon">📧</div>
@@ -635,9 +635,9 @@
             </div>
             <div class="form-group">
                 <label for="contact-message">תוכן הפנייה *</label>
-                <textarea id="contact-message" required style="width: 100%; padding: 10px; border: 1.5px solid #d0d0d0; border-radius: 8px; min-height: 100px; resize: vertical;"></textarea>
+                <textarea id="contact-message" required style="width: 100%; padding: 10px; border: 1.5px solid #d0d0d0; border-radius: 0; min-height: 100px; resize: vertical;"></textarea>
             </div>
-            <button type="submit" style="background: #dc3545; color: white; border: none; padding: 12px 24px; border-radius: 12px; cursor: pointer; font-size: 1.1em; font-weight: bold; width: 100%; transition: all 0.2s;">שלח פנייה</button>
+            <button type="submit" style="background: #ff3d2e; color: white; border: none; padding: 12px 24px; border-radius: 0; cursor: pointer; font-size: 1.1em; font-weight: bold; width: 100%; transition: all 0.2s;">שלח פנייה</button>
         </form>
     </div>
 
@@ -650,7 +650,7 @@
     fetchpriority="high"
     width="400"
     height="300"
-    style="width: 400px; height: 300px; object-fit: cover; border-radius: 20px; cursor: pointer; box-shadow: 0 4px 18px rgba(0,0,0,0.13); transition: transform 0.3s ease, box-shadow 0.3s ease;"
+    style="width: 400px; height: 300px; object-fit: cover; border-radius: 0; cursor: pointer; box-shadow: none; transition: transform 0.3s ease, box-shadow 0.3s ease;"
     onmouseover="this.style.transform='translateY(-10px) scale(1.03)'; this.style.boxShadow='0 18px 40px rgba(0,0,0,0.22)'"
     onmouseout="this.style.transform='translateY(0) scale(1)'; this.style.boxShadow='0 4px 18px rgba(0,0,0,0.13)'"
     onclick="document.getElementById('promo-modal').style.display='flex'"
@@ -664,7 +664,7 @@
     src="https://i.ibb.co/KcvB8PR7/image.png"
     alt="הסבר על הפאצים"
     loading="lazy"
-    style="width:auto; max-width:95vw; max-height:85vh; object-fit:contain; border-radius:10px;"
+    style="width:auto; max-width:95vw; max-height:85vh; object-fit:contain; border-radius:0;"
 >
     </div>
 
@@ -677,7 +677,7 @@
             loading="lazy"
             width="1952"
             height="544"
-            style="width: 100%; max-width: 700px; height: auto; border-radius: 20px; cursor: pointer; box-shadow: 0 4px 18px rgba(0,0,0,0.13); transition: transform 0.3s ease, box-shadow 0.3s ease;"
+            style="width: 100%; max-width: 700px; height: auto; border-radius: 0; cursor: pointer; box-shadow: none; transition: transform 0.3s ease, box-shadow 0.3s ease;"
             onmouseover="this.style.transform='translateY(-10px) scale(1.03)'; this.style.boxShadow='0 18px 40px rgba(0,0,0,0.22)'"
             onmouseout="this.style.transform='translateY(0) scale(1)'; this.style.boxShadow='0 4px 18px rgba(0,0,0,0.13)'"
             onclick="openWheelModal()"

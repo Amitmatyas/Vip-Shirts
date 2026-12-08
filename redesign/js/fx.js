@@ -36,7 +36,7 @@
         el.dataset.fx = '1';
         el.classList.add('reveal');
         const sibs = el.parentElement ? Array.prototype.indexOf.call(el.parentElement.children, el) : 0;
-        el.style.setProperty('--d', Math.min(sibs, 8) * 70 + 'ms');
+        el.style.setProperty('--d', Math.min(sibs, 6) * 55 + 'ms');
         io.observe(el);
     }
     function scan(node) {
@@ -44,6 +44,16 @@
         if (node.matches && node.matches(SEL)) track(node);
         node.querySelectorAll && node.querySelectorAll(SEL).forEach(track);
     }
+    // Safety net: anything already above the fold line is shown even if the observer was skipped (fast jumps, zoom, etc.)
+    function sweep() {
+        document.querySelectorAll('.reveal:not(.in)').forEach(el => {
+            const r = el.getBoundingClientRect();
+            if (r.top < innerHeight * 1.05 && r.bottom > -50) { el.classList.add('in'); io.unobserve(el); }
+        });
+    }
+    addEventListener('scroll', sweep, { passive: true });
+    addEventListener('resize', sweep);
+    setInterval(sweep, 800);
     scan(document.body);
     new MutationObserver(muts => muts.forEach(m => m.addedNodes.forEach(scan))).observe(document.body, { childList: true, subtree: true });
 

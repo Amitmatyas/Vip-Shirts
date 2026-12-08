@@ -429,7 +429,7 @@ async function loadMemberOrders() {
 
     } catch (error) {
         console.error('Error loading orders:', error);
-        ordersList.innerHTML = `<p style="text-align: center; color: #dc3545;">שגיאה בטעינת הזמנות: ${error.message}</p>`;
+        ordersList.innerHTML = `<p style="text-align: center; color: #ff3d2e;">שגיאה בטעינת הזמנות: ${error.message}</p>`;
     }
 }
 
@@ -1703,8 +1703,8 @@ function fetchProducts() {
     const showError = () => {
         productsContainer.innerHTML = `<div style="text-align:center;padding:60px;width:100%;grid-column:1/-1;">
             <div style="font-size:3em;margin-bottom:15px;">⚠️</div>
-            <p style="font-size:1.1em;color:#dc3545;font-weight:bold;">שגיאה בטעינת המוצרים</p>
-            <button onclick="location.reload()" style="background:#dc3545;color:white;border:none;padding:12px 24px;border-radius:12px;cursor:pointer;font-size:1em;font-weight:bold;">רענן דף</button>
+            <p style="font-size:1.1em;color:#ff3d2e;font-weight:bold;">שגיאה בטעינת המוצרים</p>
+            <button onclick="location.reload()" style="background:#ff3d2e;color:white;border:none;padding:12px 24px;border-radius:0;cursor:pointer;font-size:1em;font-weight:bold;">רענן דף</button>
         </div>`;
     };
 
@@ -2546,16 +2546,16 @@ if (emailSent) {
                     display: flex; align-items: center; justify-content: center;
                 `;
                 overlay.innerHTML = `
-                    <div style="background: white; border-radius: 16px; padding: 40px; max-width: 400px; width: 90%; text-align: center; direction: rtl;">
+                    <div style="background: white; border-radius: 0; padding: 40px; max-width: 400px; width: 90%; text-align: center; direction: rtl;">
                         <div style="font-size: 2.5em; margin-bottom: 15px;">✅</div>
                         <h2 style="color: #1a1a1a; margin-bottom: 10px;">ההזמנה בוצעה בהצלחה!</h2>
                         <p style="color: #555; margin-bottom: 8px;">תודה לך, ${name}!</p>
                         <p style="color: #555; margin-bottom: 20px;">סך הכל: <strong>${total.toFixed(2)} ₪</strong></p>
-                        <div style="background: #fff5e6; border: 1px solid #ffd54f; border-radius: 10px; padding: 15px; margin-bottom: 20px;">
+                        <div style="background: #fff5e6; border: 1px solid #ffd54f; border-radius: 0; padding: 15px; margin-bottom: 20px;">
                             <p style="color: #d35400; font-weight: 600; margin-bottom: 5px;">שגיאה בשליחת הקבלה למייל</p>
                             <p style="color: #666; font-size: 0.9em;">מעביר אותך לחשבונית בעוד...</p>
                         </div>
-                        <div style="font-size: 3em; font-weight: 900; color: #dc3545;" id="countdown-num">3</div>
+                        <div style="font-size: 3em; font-weight: 900; color: #ff3d2e;" id="countdown-num">3</div>
                     </div>
                 `;
                 document.body.appendChild(overlay);
@@ -2621,12 +2621,12 @@ function renderPayPalButton() {
                     color: #fff;
                     border: none;
                     padding: 14px;
-                    border-radius: 50px;
+                    border-radius: 0;
                     font-size: 1.05em;
                     font-weight: 800;
                     cursor: pointer;
                     font-family: 'Heebo', Arial, sans-serif;
-                    box-shadow: 0 4px 14px rgba(40,167,69,0.4);
+                    box-shadow: none;
                     transition: background 0.2s, transform 0.15s;
                 `;
                 freeOrderBtn.addEventListener('click', async () => {
@@ -2656,12 +2656,12 @@ function renderPayPalButton() {
                     color: #fff;
                     border: none;
                     padding: 14px;
-                    border-radius: 50px;
+                    border-radius: 0;
                     font-size: 1.05em;
                     font-weight: 800;
                     cursor: pointer;
                     font-family: 'Heebo', Arial, sans-serif;
-                    box-shadow: 0 4px 14px rgba(40,167,69,0.4);
+                    box-shadow: none;
                     transition: background 0.2s, transform 0.15s;
                 `;
                 adminBtn.addEventListener('click', async () => {
@@ -3172,7 +3172,7 @@ function renderCard(t) {
         let wheelIsSpinning = false;
         let wheelPendingWinnerId = null;
 
-        const WHEEL_COLORS = ['#dc3545', '#28a745', '#ffb300', '#007bff', '#8e44ad', '#17a2b8', '#e67e22', '#2c3e50'];
+        const WHEEL_COLORS = ['#ff3d2e', '#28a745', '#ffb300', '#007bff', '#8e44ad', '#17a2b8', '#e67e22', '#0b0b0c'];
 
         function openWheelModal() {
             document.getElementById('wheel-modal').classList.add('active');

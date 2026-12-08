@@ -5,6 +5,7 @@
    No gradients on purpose.
    ============================================================ */
 :root {
+  color-scheme: light;
   --paper: #f1eee6;
   --paper-2: #e7e3d8;
   --ink: #0b0b0c;
@@ -125,7 +126,7 @@ header.hero h1.hero-title {
   --tx: 0deg; --ty: 0deg;
   background: var(--white); border: var(--bw) solid var(--ink); border-radius: 0; box-shadow: var(--sh); overflow: hidden;
   transform: perspective(900px) rotateX(var(--ty)) rotateY(var(--tx));
-  transition: transform .25s var(--ease), box-shadow .25s var(--ease), translate .7s var(--ease), opacity .7s var(--ease);
+  transition: transform .25s var(--ease), box-shadow .25s var(--ease), translate .5s var(--ease), opacity .5s var(--ease);
 }
 .featured-card:hover, .category-card:hover, .product-card:hover {
   box-shadow: var(--sh-lg); translate: -4px -4px; border-color: var(--ink);
@@ -205,7 +206,7 @@ input[type="text"], input[type="email"], input[type="tel"], input[type="password
   border: var(--bw) solid var(--ink); border-radius: 0; background: var(--white); font-family: inherit; transition: box-shadow .2s, transform .2s var(--ease);
 }
 input[type], textarea, select { background-color: var(--white) !important; }
-input:focus, textarea:focus, select:focus { outline: none; box-shadow: 4px 4px 0 var(--yellow), 4px 4px 0 var(--bw) var(--ink); transform: translate(-2px, -2px); background: #fffef3; }
+input:focus, textarea:focus, select:focus { outline: none; box-shadow: 4px 4px 0 var(--ink); transform: translate(-2px, -2px); background: #fffef3; }
 .contact-section { background: var(--white); border: var(--bw) solid var(--ink); border-radius: 0; box-shadow: var(--sh-lg); }
 .contact-section h2 { text-align: center; }
 .contact-section button[type="submit"], #contact-form button { background: var(--ink) !important; color: var(--yellow) !important; border: var(--bw) solid var(--ink) !important; border-radius: 0 !important; font-family: var(--font-display); font-weight: 900; box-shadow: 5px 5px 0 var(--red); transition: transform .2s var(--ease), box-shadow .2s !important; }
@@ -248,7 +249,7 @@ input:focus, textarea:focus, select:focus { outline: none; box-shadow: 4px 4px 0
 .spark-credit strong { letter-spacing: 3px; font-family: var(--font-display); }
 
 /* ---------- Reveal on scroll (only when fx.js is active) ---------- */
-.js-fx .reveal { opacity: 0; translate: 0 46px; }
+.js-fx .reveal { opacity: 0; translate: 0 32px; }
 .js-fx .reveal.in { opacity: 1; translate: 0 0; transition-delay: var(--d, 0ms); }
 .js-fx .reveal.in:hover { transition-delay: 0ms; }
 
@@ -330,7 +331,7 @@ label, .club-form-group label, .gift-form-group label, .form-group label, .optio
 }
 .club-form-group input:focus, .gift-form-group input:focus, .gift-form-group textarea:focus, .form-group input:focus, .option-group select:focus,
 .option-group input[type="text"]:focus, .coupon-section input:focus, .gift-custom-amount input:focus {
-  outline: none; border-color: var(--ink) !important; box-shadow: 4px 4px 0 var(--yellow), 4px 4px 0 var(--bw) var(--ink) !important; transform: translate(-2px, -2px); background: #fffef3 !important;
+  outline: none; border-color: var(--ink) !important; box-shadow: 4px 4px 0 var(--ink) !important; transform: translate(-2px, -2px); background: #fffef3 !important;
 }
 .option-group select:disabled, .option-group input:disabled { background: var(--paper-2) !important; color: var(--muted); }
 .option-price-tag { color: var(--red); font-weight: 800; }
@@ -490,3 +491,31 @@ input[type="checkbox"] { accent-color: var(--ink); width: 18px; height: 18px; }
 .club-modal-body .club-form-group, .club-modal-body form { color: var(--ink); }
 .form-group textarea, #contact-form textarea, textarea { border: var(--bw) solid var(--ink) !important; border-radius: 0 !important; background: var(--white) !important; padding: 12px 14px; }
 .cart-section-title[style], .checkout-section .cart-section-title { border-bottom: 0 !important; }
+
+/* ============================================================
+   FINAL UNIFICATION PASS
+   ============================================================ */
+html { color-scheme: light; }
+/* one frame per field: ink border only. Focus = hard shadow, never extra rings */
+input, select, textarea { color: var(--ink) !important; caret-color: var(--ink); -webkit-text-fill-color: var(--ink); }
+input::placeholder, textarea::placeholder { color: #8a867b !important; -webkit-text-fill-color: #8a867b; opacity: 1; }
+input[type="checkbox"], input[type="radio"], input[type="range"] { -webkit-text-fill-color: initial; }
+input, select, textarea, .club-form-group input, .gift-form-group input, .gift-form-group textarea, .form-group input, .form-group textarea,
+.option-group select, .option-group input[type="text"], .coupon-section input, #filters input, #filters select, #contact-form input, #contact-form textarea {
+  border: var(--bw) solid var(--ink) !important; border-radius: 0 !important; background-color: var(--white) !important; outline: 0 !important; box-shadow: none !important;
+}
+input:focus, select:focus, textarea:focus, .club-form-group input:focus, .gift-form-group input:focus, .gift-form-group textarea:focus, .form-group input:focus,
+.form-group textarea:focus, .option-group select:focus, .option-group input[type="text"]:focus, .coupon-section input:focus, #contact-form input:focus, #contact-form textarea:focus {
+  outline: 0 !important; border-color: var(--ink) !important; background-color: #fffef0 !important; box-shadow: 4px 4px 0 var(--ink) !important; transform: translate(-2px, -2px);
+}
+/* wrappers that contain a field must not draw a second frame around it */
+.gift-custom-amount { padding: 0 !important; display: flex; align-items: center; }
+.gift-custom-amount input { flex: 1; border: 0 !important; box-shadow: none !important; transform: none !important; background: transparent !important; }
+.gift-custom-amount:focus-within { background: #fffef0 !important; box-shadow: 4px 4px 0 var(--ink) !important; transform: translate(-2px, -2px); }
+#global-search-inner input, #global-search-input { border: 0 !important; box-shadow: none !important; transform: none !important; background: transparent !important; }
+.wheel-add-row { gap: 10px; }
+.form-group, .club-form-group, .gift-form-group, .option-group { border: 0 !important; background: transparent !important; box-shadow: none !important; padding-left: 0; padding-right: 0; }
+select { appearance: none; -webkit-appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--ink) 50%), linear-gradient(135deg, var(--ink) 50%, transparent 50%) !important; background-position: 18px 55%, 24px 55% !important; background-size: 6px 6px, 6px 6px !important; background-repeat: no-repeat !important; padding-left: 40px !important; }
+/* text must never inherit white on a light surface */
+.club-modal-body, .gift-modal-body, .cart-content, .modal-details, .contact-section, .checkout-section, .cart-totals, .coupon-section, .points-usage-section, .club-order-item, .gift-summary-box, .gift-delivery-card, .testimonials-section { color: var(--ink); }
+.club-modal-body *, .gift-modal-body *, .cart-content *:not(button):not(.total-row.grand-total):not(.total-row.grand-total *) { color: inherit; }
