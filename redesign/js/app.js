@@ -115,10 +115,7 @@ let giftCurrentStep = 1;
         let pendingGiftLinkIndex = 0;
 
 
-           const ADMIN_PHONE_MAP = {
-    'admin1': '0534818358',
-    'admin2': '0552724255'
-};
+           const ADMIN_PHONE_MAP = { 'admin1': true, 'admin2': true }; // #admin1 / #admin2 open the manual-order checkout (admin login required)
 
 
 function detectAdminCodeFromUrl() {
@@ -136,10 +133,10 @@ function isAdminMode() {
     return ADMIN_MODE_CODE !== null;
 }
 
+// Manual (unpaid) orders need the admin to be logged in to the admin panel in this browser.
+// The server refuses them otherwise.
 function isAdminClubMember() {
-    if (!ADMIN_MODE_CODE || !currentClubMember) return false;
-    const allowedPhone = ADMIN_PHONE_MAP[ADMIN_MODE_CODE];
-    return currentClubMember.phone === allowedPhone;
+    return !!ADMIN_MODE_CODE && firebase.vip.hasAdminToken();
 }
 
 function isAdminCheckoutActive() {
@@ -291,6 +288,11 @@ function openCart() {
 
         async function loadClubMember() {
             const memberData = localStorage.getItem('vipshirts_club_member');
+            if (memberData && !firebase.vip.hasMemberToken()) {
+                // Saved before logins moved to the server: ask the member to log in again.
+                localStorage.removeItem('vipshirts_club_member');
+                return false;
+            }
             if (memberData) {
                 try {
                     const member = JSON.parse(memberData);
@@ -305,6 +307,7 @@ function openCart() {
                     }
                 } catch (e) {
                     localStorage.removeItem('vipshirts_club_member');
+                    if (e && e.code === 'permission-denied') firebase.vip.logoutMember();
                 }
             }
             return false;
@@ -909,19 +912,14 @@ function addGiftCardToCart() {
             const password = document.getElementById('login-password').value;
             
             try {
-                const membersSnapshot = await db.collection('ClubMembers')
-                    .where('email', '==', email)
-                    .where('password', '==', password)
-                    .limit(1)
-                    .get();
-                
-                if (membersSnapshot.empty) {
-                    showClubMessage('אימייל או סיסמה שגויים', 'error');
+                let member;
+                try {
+                    member = await firebase.vip.memberLogin(email, password);
+                } catch (err) {
+                    showClubMessage(err.status === 401 || err.status === 429 ? err.message : 'שגיאה בהתחברות', 'error');
                     return;
                 }
-                
-                const memberDoc = membersSnapshot.docs[0];
-                currentClubMember = { id: memberDoc.id, ...memberDoc.data() };
+                currentClubMember = member;
                 saveClubMember();
                 updateClubButton();
                 updateClubModal();
@@ -1068,30 +1066,15 @@ function addGiftCardToCart() {
             }
             
             try {
-                const existingSnapshot = await db.collection('ClubMembers')
-                    .where('email', '==', email)
-                    .limit(1)
-                    .get();
-                
-                if (!existingSnapshot.empty) {
-                    showClubMessage('האימייל כבר רשום במערכת', 'error');
+                let member;
+                try {
+                    member = await firebase.vip.register({ name, email, phone, password, address: '' });
+                } catch (err) {
+                    showClubMessage(err.status && err.status < 500 ? err.message : 'שגיאה ברישום', 'error');
                     return;
                 }
-                
-                const newMember = {
-                    name: name,
-                    email: email,
-                    phone: phone,
-                    password: password,
-                    points: 0,
-                    address: '',
-                    joinDate: firebase.firestore.FieldValue.serverTimestamp(),
-                    totalSpent: 0,
-                    orderCount: 0
-                };
-                
-                const memberRef = await db.collection('ClubMembers').add(newMember);
-                currentClubMember = { id: memberRef.id, ...newMember };
+                const memberRef = { id: member.id };
+                currentClubMember = member;
                 saveClubMember();
                 updateClubButton();
                 updateClubModal();
@@ -1146,6 +1129,7 @@ document.getElementById('club-profile-form').addEventListener('submit', async (e
 });
 
 document.getElementById('club-logout-btn').addEventListener('click', () => {
+    firebase.vip.logoutMember();
     currentClubMember = null;
     pointsToUse = 0;
     pointsDiscount = 0;
@@ -2031,9 +2015,9 @@ applyCouponBtn.addEventListener('click', async () => {
                 console.error('Gift card check error:', e);
             }
 
-            if (!settings || !settings.Coupons) { couponMessage.innerHTML = '<span style="color: red;">קוד קופון לא תקין</span>'; return; }
-            
-            const coupon = settings.Coupons.find(c => c.Code === code);
+            let coupon = null;
+            try { coupon = await firebase.vip.coupon(code); }
+            catch (e) { couponMessage.innerHTML = '<span style="color: red;">' + (e.status === 429 ? e.message : 'שגיאה בבדיקת הקופון') + '</span>'; return; }
             if (!coupon) { couponMessage.innerHTML = '<span style="color: red;">קוד קופון לא קיים</span>'; return; }
             appliedGiftCard = null;
             
@@ -2378,13 +2362,7 @@ function closeProductModal() {
                 linkedOrderId: null
             };
             try {
-                const ordersSnapshot = await db.collection('orders')
-                    .where('customerPhone', '==', contactData.phone)
-                    .where('customerEmail', '==', contactData.email).get();
-                if (!ordersSnapshot.empty && ordersSnapshot.docs.length === 1) {
-                    contactData.linkedOrderId = ordersSnapshot.docs[0].id;
-                }
-                await db.collection('ContactLeads').add(contactData);
+                await db.collection('ContactLeads').add(contactData); // the server links it to the customer's order
                 alert('הפנייה נשלחה בהצלחה! ניצור איתך קשר בהקדם.');
                 contactForm.reset();
             } catch (error) {
@@ -2416,21 +2394,9 @@ function closeProductModal() {
                 const clubPassword = document.getElementById('club-password').value;
                 if (clubPassword && clubPassword.length >= 6) {
                     try {
-                        const newMember = {
-                            name: name,
-                            email: email,
-                            phone: phone,
-                            password: clubPassword,
-                            points: 0,
-                            address: address,
-                            joinDate: firebase.firestore.FieldValue.serverTimestamp(),
-                            totalSpent: 0,
-                            orderCount: 0
-                        };
-                        
-                        const memberRef = await db.collection('ClubMembers').add(newMember);
-                        clubMemberId = memberRef.id;
-                        currentClubMember = { id: memberRef.id, ...newMember };
+                        const member = await firebase.vip.register({ name, email, phone, password: clubPassword, address });
+                        clubMemberId = member.id;
+                        currentClubMember = member;
                         saveClubMember();
                         updateClubButton();
                     } catch (error) {
@@ -2496,30 +2462,10 @@ const purchasedGiftCards = cart.filter(item => item.isGiftCard && item.giftCardD
                 }
             }
 
-            // עדכון יתרת שובר המתנה אם נוצל
-            if (appliedGiftCard && giftDiscountApplied > 0) {
-                try {
-                    const newRemaining = parseFloat((appliedGiftCard.remainingAmount - giftDiscountApplied).toFixed(2));
-                    await db.collection('GiftCards').doc(appliedGiftCard.id).update({
-                        remainingAmount: newRemaining,
-                        status: newRemaining <= 0 ? 'redeemed' : 'partially_used',
-                        redemptions: firebase.firestore.FieldValue.arrayUnion({
-                            orderId: orderRef.id,
-                            amountUsed: giftDiscountApplied,
-                            date: new Date().toISOString()
-                        })
-                    });
-                } catch (e) { console.error('Error updating gift card balance:', e); }
-            }
+            // The server takes the gift card balance and club points off when it saves the order.
 
             if (clubMemberId) {
                 try {
-                    await db.collection('ClubMembers').doc(clubMemberId).update({
-                        points: firebase.firestore.FieldValue.increment(pointsEarned - pointsToUse),
-                        totalSpent: firebase.firestore.FieldValue.increment(total),
-                        orderCount: firebase.firestore.FieldValue.increment(1)
-                    });
-                    
                     if (currentClubMember) {
                         currentClubMember.points = (currentClubMember.points || 0) + pointsEarned - pointsToUse;
                         currentClubMember.totalSpent = (currentClubMember.totalSpent || 0) + total;

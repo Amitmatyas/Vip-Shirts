@@ -10,6 +10,13 @@
     var API = (window.VIPDB_URL || 'https://spark.taildf6d08.ts.net:8443').replace(/\/$/, '');
     window.VIPDB_URL = API;
     var CACHE = 'vipdb:';
+    // Login tokens. The admin's and the club member's are kept apart; a page can use a
+    // one-off member token (customer.html) without touching the saved one.
+    var TOKENS = { admin: 'vipdb_admin_token', member: 'vipdb_member_token' };
+    var pageMemberToken = null;
+    function getToken(kind) { try { return localStorage.getItem(TOKENS[kind]); } catch (e) { return null; } }
+    function setToken(kind, t) { try { if (t) localStorage.setItem(TOKENS[kind], t); else localStorage.removeItem(TOKENS[kind]); } catch (e) {} }
+    function tokenFor() { return getToken('admin') || pageMemberToken || getToken('member'); }
 
     function Timestamp(seconds, nanoseconds) { this.seconds = seconds; this.nanoseconds = nanoseconds || 0; }
     Timestamp.prototype.toMillis = function () { return this.seconds * 1000 + Math.floor(this.nanoseconds / 1e6); };
@@ -59,12 +66,15 @@
 
     function call(method, path, body) {
         var opts = { method: method, headers: {} };
+        var t = tokenFor();
+        if (t) opts.headers.authorization = 'Bearer ' + t;
         if (body !== undefined) { opts.headers['content-type'] = 'application/json'; opts.body = JSON.stringify(body); }
         return fetch(API + path, opts).then(function (r) {
             return r.json().catch(function () { return {}; }).then(function (j) {
                 if (!r.ok) {
                     var e = new Error(j.error || ('HTTP ' + r.status));
-                    e.code = r.status === 404 ? 'not-found' : r.status === 400 ? 'invalid-argument' : 'unavailable';
+                    e.code = r.status === 404 ? 'not-found' : r.status === 400 ? 'invalid-argument' : r.status === 403 || r.status === 401 ? 'permission-denied' : r.status === 429 ? 'resource-exhausted' : 'unavailable';
+                    e.status = r.status;
                     throw e;
                 }
                 return j;
@@ -170,11 +180,51 @@
     // Upload an image file to our server. Resolves to its public URL.
     function uploadImage(file) {
         var fd = new FormData(); fd.append('image', file);
-        return fetch(API + '/api/upload', { method: 'POST', body: fd }).then(function (r) { return r.json(); }).then(function (j) {
+        var t = tokenFor();
+        return fetch(API + '/api/upload', { method: 'POST', body: fd, headers: t ? { authorization: 'Bearer ' + t } : {} }).then(function (r) { return r.json(); }).then(function (j) {
             if (!j.success) throw new Error(j.error || 'Upload failed');
             return j.data.url;
         });
     }
+
+    // Logins and other things that are not plain document reads/writes.
+    var vip = {
+        // Admin panel login. remember: stay logged in for 30 days instead of 1.
+        adminLogin: function (username, password, remember) {
+            return call('POST', '/api/auth/admin', { username: username, password: password, remember: !!remember })
+                .then(function (j) { setToken('admin', j.token); return true; });
+        },
+        // Club member login / sign-up. Resolve to the member (without any password field).
+        memberLogin: function (email, password) {
+            return call('POST', '/api/auth/member', { email: email, password: password })
+                .then(function (j) { setToken('member', j.token); return j.member; });
+        },
+        register: function (member) {
+            return call('POST', '/api/auth/register', member)
+                .then(function (j) { setToken('member', j.token); return j.member; });
+        },
+        logoutMember: function () { setToken('member', null); },
+        logoutAdmin: function () { setToken('admin', null); },
+        hasMemberToken: function () { return !!getToken('member'); },
+        hasAdminToken: function () { return !!getToken('admin'); },
+        // Is the saved admin login still valid? Clears it if not.
+        checkAdmin: function () {
+            if (!getToken('admin')) return Promise.resolve(false);
+            return call('GET', '/api/auth/me').then(function (j) {
+                if (j.role !== 'admin') setToken('admin', null);
+                return j.role === 'admin';
+            }).catch(function () { return false; });
+        },
+        // A link that logs a customer in to their personal page (customer.html), valid 14 days.
+        memberLink: function (memberId) {
+            return call('POST', '/api/auth/member-link', { id: memberId }).then(function (j) { return j.token; });
+        },
+        usePageMemberToken: function (t) { pageMemberToken = t; },
+        coupon: function (code) {
+            return call('POST', '/api/coupon', { code: code }).then(function (j) { return j.coupon; })
+                .catch(function (e) { if (e.status === 404) return null; throw e; });
+        }
+    };
 
     var app = { name: '[DEFAULT]', options: {} };
     window.firebase = {
@@ -182,6 +232,7 @@
         initializeApp: function (cfg) { app.options = cfg || {}; if (!this.apps.length) this.apps.push(app); return app; },
         app: function () { return app; },
         firestore: firestore,
-        uploadImage: uploadImage
+        uploadImage: uploadImage,
+        vip: vip
     };
 })();

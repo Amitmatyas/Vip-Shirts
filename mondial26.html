@@ -7,6 +7,15 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
 <script src="js/vipdb.js"></script>
+<script>
+// Admin tool: needs the admin login from admin.html in this browser (the server refuses otherwise).
+firebase.vip.checkAdmin().then(function (ok) {
+    if (ok) return;
+    document.documentElement.innerHTML = '<body style="font-family:Heebo,Arial,sans-serif;direction:rtl;display:grid;place-items:center;min-height:100vh;margin:0;background:#0b0b0c;color:#fff">'
+        + '<div style="text-align:center"><p style="font-size:1.2rem">צריך להתחבר לפאנל הניהול כדי להשתמש בעמוד הזה.</p>'
+        + '<a href="admin.html" style="color:#ffd60a;font-weight:700">כניסה לפאנל הניהול</a></div></body>';
+});
+</script>
 <style>
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 :root {
@@ -529,7 +538,6 @@ const firebaseConfig = {
 };
 firebase.initializeApp(firebaseConfig);
 const db = firebase.firestore();
-const IMGBB_API_KEY = '949918f473144748f8dea05705ac165a';
 
 /* ── State ── */
 let allProducts = [];

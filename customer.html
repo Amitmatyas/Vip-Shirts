@@ -236,16 +236,24 @@
             return;
         }
 
-        const email = decodeURIComponent(hash);
+        // The link carries a signed login (made by the admin panel, valid 14 days): #t=<token>
+        const token = new URLSearchParams(hash).get('t');
+        let memberId = null;
+        try { memberId = JSON.parse(atob(token.split('.')[0].replace(/-/g, '+').replace(/_/g, '/'))).id; } catch (e) {}
+        if (!token || !memberId) {
+            document.getElementById('loading-state').innerHTML = '<div class="message error">הקישור אינו תקין. בקשו קישור חדש.</div>';
+            return;
+        }
+        firebase.vip.usePageMemberToken(token);
 
         try {
-            const snap = await db.collection('ClubMembers').where('email', '==', email).limit(1).get();
-            if (snap.empty) {
+            const doc = await db.collection('ClubMembers').doc(memberId).get();
+            if (!doc.exists) {
                 document.getElementById('loading-state').innerHTML = '<div class="message error">לקוח לא נמצא</div>';
                 return;
             }
 
-            userData = { id: snap.docs[0].id, ...snap.docs[0].data() };
+            userData = { id: doc.id, ...doc.data() };
 
             document.getElementById('user-greeting').textContent = userData.name || '';
             document.getElementById('field-name').value = userData.name || '';
@@ -276,7 +284,8 @@
             loadLeads(userData.email);
 
         } catch (e) {
-            showStatus("שגיאה בטעינת נתונים", "error");
+            if (e.code === 'permission-denied') document.getElementById('loading-state').innerHTML = '<div class="message error">תוקף הקישור פג. בקשו קישור חדש.</div>';
+            else showStatus("שגיאה בטעינת נתונים", "error");
         }
     }
 

@@ -221,6 +221,15 @@
 </div>
 
 <script src="js/vipdb.js"></script>
+<script>
+// Admin tool: needs the admin login from admin.html in this browser (the server refuses otherwise).
+firebase.vip.checkAdmin().then(function (ok) {
+    if (ok) return;
+    document.documentElement.innerHTML = '<body style="font-family:Heebo,Arial,sans-serif;direction:rtl;display:grid;place-items:center;min-height:100vh;margin:0;background:#0b0b0c;color:#fff">'
+        + '<div style="text-align:center"><p style="font-size:1.2rem">צריך להתחבר לפאנל הניהול כדי להשתמש בעמוד הזה.</p>'
+        + '<a href="admin.html" style="color:#ffd60a;font-weight:700">כניסה לפאנל הניהול</a></div></body>';
+});
+</script>
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
 
 <script>

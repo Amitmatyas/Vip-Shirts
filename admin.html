@@ -1065,6 +1065,10 @@
 
         .bulk-progress-text { font-size: 0.9em; color: #666; text-align: center; }
     </style>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&family=Rubik:wght@600;700;800&display=swap">
+    <link rel="stylesheet" href="css/admin.css">
     <link rel="preconnect" href="https://spark.taildf6d08.ts.net:8443" crossorigin>
     <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
     <link rel="dns-prefetch" href="https://spark.taildf6d08.ts.net:8443">
@@ -1078,7 +1082,8 @@
             <img loading="lazy" decoding="async" src="logo.png" alt="VIP Shirts" style="width: 200px; height: auto; display: block; margin: 0 auto 20px;">
             <h2>פאנל ניהול VIP Shirts</h2>
             <input type="text" id="username" placeholder="שם משתמש" autofocus>
-            <input type="password" id="password" placeholder="סיסמה">
+            <input type="password" id="password" placeholder="סיסמה" autocomplete="current-password">
+            <label class="remember-row"><input type="checkbox" id="remember-me"> השאר אותי מחובר ל-30 יום</label>
             <button id="login-button">התחבר</button>
             <p id="login-error-message" style="display: none;"></p>
         </div>
@@ -1093,25 +1098,29 @@
         <div class="sidebar">
             <div class="sidebar-header">
                 <img loading="lazy" decoding="async" src="logo.png" alt="VIP Shirts">
-                <h1>פאנל ניהול</h1>
+                <h1>VIP Shirts<small>פאנל ניהול</small></h1>
             </div>
-<div class="sidebar-menu">
-    <div class="menu-item active" data-section="categories">קטגוריות</div>
-    <div class="menu-item" data-section="products">מוצרים</div>
-    <div class="menu-item" data-section="orders">הזמנות</div>
-    <div class="menu-item" data-section="leads">פניות</div>
-    <div class="menu-item" data-section="customers">מועדון לקוחות</div>
-    <div class="menu-item" data-section="mailing">דיוור</div>
-    <div class="menu-item" data-section="giftcards">שוברים</div>
-    <div class="menu-item" data-section="testimonials">לקוחות ממליצים</div>
-    <div class="menu-item" data-section="bulk-edit">עריכה מרובה</div>
-    <div class="menu-item" data-section="settings">הגדרות</div>
+<nav class="sidebar-menu">
+    <div class="menu-group">חנות</div>
+    <div class="menu-item active" data-section="categories" role="button" tabindex="0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg><span>קטגוריות</span></div>
+    <div class="menu-item" data-section="products" role="button" tabindex="0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3 4 6l2 4 2-1v12h8V9l2 1 2-4-4-3h-2a2 2 0 0 1-4 0z"/></svg><span>מוצרים</span></div>
+    <div class="menu-item" data-section="bulk-edit" role="button" tabindex="0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4"/></svg><span>עריכה מרובה</span></div>
+    <div class="menu-group">מכירות</div>
+    <div class="menu-item" data-section="orders" role="button" tabindex="0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12l1 18H5zM9 7a3 3 0 0 0 6 0"/></svg><span>הזמנות</span></div>
+    <div class="menu-item" data-section="giftcards" role="button" tabindex="0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18v4H3zM5 12h14v9H5zM12 8v13M12 8c-2-4-6-4-6-1.5S10 8 12 8zm0 0c2-4 6-4 6-1.5S14 8 12 8z"/></svg><span>שוברים</span></div>
+    <div class="menu-group">לקוחות</div>
+    <div class="menu-item" data-section="leads" role="button" tabindex="0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><span>פניות</span></div>
+    <div class="menu-item" data-section="customers" role="button" tabindex="0"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/></svg><span>מועדון לקוחות</span></div>
+    <div class="menu-item" data-section="mailing" role="button" tabindex="0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3z"/><path d="m3 6 9 7 9-7"/></svg><span>דיוור</span></div>
+    <div class="menu-item" data-section="testimonials" role="button" tabindex="0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg><span>לקוחות ממליצים</span></div>
+    <div class="menu-group">מערכת</div>
+    <div class="menu-item" data-section="settings" role="button" tabindex="0"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span>הגדרות</span></div>
     <div class="sidebar-footer" style="padding: 20px; border-top: 1px solid rgba(255,255,255,0.1); margin-top: auto;">
     <button id="logout-button" class="btn btn-danger" style="width: 100%; display: flex; align-items: center; justify-content: center; gap: 8px;">
         <span>התנתקות</span>
     </button>
 </div>
-</div>
+</nav>
         </div>
 
         <div class="main-content">
@@ -1862,9 +1871,7 @@ function fetchSettingsMain() {
     return _settingsMainInFlight;
 }
 
-const IMGBB_API_KEY = '949918f473144748f8dea05705ac165a';
-const ADMIN_USERNAME = 'Imri';
-const ADMIN_PASSWORD = 'imrispak27';
+// The admin login is checked on the server (firebase.vip.adminLogin); no password lives in this page.
 
 let products = [];
 let categories = [];
@@ -2070,13 +2077,11 @@ async function onSuccessfulLogin() {
     }
 }
 
-// הפעלת הטעינה המקדימה מיד עם כניסה לעמוד - עוד לפני הזנת סיסמה
-window.addEventListener('DOMContentLoaded', () => {
-    startPreload();
-
-    // בדיקה האם המשתמש כבר מחובר (Auto-login)
-    const isLogged = localStorage.getItem('vip_admin_logged');
-    if (isLogged === 'true') {
+// Auto-login when this browser still holds a valid admin login (checked by the server).
+window.addEventListener('DOMContentLoaded', async () => {
+    localStorage.removeItem('vip_admin_logged'); // old flag, no longer trusted
+    if (await firebase.vip.checkAdmin()) {
+        startPreload();
         onSuccessfulLogin();
     }
 });
@@ -2084,25 +2089,25 @@ window.addEventListener('DOMContentLoaded', () => {
 loginButton.addEventListener('click', async () => {
     const u = usernameInput.value.trim();
     const p = passwordInput.value;
-
-    if (u === ADMIN_USERNAME && p === ADMIN_PASSWORD) {
-        // שאלה לגבי התחברות אוטומטית
-        const rememberMe = confirm("האם תרצה להיכנס אוטומטית לפאנל הניהול בפעמים הבאות?");
-        if (rememberMe) {
-            localStorage.setItem('vip_admin_logged', 'true');
-        }
-        
+    const rememberBox = document.getElementById('remember-me');
+    loginButton.disabled = true;
+    try {
+        await firebase.vip.adminLogin(u, p, rememberBox ? rememberBox.checked : false);
+        passwordInput.value = '';
+        startPreload();
         onSuccessfulLogin();
-    } else {
-        loginErrorMessage.textContent = 'שם משתמש או סיסמה שגויים.';
+    } catch (err) {
+        loginErrorMessage.textContent = err.status === 401 || err.status === 429 ? err.message : 'שגיאה בהתחברות. נסו שוב.';
         loginErrorMessage.style.display = 'block';
+    } finally {
+        loginButton.disabled = false;
     }
 });
 
 // כפתור התנתקות
 logoutButton.addEventListener('click', () => {
     if (confirm("האם אתה בטוח שברצונך להתנתק?")) {
-        localStorage.removeItem('vip_admin_logged');
+        firebase.vip.logoutAdmin();
         location.reload(); // רענון הדף מחזיר למסך ההתחברות
     }
 });
@@ -4656,7 +4661,7 @@ async function fetchCustomers(searchTerm = '') {
                         <button class="btn btn-dark btn-edit-customer" data-customer-id="${customer.id}" onclick="event.stopPropagation()">ערוך פרטים</button>
                         <button class="btn btn-primary btn-view-orders" data-customer-id="${customer.id}" data-customer-email="${customer.email}" onclick="event.stopPropagation()">הזמנות</button>
                         <button class="btn btn-secondary btn-view-leads" data-customer-id="${customer.id}" data-customer-email="${customer.email}" data-customer-phone="${customer.phone}" onclick="event.stopPropagation()">פניות</button>
-                        <button class="btn btn-success btn-copy-reset-link" data-customer-email="${customer.email}" onclick="event.stopPropagation()" title="העתק קישור איפוס">קישור</button>
+                        <button class="btn btn-success btn-copy-reset-link" data-customer-id="${customer.id}" data-customer-email="${customer.email}" onclick="event.stopPropagation()" title="העתק קישור איפוס">קישור</button>
                         <button class="btn btn-danger btn-delete-customer" data-customer-id="${customer.id}" onclick="event.stopPropagation()">מחק</button>
                     </div>
                 </div>
@@ -4680,8 +4685,8 @@ async function fetchCustomers(searchTerm = '') {
 
         document.querySelectorAll('.btn-copy-reset-link').forEach(btn => {
             btn.addEventListener('click', () => {
-                const resetLink = `${window.location.origin}/customer.html#${encodeURIComponent(btn.dataset.customerEmail)}`;
-                navigator.clipboard.writeText(resetLink).then(() => {
+                firebase.vip.memberLink(btn.dataset.customerId)
+                    .then(token => navigator.clipboard.writeText(`${window.location.origin}/customer.html#t=${token}`)).then(() => {
                     const originalText = btn.innerHTML;
                     btn.innerHTML = '✓ הועתק';
                     btn.style.background = '#27ae60';
@@ -6355,5 +6360,11 @@ if (e.target === document.getElementById('product-link-modal')) {
 });
         
     </script>
+<script>
+// Sidebar items work from the keyboard too.
+document.querySelectorAll('.menu-item').forEach(function (item) {
+    item.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); item.click(); } });
+});
+</script>
 </body>
 </html>
