@@ -505,3 +505,17 @@ body.om-locked { overflow: hidden; }
   .om-foot-tools .btn { flex: none; }
   .om-drawer-head h3 { font-size: 1.1rem; }
 }
+
+/* icons (js/admin-icons.js) */
+.ico { width: 1.15em; height: 1.15em; flex: none; vertical-align: -0.2em; display: inline-block; }
+.btn .ico, .om-link .ico, .om-mini .ico { margin-inline-end: 2px; }
+.btn:has(.ico) { display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+.om-icon-btn .ico, .om-drawer-close .ico { width: 18px; height: 18px; margin: 0; }
+.om-drawer-close { display: grid; place-items: center; }
+.om-thumb-ph .ico, .om-item-img span .ico { width: 55%; height: 55%; color: var(--muted); }
+.om-items-text small .ico { width: 1em; height: 1em; vertical-align: -0.15em; }
+.om-gift-check .ico { width: 28px; height: 28px; stroke-width: 3; }
+.ico-star { color: #f5b301; }
+.close-button { display: grid !important; place-items: center; }
+.close-button .ico { width: 18px; height: 18px; }
+.om-icon-danger { color: var(--red); }

@@ -99,7 +99,7 @@ function render() {
     $('#om-sub').textContent = `${orders.length} הזמנות במערכת · מוצגות ${rows.length}`;
     renderBulk();
     if (!rows.length) {
-        list.innerHTML = `<div class="om-empty">${filter.q || filter.payment || filter.from || filter.to ? 'אין הזמנות שמתאימות לסינון.' : filter.tab === 'open' ? 'אין הזמנות פתוחות. 🎉' : 'אין הזמנות כאן.'}</div>`;
+        list.innerHTML = `<div class="om-empty">${filter.q || filter.payment || filter.from || filter.to ? 'אין הזמנות שמתאימות לסינון.' : filter.tab === 'open' ? 'אין הזמנות פתוחות.' : 'אין הזמנות כאן.'}</div>`;
         return;
     }
     const allSel = rows.every((o) => selected.has(o.id));
@@ -126,7 +126,7 @@ function rowHtml(o) {
     const st = statusOf(o);
     const items = itemsOf(o);
     const qty = items.reduce((s, i) => s + (num(i.quantity) || 1), 0);
-    const thumbs = items.slice(0, 3).map((i) => { const src = imgOf(i); return src ? `<img src="${esc(src)}" alt="" loading="lazy">` : '<span class="om-thumb-ph">👕</span>'; }).join('');
+    const thumbs = items.slice(0, 3).map((i) => { const src = imgOf(i); return src ? `<img src="${esc(src)}" alt="" loading="lazy">` : `<span class="om-thumb-ph">${ico('shirt')}</span>`; }).join('');
     const names = items.map((i) => esc(i.productName || i.name || 'פריט')).slice(0, 2).join(' · ') + (items.length > 2 ? ` ועוד ${items.length - 2}` : '');
     const pay = PAYMENTS[o.paymentType] || o.paymentType || '—';
     return `
@@ -134,14 +134,14 @@ function rowHtml(o) {
         <label class="om-check om-stop"><input type="checkbox" class="om-row-check" ${selected.has(o.id) ? 'checked' : ''} aria-label="בחר הזמנה"></label>
         <div class="om-c-id"><strong>#${shortId(o.id)}</strong><span>${fmtDate(toDate(o.orderDate))}</span></div>
         <div class="om-c-cust"><strong>${esc(o.customerName || 'ללא שם')}</strong><span dir="ltr">${esc(o.customerPhone || o.customerEmail || '')}</span></div>
-        <div class="om-c-items"><div class="om-thumbs">${thumbs}</div><div class="om-items-text"><span>${names || '—'}</span><small>${qty} יח׳${o.orderNotes ? ' · 📝 הערה' : ''}${o.adminStatus ? ' · 🔒 פנימי' : ''}</small></div></div>
+        <div class="om-c-items"><div class="om-thumbs">${thumbs}</div><div class="om-items-text"><span>${names || '—'}</span><small>${qty} יח׳${o.orderNotes ? ` · ${ico('note')} הערה` : ''}${o.adminStatus ? ` · ${ico('lock')} פנימי` : ''}</small></div></div>
         <div class="om-c-total"><strong>${money(o.totalAmount)}</strong><span class="om-pay ${isPaid(o) ? '' : 'om-unpaid'}">${esc(pay)}${isPaid(o) ? '' : ' · לא שולם'}</span></div>
         <div class="om-c-status om-stop">
             <select class="om-status-select om-badge-${st}" aria-label="סטטוס">${Object.entries(STATUSES).map(([k, v]) => `<option value="${k}" ${k === st ? 'selected' : ''}>${v}</option>`).join('')}</select>
         </div>
         <div class="om-c-actions om-stop">
-            <button type="button" class="om-icon-btn om-act-invoice" title="העתק קישור לחשבונית" aria-label="העתק קישור לחשבונית">🔗</button>
-            <button type="button" class="om-icon-btn om-icon-danger om-act-delete" title="מחק הזמנה" aria-label="מחק הזמנה">🗑</button>
+            <button type="button" class="om-icon-btn om-act-invoice" title="העתק קישור לחשבונית" aria-label="העתק קישור לחשבונית">${ico('link')}</button>
+            <button type="button" class="om-icon-btn om-icon-danger om-act-delete" title="מחק הזמנה" aria-label="מחק הזמנה">${ico('trash')}</button>
         </div>
     </div>`;
 }
@@ -380,7 +380,7 @@ function drawEditor() {
             <p>${isNew ? 'הזמנה ידנית מהפאנל' : `${fmtDate(date)}${d.lastEditedAt ? ' · נערכה ' + fmtDate(toDate(d.lastEditedAt)) : ''}`}</p>
         </div>
         <select id="om-f-status" class="om-badge-${esc(d.fulfillment)}" aria-label="סטטוס">${Object.entries(STATUSES).map(([k, v]) => `<option value="${k}" ${k === d.fulfillment ? 'selected' : ''}>${v}</option>`).join('')}</select>
-        <button type="button" class="om-drawer-close" aria-label="סגור">✕</button>
+        <button type="button" class="om-drawer-close" aria-label="סגור">${ico('x')}</button>
     </header>
     <div class="om-drawer-body">
         <section class="om-card">
@@ -392,16 +392,16 @@ function drawEditor() {
                 <label class="om-field om-span2">כתובת למשלוח<input id="om-f-address" value="${esc(d.customerAddress)}"></label>
             </div>
             ${!isNew && (d.customerPhone || d.customerEmail) ? `<div class="om-quick">
-                ${d.customerPhone ? `<a class="om-link" href="https://wa.me/${esc(waPhone(d.customerPhone))}" target="_blank" rel="noopener">וואטסאפ</a><a class="om-link" href="tel:${esc(d.customerPhone)}">חיוג</a>` : ''}
-                ${d.customerEmail ? `<a class="om-link" href="mailto:${esc(d.customerEmail)}">מייל</a>` : ''}
+                ${d.customerPhone ? `<a class="om-link" href="https://wa.me/${esc(waPhone(d.customerPhone))}" target="_blank" rel="noopener">${ico('chat')} וואטסאפ</a><a class="om-link" href="tel:${esc(d.customerPhone)}">${ico('phone')} חיוג</a>` : ''}
+                ${d.customerEmail ? `<a class="om-link" href="mailto:${esc(d.customerEmail)}">${ico('mail')} מייל</a>` : ''}
                 <span class="om-muted">${customerHistory(d)}</span></div>` : ''}
         </section>
 
         <section class="om-card">
             <div class="om-card-title"><h4>פריטים</h4>
                 <div class="om-card-actions">
-                    <button type="button" class="btn btn-secondary om-sm" id="om-add-custom">+ פריט ידני</button>
-                    <button type="button" class="btn btn-success om-sm" id="om-add-product">+ הוסף מוצר</button>
+                    <button type="button" class="btn btn-secondary om-sm" id="om-add-custom">${ico('plus')} פריט ידני</button>
+                    <button type="button" class="btn btn-success om-sm" id="om-add-product">${ico('plus')} הוסף מוצר</button>
                 </div>
             </div>
             <div id="om-items"></div>
@@ -438,11 +438,11 @@ function drawEditor() {
         ${isNew
             ? `<label class="om-switch"><input type="checkbox" id="om-f-send" ${ed.sendReceipt ? 'checked' : ''}><span>שלח קבלה ללקוח במייל</span></label>`
             : `<div class="om-foot-tools">
-                <button type="button" class="btn btn-secondary om-sm" id="om-send">שלח קבלה במייל</button>
-                <button type="button" class="btn btn-secondary om-sm" id="om-invoice-copy">העתק קישור חשבונית</button>
-                <a class="btn btn-secondary om-sm" id="om-invoice-open" href="${SITE}/invoice.html#${esc(ed.id)}" target="_blank" rel="noopener">פתח חשבונית</a>
-                <button type="button" class="btn btn-secondary om-sm" id="om-duplicate">שכפל הזמנה</button>
-                <button type="button" class="btn btn-danger om-sm" id="om-delete">מחק הזמנה</button>
+                <button type="button" class="btn btn-secondary om-sm" id="om-send">${ico('mail')} שלח קבלה במייל</button>
+                <button type="button" class="btn btn-secondary om-sm" id="om-invoice-copy">${ico('link')} העתק קישור חשבונית</button>
+                <a class="btn btn-secondary om-sm" id="om-invoice-open" href="${SITE}/invoice.html#${esc(ed.id)}" target="_blank" rel="noopener">${ico('external')} פתח חשבונית</a>
+                <button type="button" class="btn btn-secondary om-sm" id="om-duplicate">${ico('copy')} שכפל הזמנה</button>
+                <button type="button" class="btn btn-danger om-sm" id="om-delete">${ico('trash')} מחק הזמנה</button>
             </div>`}
         <div class="om-foot-main">
             <button type="button" class="btn btn-secondary" id="om-cancel">${isNew ? 'ביטול' : 'סגור'}</button>
@@ -480,7 +480,7 @@ function drawEditor() {
                 await sendReceipt({ ...d, id: ed.id, totalAmount: edTotals().total });
                 await db.collection('orders').doc(ed.id).update({ history: [...(d.history || []), { at: Date.now(), text: `קבלה נשלחה ל-${d.customerEmail}` }] });
                 toast('הקבלה נשלחה', 'ok'); ed.dirty = false; await fetchOrders(); openOrder(d.id || ed.id);
-            } catch (e) { console.error(e); toast('שליחת המייל נכשלה', 'err'); b.disabled = false; b.textContent = 'שלח קבלה במייל'; }
+            } catch (e) { console.error(e); toast('שליחת המייל נכשלה', 'err'); b.disabled = false; b.innerHTML = ico('mail') + ' שלח קבלה במייל'; }
         });
         $('#om-invoice-copy').addEventListener('click', () => copy(`${SITE}/invoice.html#${ed.id}`));
         $('#om-duplicate').addEventListener('click', () => {
@@ -538,14 +538,14 @@ function drawItems() {
             `<label class="om-opt">${esc(k)}<input data-idx="${idx}" data-field="${esc(k)}" class="om-opt-in" value="${esc(v)}"></label>`).join('');
         return `
         <div class="om-item ${i.isFreebie ? 'om-item-free' : ''}" data-idx="${idx}">
-            <div class="om-item-img">${src ? `<img src="${esc(src)}" alt="">` : '<span>👕</span>'}</div>
+            <div class="om-item-img">${src ? `<img src="${esc(src)}" alt="">` : `<span>${ico('shirt')}</span>`}</div>
             <div class="om-item-main">
                 <div class="om-item-top">
                     ${p ? `<strong>${esc(i.productName || i.name)}</strong>` : `<input class="om-item-name-input" data-idx="${idx}" value="${esc(i.productName || i.name || '')}" placeholder="שם הפריט">`}
                     <button type="button" class="om-mini om-swap" data-idx="${idx}">${p ? 'החלף מוצר' : 'בחר מהקטלוג'}</button>
                 </div>
                 ${optHtml ? `<div class="om-opts">${optHtml}</div>` : ''}
-                ${!p ? `<div class="om-opts"><button type="button" class="om-mini om-add-opt" data-idx="${idx}">+ הוסף מאפיין (מידה, שם על החולצה...)</button></div>` : ''}
+                ${!p ? `<div class="om-opts"><button type="button" class="om-mini om-add-opt" data-idx="${idx}">${ico('plus')} הוסף מאפיין (מידה, שם על החולצה...)</button></div>` : ''}
                 <div class="om-item-bottom">
                     <div class="om-qty"><button type="button" class="om-qty-btn" data-idx="${idx}" data-d="-1" aria-label="הפחת">−</button><input type="number" min="1" class="om-qty-in" data-idx="${idx}" value="${num(i.quantity) || 1}" aria-label="כמות"><button type="button" class="om-qty-btn" data-idx="${idx}" data-d="1" aria-label="הוסף">+</button></div>
                     <label class="om-price">מחיר ליח׳ ₪<input type="number" min="0" step="0.01" class="om-price-in" data-idx="${idx}" value="${r2(i.price)}" ${i.isFreebie ? 'disabled' : ''}></label>
@@ -554,8 +554,8 @@ function drawItems() {
                 </div>
             </div>
             <div class="om-item-tools">
-                <button type="button" class="om-icon-btn om-dup" data-idx="${idx}" title="שכפל פריט" aria-label="שכפל פריט">⧉</button>
-                <button type="button" class="om-icon-btn om-icon-danger om-del" data-idx="${idx}" title="הסר פריט" aria-label="הסר פריט">🗑</button>
+                <button type="button" class="om-icon-btn om-dup" data-idx="${idx}" title="שכפל פריט" aria-label="שכפל פריט">${ico('copy')}</button>
+                <button type="button" class="om-icon-btn om-icon-danger om-del" data-idx="${idx}" title="הסר פריט" aria-label="הסר פריט">${ico('trash')}</button>
             </div>
         </div>`;
     }).join('');
@@ -615,7 +615,7 @@ function openPicker(idx) {
         el = document.createElement('div');
         el.id = 'om-picker';
         el.innerHTML = `<div class="om-picker-box" role="dialog" aria-modal="true" aria-label="בחירת מוצר">
-            <div class="om-picker-head"><input type="search" id="om-pick-q" placeholder="חיפוש מוצר..." autocomplete="off"><button type="button" class="om-drawer-close" id="om-pick-close" aria-label="סגור">✕</button></div>
+            <div class="om-picker-head"><input type="search" id="om-pick-q" placeholder="חיפוש מוצר..." autocomplete="off"><button type="button" class="om-drawer-close" id="om-pick-close" aria-label="סגור">${ico('x')}</button></div>
             <div class="om-picker-grid" id="om-pick-grid"></div></div>`;
         document.body.appendChild(el);
         el.addEventListener('click', (e) => { if (e.target === el) closePicker(); });
@@ -634,7 +634,7 @@ function drawPicker() {
     const list = (products || []).filter((p) => !p.hidden && (!q || [p.name, p.description, ...(p.categories || []), ...(p.subCategories || [])].join(' ').toLowerCase().includes(q))).slice(0, 60);
     $('#om-pick-grid').innerHTML = list.length ? list.map((p) => `
         <button type="button" class="om-pick" data-id="${esc(p.id)}">
-            ${p.image ? `<img src="${esc(p.image)}" alt="" loading="lazy">` : '<span class="om-thumb-ph">👕</span>'}
+            ${p.image ? `<img src="${esc(p.image)}" alt="" loading="lazy">` : `<span class="om-thumb-ph">${ico('shirt')}</span>`}
             <span>${esc(p.name)}</span><strong>${money(getEffectivePrice(p))}</strong>
         </button>`).join('') : '<div class="om-empty om-empty-sm">לא נמצאו מוצרים</div>';
     $$('.om-pick').forEach((b) => b.addEventListener('click', () => pick(productById(b.dataset.id))));
@@ -728,7 +728,7 @@ async function saveOrder() {
             const notes = [];
             if (statusOf(orig) !== d.fulfillment) notes.push(`סטטוס: ${STATUSES[d.fulfillment]}`);
             if (JSON.stringify(itemsOf(orig)) !== JSON.stringify(items)) notes.push('פריטים עודכנו');
-            if (r2(orig.totalAmount) !== t.total) notes.push(`סכום: ${money(orig.totalAmount)} ← ${money(t.total)}`);
+            if (r2(orig.totalAmount) !== t.total) notes.push(`סכום שונה מ-${money(orig.totalAmount)} ל-${money(t.total)}`);
             if (isPaid(orig) !== fields.paid) notes.push(fields.paid ? 'סומנה כשולמה' : 'סומנה כלא שולמה');
             if (!notes.length) notes.push('פרטים עודכנו');
             const patch = { ...fields, lastEditedAt: FV().serverTimestamp(), fulfillment: d.fulfillment, completed: d.fulfillment === 'completed',
@@ -760,7 +760,7 @@ function openGiftCreator() {
     let el = $('#om-gift');
     if (!el) { el = document.createElement('div'); el.id = 'om-gift'; document.body.appendChild(el); el.addEventListener('click', (e) => { if (e.target === el) el.classList.remove('open'); }); }
     el.innerHTML = `<form class="om-picker-box om-gift-box" role="dialog" aria-modal="true" aria-labelledby="om-gift-title" novalidate>
-        <div class="om-picker-head"><h3 id="om-gift-title">שובר מתנה חדש</h3><button type="button" class="om-drawer-close" data-close aria-label="סגור">✕</button></div>
+        <div class="om-picker-head"><h3 id="om-gift-title">שובר מתנה חדש</h3><button type="button" class="om-drawer-close" data-close aria-label="סגור">${ico('x')}</button></div>
         <div class="om-gift-body">
             <div class="om-field">סכום
                 <div class="om-amounts">${[100, 150, 200, 250, 300, 500].map((a) => `<button type="button" class="om-amount" data-a="${a}">₪${a}</button>`).join('')}</div>
@@ -773,7 +773,7 @@ function openGiftCreator() {
                 <label class="om-field">שם השולח<input id="og-sname" value="VIP Shirts"></label>
                 <label class="om-field">אימייל השולח<input id="og-semail" type="email" dir="ltr"></label>
                 <label class="om-field om-span2">ברכה<textarea id="og-msg" rows="2"></textarea></label>
-                <label class="om-field">קוד השובר<div class="om-inline"><input id="og-code" dir="ltr" value="${giftCode()}" required><button type="button" class="om-mini" id="og-regen" title="קוד חדש">↻</button></div></label>
+                <label class="om-field">קוד השובר<div class="om-inline"><input id="og-code" dir="ltr" value="${giftCode()}" required><button type="button" class="om-mini" id="og-regen" title="קוד חדש" aria-label="קוד חדש">${ico('refresh')}</button></div></label>
                 <label class="om-field">סוג<select id="og-pay"><option value="admin_gift">מתנה מהחנות</option><option value="cash">שולם במזומן</option><option value="bit">שולם בביט</option><option value="paybox">שולם בפייבוקס</option><option value="transfer">שולם בהעברה</option><option value="credit">שולם באשראי</option></select></label>
             </div>
             <label class="om-switch"><input type="checkbox" id="og-send"><span>שלח את השובר למקבל במייל</span></label>
@@ -810,7 +810,7 @@ function openGiftCreator() {
         const btn = $('#og-save'); btn.disabled = true; btn.textContent = 'יוצר...';
         try {
             const dup = await db.collection('GiftCards').where('code', '==', code).get();
-            if (!dup.empty) { err.textContent = 'הקוד הזה כבר קיים. לחצו ↻ לקוד חדש.'; btn.disabled = false; btn.textContent = 'צור שובר'; return; }
+            if (!dup.empty) { err.textContent = 'הקוד הזה כבר קיים. לחצו על כפתור הרענון ליד הקוד כדי לקבל קוד חדש.'; btn.disabled = false; btn.textContent = 'צור שובר'; return; }
             const ref = await db.collection('GiftCards').add({ ...g, createdAt: FV().serverTimestamp() });
             const link = `${SITE}/gift.html#${encodeURIComponent(code)}`;
             let sent = null;
@@ -822,11 +822,11 @@ function openGiftCreator() {
                 } catch (x) { console.error(x); sent = false; }
             }
             $('.om-gift-body', el).innerHTML = `<div class="om-gift-done">
-                <div class="om-gift-check">✓</div><h4>השובר נוצר</h4>
+                <div class="om-gift-check">${ico('check')}</div><h4>השובר נוצר</h4>
                 <div class="om-gift-code" dir="ltr">${esc(code)}</div>
                 <p>${money(amount)} ל${esc(g.recipientName)}</p>
                 ${sent === true ? `<p class="om-ok">נשלח במייל ל-${esc(g.recipientEmail)}</p>` : sent === false ? '<p class="om-bad">שליחת המייל נכשלה. שלחו את הקישור ידנית.</p>' : ''}
-                <div class="om-inline om-center"><button type="button" class="btn btn-secondary om-sm" id="og-copy-link">העתק קישור לשובר</button><button type="button" class="btn btn-secondary om-sm" id="og-copy-code">העתק קוד</button>${g.recipientPhone ? `<a class="btn btn-secondary om-sm" target="_blank" rel="noopener" href="https://wa.me/${esc(waPhone(g.recipientPhone))}?text=${encodeURIComponent(`היי ${g.recipientName}, קיבלת שובר מתנה של ${amount} ₪ ל-VIP Shirts! 🎁\n${link}`)}">שלח בוואטסאפ</a>` : ''}</div>
+                <div class="om-inline om-center"><button type="button" class="btn btn-secondary om-sm" id="og-copy-link">${ico('link')} העתק קישור לשובר</button><button type="button" class="btn btn-secondary om-sm" id="og-copy-code">${ico('copy')} העתק קוד</button>${g.recipientPhone ? `<a class="btn btn-secondary om-sm" target="_blank" rel="noopener" href="https://wa.me/${esc(waPhone(g.recipientPhone))}?text=${encodeURIComponent(`היי ${g.recipientName}, קיבלת שובר מתנה של ${amount} ₪ ל-VIP Shirts!\n${link}`)}">${ico('chat')} שלח בוואטסאפ</a>` : ''}</div>
             </div>`;
             $('.om-drawer-foot', el).innerHTML = '<div class="om-foot-main"><button type="button" class="btn btn-primary" data-close>סיום</button></div>';
             $$('[data-close]', el).forEach((b) => b.addEventListener('click', () => el.classList.remove('open')));
@@ -858,7 +858,7 @@ function init() {
     const gh = $('#giftcards-section .content-header');
     if (gh && !$('#om-gift-new')) {
         gh.classList.add('om-head');
-        gh.insertAdjacentHTML('beforeend', '<button class="btn btn-success" id="om-gift-new" type="button">+ שובר חדש</button>');
+        gh.insertAdjacentHTML('beforeend', '<button class="btn btn-success" id="om-gift-new" type="button">' + ico('plus') + ' שובר חדש</button>');
         $('#om-gift-new').addEventListener('click', openGiftCreator);
     }
 }

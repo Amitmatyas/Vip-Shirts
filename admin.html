@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>פאנל ניהול - VIP Shirts</title>
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚽</text></svg>">
+    <link rel="icon" href="logo.png">
     <style>
         * { 
             margin: 0; 
@@ -1074,6 +1074,7 @@
     <link rel="dns-prefetch" href="https://spark.taildf6d08.ts.net:8443">
     <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
     <script src="js/vipdb.js"></script>
+    <script src="js/admin-icons.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
 </head>
 <body>
@@ -1249,8 +1250,8 @@
                 <div class="om-head">
                     <div><h2>הזמנות</h2><p class="om-sub" id="om-sub">טוען הזמנות...</p></div>
                     <div class="om-head-actions">
-                        <button class="btn btn-secondary" id="om-export" type="button">ייצוא לאקסל</button>
-                        <button class="btn btn-success" id="om-new" type="button">+ הזמנה חדשה</button>
+                        <button class="btn btn-secondary" id="om-export" type="button"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg> ייצוא לאקסל</button>
+                        <button class="btn btn-success" id="om-new" type="button"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="M12 5v14"/></svg> הזמנה חדשה</button>
                     </div>
                 </div>
                 <div class="om-stats" id="om-stats"></div>
@@ -1302,7 +1303,7 @@
 <div class="content-section" id="mailing-section">
     <div class="content-header" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
         <h2>ניהול דיוור</h2>
-        <button class="btn btn-danger" id="open-send-message-btn">✉️ שלח הודעה</button>
+        <button class="btn btn-danger" id="open-send-message-btn"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg> שלח הודעה</button>
     </div>
 
     <div class="search-container">
@@ -1626,7 +1627,7 @@
     <!-- מודאל הזמנה -->
     <div id="order-details-modal" class="modal">
         <div class="modal-content">
-            <span class="close-button">&times;</span>
+            <span class="close-button" role="button" aria-label="סגור"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></span>
             <h3>פרטי הזמנה</h3>
             <p><strong>שם לקוח:</strong> <span id="modal-customer-name"></span></p>
             <p><strong>אימייל:</strong> <span id="modal-customer-email"></span></p>
@@ -1646,7 +1647,7 @@
     <!-- מודאל פנייה -->
     <div id="lead-details-modal" class="modal">
         <div class="modal-content">
-            <span class="close-button">&times;</span>
+            <span class="close-button" role="button" aria-label="סגור"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></span>
             <h3>פרטי פנייה</h3>
             <p><strong>שם:</strong> <span id="modal-lead-name"></span></p>
             <p><strong>טלפון:</strong> <span id="modal-lead-phone"></span></p>
@@ -1665,7 +1666,7 @@
     <!-- מודאל קישור הזמנה -->
     <div id="link-order-modal" class="modal">
         <div class="modal-content">
-            <span class="close-button">&times;</span>
+            <span class="close-button" role="button" aria-label="סגור"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></span>
             <h3>חיפוש הזמנה לקישור</h3>
             <div class="form-group">
                 <input type="text" id="order-link-search" placeholder="חפש לפי שם, טלפון או אימייל">
@@ -1677,7 +1678,7 @@
     <!-- מודאל עריכת מוצר -->
     <div id="edit-product-modal" class="modal">
         <div class="modal-content">
-            <span class="close-button">&times;</span>
+            <span class="close-button" role="button" aria-label="סגור"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></span>
             <h3>עריכת מוצר</h3>
             <div id="edit-form-container"></div>
         </div>
@@ -1686,7 +1687,7 @@
     <!-- מודאל עריכת לקוח -->
     <div id="edit-customer-modal" class="modal">
         <div class="modal-content">
-            <span class="close-button">&times;</span>
+            <span class="close-button" role="button" aria-label="סגור"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></span>
             <h3>עריכת לקוח</h3>
             <div id="edit-customer-form-container"></div>
         </div>
@@ -1695,7 +1696,7 @@
     <!-- מודאל הזמנות לקוח -->
     <div id="customer-orders-modal" class="modal">
         <div class="modal-content">
-            <span class="close-button">&times;</span>
+            <span class="close-button" role="button" aria-label="סגור"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></span>
             <h3>הזמנות לקוח</h3>
             <div id="customer-orders-list"></div>
         </div>
@@ -1704,7 +1705,7 @@
     <!-- מודאל פניות לקוח -->
     <div id="customer-leads-modal" class="modal">
         <div class="modal-content">
-            <span class="close-button">&times;</span>
+            <span class="close-button" role="button" aria-label="סגור"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></span>
             <h3>פניות לקוח</h3>
             <div id="customer-leads-list"></div>
         </div>
@@ -1713,7 +1714,7 @@
     <!-- מודאל עריכת פרופיל דיוור -->
     <div id="edit-mailing-modal" class="modal">
         <div class="modal-content" style="max-width:480px;">
-            <span class="close-button" onclick="document.getElementById('edit-mailing-modal').classList.remove('active')">&times;</span>
+            <span class="close-button" onclick="document.getElementById('edit-mailing-modal').classList.remove('active')" role="button" aria-label="סגור"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></span>
             <h3>עריכת פרופיל דיוור</h3>
             <div id="edit-mailing-form-container"></div>
         </div>
@@ -1722,7 +1723,7 @@
     <!-- מודאל שליחת הודעת דיוור -->
     <div id="send-message-modal" class="modal">
         <div class="modal-content" style="max-width:720px;">
-            <span class="close-button" onclick="document.getElementById('send-message-modal').classList.remove('active')">&times;</span>
+            <span class="close-button" onclick="document.getElementById('send-message-modal').classList.remove('active')" role="button" aria-label="סגור"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></span>
             <h3>שליחת הודעת דיוור</h3>
 
             <div class="form-group">
@@ -1753,7 +1754,7 @@
                         <option value="5">גדול</option>
                         <option value="6">גדול מאוד</option>
                     </select>
-                    <button type="button" class="btn btn-secondary" id="mailing-insert-banner-btn" style="padding:6px 12px;">🖼️ הוסף באנר מוצר</button>
+                    <button type="button" class="btn btn-secondary" id="mailing-insert-banner-btn" style="padding:6px 12px;"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.09-3.09a2 2 0 0 0-2.82 0L6 21"/></svg> הוסף באנר מוצר</button>
                 </div>
                 <div id="mailing-editor" contenteditable="true" style="min-height:180px;border:1.5px solid #d0d0d0;border-radius:0 0 8px 8px;padding:14px;font-family:inherit;background:#fff;"></div>
             </div>
@@ -1767,7 +1768,7 @@
     <!-- מודאל בחירת מוצר לבאנר בהודעת דיוור -->
     <div id="mailing-product-modal" class="modal">
         <div class="modal-content" style="max-width:640px;">
-            <span class="close-button" onclick="document.getElementById('mailing-product-modal').classList.remove('active')">&times;</span>
+            <span class="close-button" onclick="document.getElementById('mailing-product-modal').classList.remove('active')" role="button" aria-label="סגור"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></span>
             <h3 style="margin-bottom:16px;">הוסף באנר מוצר להודעה</h3>
 
             <div id="mpm-step-select">
@@ -1778,7 +1779,7 @@
             </div>
 
             <div id="mpm-step-options" style="display:none;">
-                <button type="button" class="btn btn-secondary" id="mpm-back-btn" style="margin-bottom:16px;">← חזרה לרשימת מוצרים</button>
+                <button type="button" class="btn btn-secondary" id="mpm-back-btn" style="margin-bottom:16px;"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg> חזרה לרשימת מוצרים</button>
 
                 <div style="display:flex;align-items:center;gap:14px;background:#f8f9fa;border-radius:10px;padding:14px;margin-bottom:20px;border:1px solid #e9ecef;">
                     <img loading="lazy" decoding="async" id="mpm-product-img" src="" style="width:64px;height:64px;object-fit:cover;border-radius:8px;border:2px solid #ddd;">
@@ -1795,7 +1796,7 @@
                     <div id="mpm-banner-preview" style="background:#fff;border-radius:8px;border:1px solid #eee;"></div>
                 </div>
 
-                <button class="btn btn-danger" id="mpm-insert-btn" style="width:100%;padding:13px;font-size:1.05em;">➕ הוסף באנר להודעה</button>
+                <button class="btn btn-danger" id="mpm-insert-btn" style="width:100%;padding:13px;font-size:1.05em;"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="M12 5v14"/></svg> הוסף באנר להודעה</button>
             </div>
         </div>
     </div>
@@ -1803,7 +1804,7 @@
 <!-- מודאל עריכת שובר מתנה -->
 <div id="edit-giftcard-modal" class="modal">
     <div class="modal-content">
-        <span class="close-button">&times;</span>
+        <span class="close-button" role="button" aria-label="סגור"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></span>
         <h3>עריכת שובר מתנה</h3>
         <div id="edit-giftcard-form-container"></div>
     </div>
@@ -1812,7 +1813,7 @@
 <!-- מודאל בחירת מוצר להמלצת לקוח -->
 <div id="testimonial-product-modal" class="modal">
     <div class="modal-content" style="max-width:640px;">
-        <span class="close-button" onclick="document.getElementById('testimonial-product-modal').classList.remove('active')">&times;</span>
+        <span class="close-button" onclick="document.getElementById('testimonial-product-modal').classList.remove('active')" role="button" aria-label="סגור"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></span>
         <h3 style="margin-bottom:16px;">בחר מוצר לקישור להמלצה</h3>
         <div class="search-container" style="margin-bottom:16px;">
             <input type="text" id="tpm-product-search" placeholder="חיפוש מוצר לפי שם...">
@@ -1824,7 +1825,7 @@
 <!-- מודאל בניית קישור מוצר -->
 <div id="product-link-modal" class="modal">
     <div class="modal-content" style="max-width:520px;">
-        <span class="close-button" onclick="document.getElementById('product-link-modal').classList.remove('active')">&times;</span>
+        <span class="close-button" onclick="document.getElementById('product-link-modal').classList.remove('active')" role="button" aria-label="סגור"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></span>
         <h3 style="margin-bottom:18px;">בנה קישור למוצר</h3>
 
         <div id="plm-product-info" style="display:flex;align-items:center;gap:14px;background:#f8f9fa;border-radius:10px;padding:14px;margin-bottom:20px;border:1px solid #e9ecef;">
@@ -2281,7 +2282,7 @@ categoryBox.innerHTML = `
             <h3>${category} <span style="color:#999;font-size:0.75em;">(${categoryProducts.length} מוצרים)</span></h3>
             <div class="category-actions">
                 <button class="btn btn-primary btn-edit-category" data-category="${category}">ערוך שם</button>
-                <button class="btn btn-success btn-copy-category-link" data-category="${category}" title="העתק קישור לקטגוריה" style="padding:8px 14px;font-size:0.9em;">🔗</button>
+                <button class="btn btn-success btn-copy-category-link" data-category="${category}" title="העתק קישור לקטגוריה" style="padding:8px 14px;font-size:0.9em;">${ico('link')}</button>
                 <button class="btn btn-danger btn-delete-category" data-category="${category}">מחק</button>
             </div>
         </div>
@@ -2328,7 +2329,7 @@ categoryBox.innerHTML = `
             catImgPreview.src = url;
             categoryImagesMap[category] = url;
             await db.collection('Settings').doc('main').update({ CategoryImages: categoryImagesMap });
-            catImgStatus.textContent = '✓ נשמר';
+            catImgStatus.innerHTML = ico('check') + ' נשמר';
             catImgStatus.style.color = '#27ae60';
             catImgInput.value = '';
         } catch (e) {
@@ -2381,7 +2382,7 @@ categoryBox.innerHTML = `
         const link = `${window.location.origin.replace('/admin.html', '')}/#category:${encodeURIComponent(category)}`;
         navigator.clipboard.writeText(link).then(() => {
             const orig = btn.innerHTML;
-            btn.innerHTML = '✓';
+            btn.innerHTML = ico('check');
             btn.style.background = '#27ae60';
             setTimeout(() => { btn.innerHTML = orig; btn.style.background = ''; }, 2000);
         }).catch(() => alert('שגיאה בהעתקת הקישור'));
@@ -2407,8 +2408,8 @@ chip.innerHTML = `
         <input type="file" class="sc-img-input" accept="image/*" style="display:none;">
         <span>${sc}</span>
         <span class="sc-img-status" style="font-size:0.78em;color:#888;"></span>
-        <button class="sc-link-btn" style="background:#27ae60;color:white;border:none;border-radius:4px;padding:2px 7px;cursor:pointer;font-size:0.85em;" title="העתק קישור">🔗</button>
-        <button class="sc-delete-btn" style="background:none;border:none;color:#e74c3c;cursor:pointer;font-size:1em;padding:0;line-height:1;">×</button>
+        <button class="sc-link-btn" style="background:#27ae60;color:white;border:none;border-radius:4px;padding:2px 7px;cursor:pointer;font-size:0.85em;" title="העתק קישור">${ico('link')}</button>
+        <button class="sc-delete-btn" style="background:none;border:none;color:#e74c3c;cursor:pointer;font-size:1em;padding:0;line-height:1;" aria-label="מחק">${ico('x')}</button>
     `;
 
     const scImgPreview = chip.querySelector('.sc-img-preview');
@@ -2422,7 +2423,7 @@ chip.innerHTML = `
         const link = `${window.location.origin.replace('/admin.html', '')}/#subcategory:${encodeURIComponent(category)}:${encodeURIComponent(sc)}`;
         navigator.clipboard.writeText(link).then(() => {
             const orig = scLinkBtn.innerHTML;
-            scLinkBtn.innerHTML = '✓';
+            scLinkBtn.innerHTML = ico('check');
             scLinkBtn.style.background = '#1e8449';
             setTimeout(() => { scLinkBtn.innerHTML = orig; scLinkBtn.style.background = '#27ae60'; }, 2000);
         }).catch(() => alert('שגיאה בהעתקת הקישור'));
@@ -2440,7 +2441,7 @@ chip.innerHTML = `
             scImgPreview.src = url;
             subCategoryImagesMap[`${category}::${sc}`] = url;
             await db.collection('Settings').doc('main').update({ SubCategoryImages: subCategoryImagesMap });
-            scImgStatus.textContent = '✓';
+            scImgStatus.innerHTML = ico('check');
             scImgStatus.style.color = '#27ae60';
             scImgInput.value = '';
         } catch (e) {
@@ -2500,7 +2501,7 @@ productCard.innerHTML = `
     ${priceHTML}
     <div class="product-mini-actions">
         <button class="btn btn-dark btn-edit-mini" data-product-id="${product.id}">ערוך</button>
-        <button class="btn btn-success btn-copy-mini" data-product-link="${productLink}" title="העתק קישור" style="padding:6px 10px;font-size:0.85em;">🔗</button>
+        <button class="btn btn-success btn-copy-mini" data-product-link="${productLink}" title="העתק קישור" style="padding:6px 10px;font-size:0.85em;">${ico('link')}</button>
     </div>
 `;
 
@@ -2643,7 +2644,7 @@ function renderAllProducts(searchTerm = '') {
             <div class="product-card-actions">
                 <button class="btn btn-dark btn-edit-product-main" data-product-id="${product.id}">ערוך</button>
                 <button class="btn btn-danger btn-delete-product-main" data-product-id="${product.id}">מחק</button>
-                <button class="btn btn-success btn-copy-link-main" data-product-id="${product.id}" title="בנה קישור">🔗</button>
+                <button class="btn btn-success btn-copy-link-main" data-product-id="${product.id}" title="בנה קישור">${ico('link')}</button>
             </div>
         `;
         allProductsGrid.appendChild(productCard);
@@ -3002,7 +3003,7 @@ product.sizeCharts.forEach((chart, idx) => {
     wrapper.style.position = 'relative';
     wrapper.innerHTML = `
         <img loading="lazy" decoding="async" src="${chart}" style="width:80px;height:80px;object-fit:cover;border-radius:6px;border:2px solid #ddd;">
-        <button type="button" onclick="removeExistingChart(${idx})" style="position:absolute;top:-5px;right:-5px;background:red;color:white;border:none;border-radius:50%;width:20px;height:20px;cursor:pointer;font-size:12px;">×</button>
+        <button type="button" onclick="removeExistingChart(${idx})" style="position:absolute;top:-5px;right:-5px;background:red;color:white;border:none;border-radius:50%;width:20px;height:20px;cursor:pointer;font-size:12px;" aria-label="הסר">${ico('x')}</button>
     `;
     existingChartsDiv.appendChild(wrapper);
 });
@@ -3201,7 +3202,7 @@ async function fetchContactLeads(searchTerm = '') {
                     ${lead.status === 'closed' ? '<span style="color: #27ae60; font-weight: bold;">(סגור)</span>' : ''}
                     <p style="margin-top: 8px;"><strong>טלפון:</strong> ${lead.phone} | <strong>אימייל:</strong> ${lead.email}</p>
                     <p style="color: #666; font-size: 0.9em;">תאריך: ${leadDate}</p>
-                    ${lead.linkedOrderId ? '<p style="color: #27ae60; font-weight: bold;">✓ מקושר להזמנה</p>' : ''}
+                    ${lead.linkedOrderId ? '<p style="color: #27ae60; font-weight: bold;">' + ico('check') + ' מקושר להזמנה</p>' : ''}
                 </div>
             `;
             leadItem.addEventListener('click', () => showLeadDetails(lead));
@@ -3290,7 +3291,7 @@ for (let i = 0; i < files.length; i++) {
     }
 }
 
-status.textContent = `✓ ${urls.length} תמונות הועלו`;
+status.innerHTML = ico('check') + ` ${urls.length} תמונות הועלו`;
 status.style.color = '#27ae60';
 
 return urls;
@@ -3709,7 +3710,7 @@ try {
                 <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
                     <img loading="lazy" decoding="async" src="${t.image || ''}" style="width:50px;height:50px;object-fit:cover;border-radius:8px;flex-shrink:0;">
                     <div style="flex:1;min-width:150px;">
-                        <strong>${displayName}</strong> — ${(t.rating !== undefined && t.rating !== null ? t.rating : 5).toFixed(1)} ★<br>
+                        <strong>${displayName}</strong> — ${(t.rating !== undefined && t.rating !== null ? t.rating : 5).toFixed(1)} ${ico('star', 'ico-star')}<br>
                         <span style="color:#666;font-size:0.9em;">${(t.text || '').replace(/</g, '&lt;')}</span>
                     </div>
                     <div class="list-item-actions">
@@ -3981,14 +3982,17 @@ document.getElementById('save-shipping-btn').addEventListener('click', async () 
 // ============================================
 // CLOSE MODALS
 // ============================================
-const modalCloseButtons = document.querySelectorAll('.close-button');
-modalCloseButtons.forEach(btn => {
-    btn.addEventListener('click', () => {
-        orderDetailsModal.classList.remove('active');
-        leadDetailsModal.classList.remove('active');
-        linkOrderModal.classList.remove('active');
-        editProductModal.classList.remove('active');
-    });
+// Any close button closes the window it sits in (including ones drawn later), and Escape closes the top one.
+document.addEventListener('click', (e) => {
+    const btn = e.target.closest('.close-button');
+    if (!btn) return;
+    const modal = btn.closest('.modal');
+    if (modal) modal.classList.remove('active');
+});
+document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    const open = [...document.querySelectorAll('.modal.active')].pop();
+    if (open) open.classList.remove('active');
 });
 
 window.addEventListener('click', (event) => {
@@ -4112,7 +4116,7 @@ async function fetchCustomers(searchTerm = '') {
                 firebase.vip.memberLink(btn.dataset.customerId)
                     .then(token => navigator.clipboard.writeText(`${window.location.origin}/customer.html#t=${token}`)).then(() => {
                     const originalText = btn.innerHTML;
-                    btn.innerHTML = '✓ הועתק';
+                    btn.innerHTML = ico('check') + ' הועתק';
                     btn.style.background = '#27ae60';
                     setTimeout(() => {
                         btn.innerHTML = originalText;
@@ -4345,7 +4349,7 @@ async function viewCustomerOrders(customerId, customerEmail) {
                 <div style="display: flex; justify-content: space-between; width: 100%; margin-top: 10px; padding-top: 10px; border-top: 1px solid #ddd;">
                     <span><strong>סה"כ:</strong> ${(order.totalAmount || 0).toFixed(2)}₪</span>
                     <span style="color: ${order.completed ? '#27ae60' : '#e74c3c'}; font-weight: bold;">
-                        ${order.completed ? '✓ הושלם' : 'בטיפול'}
+                        ${order.completed ? ico('check') + ' הושלם' : 'בטיפול'}
                     </span>
                 </div>
             `;
@@ -4405,7 +4409,7 @@ async function viewCustomerLeads(customerId, customerEmail, customerPhone) {
                 <div style="display: flex; justify-content: space-between; width: 100%;">
                     <strong>${lead.name || 'ללא שם'}</strong>
                     <span style="color: ${lead.status === 'closed' ? '#27ae60' : '#666'}; font-size: 0.9em;">
-                        ${lead.status === 'closed' ? '✓ סגור' : 'פתוח'}
+                        ${lead.status === 'closed' ? ico('check') + ' סגור' : 'פתוח'}
                     </span>
                 </div>
                 <div style="font-size: 0.9em; color: #666; margin-top: 5px;">${leadDate}</div>
@@ -4433,7 +4437,7 @@ async function deleteCustomer(customerId) {
 
         try {
             await db.collection('ClubMembers').doc(customerId).delete();
-            alert('✓ לקוח נמחק בהצלחה!');
+            alert('הלקוח נמחק בהצלחה.');
             await fetchCustomers(currentCustomerSearchTerm);
         } catch (error) {
             console.error('Error deleting customer:', error);
@@ -4533,7 +4537,7 @@ function renderMailingGroup(container, list, isActive, searchTerm) {
         card.style.cursor = 'default';
 
         const clubBadge = sub.resolvedClubMemberId
-            ? `<button class="btn btn-secondary btn-view-club-profile" data-club-id="${sub.resolvedClubMemberId}" onclick="event.stopPropagation()" style="margin-top:6px;">👤 חבר מועדון - צפה בפרופיל</button>`
+            ? `<button class="btn btn-secondary btn-view-club-profile" data-club-id="${sub.resolvedClubMemberId}" onclick="event.stopPropagation()" style="margin-top:6px;">${ico('user')} חבר מועדון - צפה בפרופיל</button>`
             : '';
 
         card.innerHTML = `
@@ -4635,7 +4639,7 @@ async function openEditMailingModal(mailingId) {
                     email: document.getElementById('edit-mailing-email').value.trim(),
                     phone: document.getElementById('edit-mailing-phone').value.trim()
                 });
-                alert('✓ הפרופיל עודכן בהצלחה!');
+                alert('הפרופיל עודכן בהצלחה.');
                 editMailingModal.classList.remove('active');
                 await fetchMailingList(currentMailingSearchTerm);
             } catch (error) {
@@ -4940,7 +4944,8 @@ document.getElementById('send-mailing-btn').addEventListener('click', async () =
         feedback.style.color = failed.length ? '#e67e22' : '#28a745';
         feedback.textContent = failed.length
             ? `נשלח ל-${emails.length - failed.length} מתוך ${emails.length}. לא נשלח ל: ${failed.join(', ')}`
-            : `✓ ההודעה נשלחה בהצלחה ל-${emails.length} נמענים!`;
+            : `ההודעה נשלחה בהצלחה ל-${emails.length} נמענים.`;
+        if (!failed.length) feedback.insertAdjacentHTML('afterbegin', ico('check') + ' ');
         sendBtn.disabled = false;
         sendBtn.textContent = 'שלח הודעה';
 
@@ -4996,9 +5001,9 @@ giftCardSearchInput.addEventListener('keypress', (e) => {
 
 function giftCardStatusLabel(status) {
     switch (status) {
-        case 'redeemed': return '<span style="color:#999;font-weight:700;">⬛ נוצל במלואו</span>';
-        case 'partially_used': return '<span style="color:#856404;font-weight:700;">🟡 נוצל חלקית</span>';
-        default: return '<span style="color:#27ae60;font-weight:700;">🟢 פעיל</span>';
+        case 'redeemed': return '<span style="color:#999;font-weight:700;">' + ico('dot') + ' נוצל במלואו</span>';
+        case 'partially_used': return '<span style="color:#d4a000;font-weight:700;">' + ico('dot') + ' נוצל חלקית</span>';
+        default: return '<span style="color:#27ae60;font-weight:700;">' + ico('dot') + ' פעיל</span>';
     }
 }
 
@@ -5101,7 +5106,7 @@ async function fetchGiftCards(searchTerm = '') {
             btn.addEventListener('click', () => {
                 navigator.clipboard.writeText(btn.dataset.link).then(() => {
                     const orig = btn.innerHTML;
-                    btn.innerHTML = '✓ הועתק';
+                    btn.innerHTML = ico('check') + ' הועתק';
                     setTimeout(() => { btn.innerHTML = orig; }, 1800);
                 });
             });
@@ -5777,11 +5782,11 @@ document.getElementById('plm-copy-btn').addEventListener('click', () => {
 const link = document.getElementById('plm-generated-link').textContent;
 navigator.clipboard.writeText(link).then(() => {
     const fb = document.getElementById('plm-copy-feedback');
-    fb.textContent = '✓ הקישור הועתק בהצלחה!';
+    fb.innerHTML = ico('check') + ' הקישור הועתק בהצלחה';
     setTimeout(() => { fb.textContent = ''; }, 3000);
     const btn = document.getElementById('plm-copy-btn');
     const orig = btn.innerHTML;
-    btn.innerHTML = '✓ הועתק!';
+    btn.innerHTML = ico('check') + ' הועתק';
     btn.style.background = '#27ae60';
     setTimeout(() => { btn.innerHTML = orig; btn.style.background = ''; }, 2500);
 }).catch(() => alert('שגיאה בהעתקת הקישור'));
