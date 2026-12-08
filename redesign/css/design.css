@@ -591,3 +591,9 @@ select { appearance: none; -webkit-appearance: none; background-image: linear-gr
 .testimonial-card.no-product-link .testimonial-body { justify-content: flex-start; }
 .testimonial-product-btn { display: block; width: 100%; margin: 6px 0 0 !important; background: var(--ink) !important; color: var(--yellow) !important; padding: 11px !important; text-align: center; align-self: stretch; box-shadow: 4px 4px 0 var(--red) !important; }
 .testimonial-text { margin: 0 0 10px !important; min-height: 0 !important; }
+
+/* product image always centred in its column */
+@media (min-width: 769px) {
+  #product-modal .modal-image { align-items: center !important; }
+  #product-modal .modal-image img { position: static !important; margin: 0 auto; }
+}
