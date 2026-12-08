@@ -138,6 +138,8 @@
 
         @media (max-width: 500px) { .container { padding: 25px; box-shadow: none; } body { background: white; } }
     </style>
+    <link rel="stylesheet" href="css/icons.css">
+    <script src="js/icons.js"></script>
 </head>
 <body>
 
@@ -198,10 +200,10 @@
                 <div class="stat-value" id="stat-points">0</div>
             </div>
 
-            <h3 style="margin-bottom:15px">🛍️ הזמנות אחרונות</h3>
+            <h3 style="margin-bottom:15px"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg> הזמנות אחרונות</h3>
             <div id="orders-container"></div>
 
-            <h3 style="margin-top:25px; margin-bottom:15px">💬 פניות שירות</h3>
+            <h3 style="margin-top:25px; margin-bottom:15px"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg> פניות שירות</h3>
             <div id="leads-container"></div>
         </div>
     </div>
@@ -338,7 +340,7 @@ async function loadOrders(memberId) {
                     <div class="order-details">
                         <ul class="items-list">${itemsHTML}</ul>
                         <a href="invoice.html#${order.id}" target="_blank"
-                           class="invoice-btn" onclick="event.stopPropagation()">📄 צפה בחשבונית</a>
+                           class="invoice-btn" onclick="event.stopPropagation()">${ico('file')} צפה בחשבונית</a>
                     </div>
                 </div>`;
         }).join('');

@@ -224,14 +224,14 @@ function clearCart() {
             if (btn) {
                 if (cartOpen) {
                     btn.classList.add('cart-open-state');
-                    btn.innerHTML = '<span class="close-icon">✕</span>';
+                    btn.innerHTML = '<span class="close-icon">' + ico('x') + '</span>';
                 } else {
                     btn.classList.remove('cart-open-state');
                     const itemCount = cart.reduce((sum, item) => sum + item.quantity, 0);
                     if (itemCount > 0) {
-                        btn.innerHTML = `<span class="cart-icon">🛒</span><span class="cart-count">${itemCount}</span>`;
+                        btn.innerHTML = `<span class="cart-icon">${ico('cart')}</span><span class="cart-count">${itemCount}</span>`;
                     } else {
-                        btn.innerHTML = `<span class="cart-icon">🛒</span><span class="cart-text">עגלת קניות</span>`;
+                        btn.innerHTML = `<span class="cart-icon">${ico('cart')}</span><span class="cart-text">עגלת קניות</span>`;
                     }
                 }
             }
@@ -833,11 +833,11 @@ function addGiftCardToCart() {
             const btn = document.getElementById('gift-copy-final-link');
             const originalText = btn.textContent;
             navigator.clipboard.writeText(linkInput.value).then(() => {
-                btn.textContent = '✓ הועתק!';
+                btn.innerHTML = ico('check') + ' הועתק';
                 setTimeout(() => { btn.textContent = originalText; }, 2000);
             }).catch(() => {
                 document.execCommand('copy');
-                btn.textContent = '✓ הועתק!';
+                btn.innerHTML = ico('check') + ' הועתק';
                 setTimeout(() => { btn.textContent = originalText; }, 2000);
             });
         });
@@ -1011,7 +1011,7 @@ function addGiftCardToCart() {
                 if (isSubscribed) {
                     profileContainer.innerHTML = `
                         <div class="join-mailing-checkbox" style="text-align:center;">
-                            <p style="margin:0 0 10px;">✓ את/ה רשום/ה לקבלת עדכונים ומבצעים</p>
+                            <p style="margin:0 0 10px;">${ico('check')} את/ה רשום/ה לקבלת עדכונים ומבצעים</p>
                             <button type="button" class="club-submit-btn" id="toggle-mailing-btn" style="background:#6c757d;">בטל דיוור</button>
                         </div>`;
                 } else {
@@ -1222,7 +1222,7 @@ document.getElementById('points-slider').addEventListener('input', (e) => {
                         if (expiry && expiry >= today) {
                             appliedCoupon = couponData;
                             couponInput.value = couponData.Code;
-                            couponMessage.innerHTML = '<span class="coupon-applied">✓ קופון הוחל בהצלחה!</span>';
+                            couponMessage.innerHTML = '<span class="coupon-applied">' + ico('check') + ' קופון הוחל בהצלחה!</span>';
                         } else {
                             localStorage.removeItem('vipshirts_coupon');
                             appliedCoupon = null;
@@ -1230,7 +1230,7 @@ document.getElementById('points-slider').addEventListener('input', (e) => {
                     } else {
                         appliedCoupon = couponData;
                         couponInput.value = couponData.Code;
-                        couponMessage.innerHTML = '<span class="coupon-applied">✓ קופון הוחל בהצלחה!</span>';
+                        couponMessage.innerHTML = '<span class="coupon-applied">' + ico('check') + ' קופון הוחל בהצלחה!</span>';
                     }
                     
                 } catch (e) {
@@ -1568,14 +1568,14 @@ document.getElementById('points-slider').addEventListener('input', (e) => {
             const LOGO = 'logo.png';
             
             if (currentCategoryFilter === 'all') {
-                filterDiv.innerHTML = '<button class="active" data-category="all">← דף הבית</button>';
+                filterDiv.innerHTML = '<button class="active" data-category="all">' + ico('next') + ' דף הבית</button>';
                 filterDiv.querySelector('[data-category="all"]').addEventListener('click', showHomePage);
             } else {
                 const subCats = subCategoriesMap[currentCategoryFilter] || [];
                 filterDiv.innerHTML = '';
 
                 const backBtn = document.createElement('button');
-                backBtn.textContent = '← חזרה';
+                backBtn.innerHTML = ico('next') + ' חזרה';
                 backBtn.classList.add('back-btn');
                 backBtn.addEventListener('click', () => { showHomePage(); });
                 filterDiv.appendChild(backBtn);
@@ -1700,7 +1700,7 @@ function fetchProducts() {
 
     const showError = () => {
         productsContainer.innerHTML = `<div style="text-align:center;padding:60px;width:100%;grid-column:1/-1;">
-            <div style="font-size:3em;margin-bottom:15px;">⚠️</div>
+            <div style="font-size:3em;margin-bottom:15px;color:#ff3d2e;">${ico('alert')}</div>
             <p style="font-size:1.1em;color:#ff3d2e;font-weight:bold;">שגיאה בטעינת המוצרים</p>
             <button onclick="location.reload()" style="background:#ff3d2e;color:white;border:none;padding:12px 24px;border-radius:0;cursor:pointer;font-size:1em;font-weight:bold;">רענן דף</button>
         </div>`;
@@ -1771,7 +1771,7 @@ function calculateShipping() {
 
             if (shipping.FreeThreshold > 0 && subtotal >= shipping.FreeThreshold) {
                 shippingCost = 0;
-                shippingInfoElement.innerHTML = '<strong style="color: #28a745;">✓ זכאי למשלוח חינם!</strong>';
+                shippingInfoElement.innerHTML = '<strong style="color: #28a745;">' + ico('check') + ' זכאי למשלוח חינם!</strong>';
                 return;
             }
 
@@ -1839,7 +1839,7 @@ function updateCartDisplay() {
             if (cart.length === 0) {
                 cartItemsList.innerHTML = `
                     <div class="empty-cart-message">
-                        <div class="empty-icon">🛒</div>
+                        <div class="empty-icon">${ico('cart')}</div>
                         <p>העגלה ריקה</p>
                         <p style="font-size: 0.9em; color: #999;">הוסף מוצרים כדי להמשיך</p>
                     </div>
@@ -1876,7 +1876,7 @@ function updateCartDisplay() {
                         <div class="cart-item-quantity">
                             ${quantityControlsHTML}
                         </div>
-                        <button class="remove-from-cart" data-cart-index="${cart.indexOf(item)}" title="הסר">🗑</button>
+                        <button class="remove-from-cart" data-cart-index="${cart.indexOf(item)}" title="הסר" aria-label="הסר">${ico('trash')}</button>
                     `;
                     cartItemsList.appendChild(listItem);
                     subtotal += item.price * item.quantity;
@@ -2008,7 +2008,7 @@ applyCouponBtn.addEventListener('click', async () => {
                     appliedCoupon = null;
                     couponInput.disabled = true;
                     updateCartDisplay();
-                    couponMessage.innerHTML = `<span class="coupon-applied">✓ שובר מתנה הוחל! יתרה: ${giftResult.remainingAmount.toFixed(2)} ₪</span>`;
+                    couponMessage.innerHTML = `<span class="coupon-applied">${ico('check')} שובר מתנה הוחל! יתרה: ${giftResult.remainingAmount.toFixed(2)} ₪</span>`;
                     return;
                 }
             } catch (e) {
@@ -2059,7 +2059,7 @@ applyCouponBtn.addEventListener('click', async () => {
             }
 
             updateCartDisplay();
-            couponMessage.innerHTML = '<span class="coupon-applied">✓ קופון הוחל בהצלחה!</span>';
+            couponMessage.innerHTML = '<span class="coupon-applied">' + ico('check') + ' קופון הוחל בהצלחה!</span>';
         });
 
     function openProductModal(productId, isCouponFreebie = false, preselectedOptions = {}) {
@@ -2128,7 +2128,8 @@ applyCouponBtn.addEventListener('click', async () => {
 
                 const prevBtn = document.createElement('button');
                 prevBtn.className = 'carousel-btn';
-                prevBtn.textContent = '‹';
+                prevBtn.innerHTML = ico('prev');
+                prevBtn.setAttribute('aria-label', 'הקודם');
                 prevBtn.type = 'button';
                 prevBtn.disabled = true;
 
@@ -2138,7 +2139,8 @@ applyCouponBtn.addEventListener('click', async () => {
 
                 const nextBtn = document.createElement('button');
                 nextBtn.className = 'carousel-btn';
-                nextBtn.textContent = '›';
+                nextBtn.innerHTML = ico('next');
+                nextBtn.setAttribute('aria-label', 'הבא');
                 nextBtn.type = 'button';
 
                 function goToSlide(index) {
@@ -2324,7 +2326,7 @@ productModal.style.display = 'flex';
             addToCart(currentModalProductId, { ...currentProductOptions }, currentDisplayImage, currentProductPrice, isCouponProduct);
 
             if (isCouponProduct) {
-                couponMessage.innerHTML = '<span class="coupon-applied">✓ קופון הוחל בהצלחה!</span>';
+                couponMessage.innerHTML = '<span class="coupon-applied">' + ico('check') + ' קופון הוחל בהצלחה!</span>';
                 isCouponProduct = false;
                 couponLockedOptions = null;
             }
@@ -2507,7 +2509,7 @@ if (emailSent) {
                 `;
                 overlay.innerHTML = `
                     <div style="background: white; border-radius: 0; padding: 40px; max-width: 400px; width: 90%; text-align: center; direction: rtl;">
-                        <div style="font-size: 2.5em; margin-bottom: 15px;">✅</div>
+                        <div style="font-size: 2.5em; margin-bottom: 15px; color: #28a745;">${ico('checkcircle')}</div>
                         <h2 style="color: #1a1a1a; margin-bottom: 10px;">ההזמנה בוצעה בהצלחה!</h2>
                         <p style="color: #555; margin-bottom: 8px;">תודה לך, ${name}!</p>
                         <p style="color: #555; margin-bottom: 20px;">סך הכל: <strong>${total.toFixed(2)} ₪</strong></p>
@@ -2861,7 +2863,7 @@ function makeShirtBtn(shirtCfg, teamName) {
         if (isLive) {
             widget.innerHTML = `
                 <div style="text-align:center;">
-                    <div class="mw-live-badge">● LIVE</div>
+                    <div class="mw-live-badge">${ico('dot')} LIVE</div>
                 </div>
                 <div class="mw-teams">
                     <div class="mw-team">
@@ -3043,7 +3045,7 @@ function renderCard(t) {
     let stars = '';
     for (let i = 1; i <= 5; i++) {
         const fillPercent = Math.max(0, Math.min(100, (rating - (i - 1)) * 100));
-        stars += `<span class="star-wrap"><span class="star-bg">★</span><span class="star-fg" style="width:${fillPercent}%;">★</span></span>`;
+        stars += `<span class="star-wrap"><span class="star-bg">${ico('star')}</span><span class="star-fg" style="width:${fillPercent}%;">${ico('star')}</span></span>`;
     }
     const productBtnHtml = t.productId
         ? `<button type="button" class="testimonial-product-btn" onclick="openProductModal('${t.productId}')">למוצר</button>`
@@ -3201,8 +3203,8 @@ function renderCard(t) {
                         <div class="wheel-participant-name">
                             <input type="text" value="${p.name.replace(/"/g, '&quot;')}" id="wheel-edit-input-${p.id}">
                         </div>
-                        <button type="button" class="wheel-participant-edit" title="שמור">✔️</button>
-                        <button type="button" class="wheel-participant-remove" title="בטל">✖️</button>
+                        <button type="button" class="wheel-participant-edit" title="שמור" aria-label="שמור">${ico('check')}</button>
+                        <button type="button" class="wheel-participant-remove" title="בטל" aria-label="בטל">${ico('x')}</button>
                     `;
                     const saveBtn = li.querySelector('.wheel-participant-edit');
                     const cancelBtn = li.querySelector('.wheel-participant-remove');
@@ -3216,8 +3218,8 @@ function renderCard(t) {
                 } else {
                     li.innerHTML = `
                         <div class="wheel-participant-name">${p.name.replace(/</g, '&lt;')}</div>
-                        <button type="button" class="wheel-participant-edit" title="ערוך">✏️</button>
-                        <button type="button" class="wheel-participant-remove" title="הסר">🗑</button>
+                        <button type="button" class="wheel-participant-edit" title="ערוך" aria-label="ערוך">${ico('pencil')}</button>
+                        <button type="button" class="wheel-participant-remove" title="הסר" aria-label="הסר">${ico('trash')}</button>
                     `;
                     li.querySelector('.wheel-participant-edit').addEventListener('click', () => startEditWheelParticipant(p.id));
                     li.querySelector('.wheel-participant-remove').addEventListener('click', () => removeWheelParticipant(p.id));

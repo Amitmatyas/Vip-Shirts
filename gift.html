@@ -56,7 +56,10 @@
     }
 
     .voucher-top::after {
-        content: '⚽';
+        content: '';
+        width: 1em; height: 1em; background: currentColor;
+        -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='8' width='18' height='4' rx='1'/%3E%3Cpath d='M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7M7.5 8a2.5 2.5 0 0 1 0-5C9.5 3 12 8 12 8s2.5-5 4.5-5a2.5 2.5 0 0 1 0 5'/%3E%3C/svg%3E") center / contain no-repeat;
+                mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='8' width='18' height='4' rx='1'/%3E%3Cpath d='M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7M7.5 8a2.5 2.5 0 0 1 0-5C9.5 3 12 8 12 8s2.5-5 4.5-5a2.5 2.5 0 0 1 0 5'/%3E%3C/svg%3E") center / contain no-repeat;
         position: absolute;
         font-size: 12em;
         opacity: 0.07;
@@ -310,12 +313,14 @@
         .voucher-amount-tag .amount-num { font-size: 1.7em; }
     }
 </style>
+    <link rel="stylesheet" href="css/icons.css">
+    <script src="js/icons.js"></script>
 </head>
 <body>
 
 <div class="card-wrap" id="card-wrap">
     <div class="message-box" id="loading-box">
-        <div class="icon">🎁</div>
+        <div class="icon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C9.5 3 12 8 12 8s2.5-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg></div>
         <h2>טוען שובר מתנה...</h2>
     </div>
 </div>
@@ -349,7 +354,7 @@
     async function init() {
         const hash = window.location.hash.substring(1);
         if (!hash) {
-            showMessageBox('❌', 'קוד שובר חסר', 'הקישור שגוי או שאינו תקין.');
+            showMessageBox(ico('xcircle'), 'קוד שובר חסר', 'הקישור שגוי או שאינו תקין.');
             return;
         }
 
@@ -357,7 +362,7 @@
             // hash is the gift card code itself
             const snapshot = await db.collection('GiftCards').where('code', '==', hash).limit(1).get();
             if (snapshot.empty) {
-                showMessageBox('🔍', 'שובר לא נמצא', 'לא הצלחנו לאתר שובר מתנה עם הקוד הזה.');
+                showMessageBox(ico('search'), 'שובר לא נמצא', 'לא הצלחנו לאתר שובר מתנה עם הקוד הזה.');
                 return;
             }
 
@@ -368,9 +373,9 @@
 
             let statusBannerHTML = '';
             if (gift.status === 'redeemed') {
-                statusBannerHTML = `<div class="status-banner used">⚠️ שובר זה נוצל במלואו</div>`;
+                statusBannerHTML = `<div class="status-banner used">${ico('alert')} שובר זה נוצל במלואו</div>`;
             } else if (gift.status === 'partially_used') {
-                statusBannerHTML = `<div class="status-banner partial">ℹ️ נוצל חלקית — יתרה זמינה: ${fmt(gift.remainingAmount)}</div>`;
+                statusBannerHTML = `<div class="status-banner partial">${ico('info')} נוצל חלקית — יתרה זמינה: ${fmt(gift.remainingAmount)}</div>`;
             }
 
             document.getElementById('card-wrap').innerHTML = `
@@ -378,7 +383,7 @@
                     <div class="voucher-top">
                         <img src="logo.png" alt="VIP Shirts" class="voucher-logo">
                         <div class="voucher-eyebrow">שובר מתנה דיגיטלי</div>
-                        <div class="voucher-title">🎁 קיבלת מתנה!</div>
+                        <div class="voucher-title">${ico('gift')} קיבלת מתנה!</div>
                     </div>
                     <div class="notch-row">
                         <div class="notch right"></div>
@@ -400,7 +405,7 @@
                         <div class="code-section">
                             <div class="code-label">קוד השובר למימוש</div>
                             <div class="code-value" id="gift-code">${gift.code}</div>
-                            <button class="copy-code-btn" id="copy-btn">📋 העתק קוד</button>
+                            <button class="copy-code-btn" id="copy-btn">${ico('clipboard')} העתק קוד</button>
                         </div>
 
                         <div class="how-to-use">
@@ -412,7 +417,7 @@
                             </ol>
                         </div>
 
-                        <a href="${siteUrl}/" class="cta-btn">🛍️ למעבר לחנות</a>
+                        <a href="${siteUrl}/" class="cta-btn">${ico('bag')} למעבר לחנות</a>
                     </div>
                 </div>
                 <div class="voucher-footer">VIP Shirts &copy; שובר זה תקף לשימוש חד-פעמי או חלקי בהתאם ליתרה</div>
@@ -421,10 +426,10 @@
             document.getElementById('copy-btn').addEventListener('click', () => {
                 navigator.clipboard.writeText(gift.code).then(() => {
                     const btn = document.getElementById('copy-btn');
-                    btn.textContent = '✓ הועתק בהצלחה!';
+                    btn.innerHTML = ico('check') + ' הועתק בהצלחה';
                     btn.classList.add('copied');
                     setTimeout(() => {
-                        btn.textContent = '📋 העתק קוד';
+                        btn.innerHTML = ico('clipboard') + ' העתק קוד';
                         btn.classList.remove('copied');
                     }, 2200);
                 });
@@ -432,7 +437,7 @@
 
         } catch (e) {
             console.error(e);
-            showMessageBox('⚠️', 'שגיאה בטעינת השובר', 'אנא נסה לרענן את הדף או צור קשר עם התמיכה.');
+            showMessageBox(ico('alert'), 'שגיאה בטעינת השובר', 'אנא נסה לרענן את הדף או צור קשר עם התמיכה.');
         }
     }
 

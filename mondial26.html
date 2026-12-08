@@ -309,6 +309,8 @@ select option { background:var(--surface2); }
   .preview-container { padding:16px; }
 }
 </style>
+    <link rel="stylesheet" href="css/icons.css">
+    <script src="js/icons.js"></script>
 </head>
 <body>
 
@@ -317,14 +319,14 @@ select option { background:var(--surface2); }
 <div class="page-header">
   <img src="logo.png" alt="VIP Shirts" class="logo-img" onerror="this.style.display='none'">
   <div class="header-info">
-    <div class="page-title">⚽ הגדרות ספירה לאחור</div>
+    <div class="page-title"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="m12 7 4.2 3-1.6 5h-5.2l-1.6-5z"/><path d="M12 7V2.5"/><path d="m16.2 10 4.4-1.4"/><path d="m14.6 15 2.7 3.8"/><path d="m9.4 15-2.7 3.8"/><path d="M7.8 10 3.4 8.6"/></svg> הגדרות ספירה לאחור</div>
     <div class="page-sub">VIP Shirts · Admin Panel</div>
   </div>
 </div>
 
 <!-- Preview -->
 <div class="preview-container">
-  <div class="preview-title">👁️ תצוגה מקדימה</div>
+  <div class="preview-title"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.06 12.35a1 1 0 0 1 0-.7 10.75 10.75 0 0 1 19.88 0 1 1 0 0 1 0 .7 10.75 10.75 0 0 1-19.88 0"/><circle cx="12" cy="12" r="3"/></svg> תצוגה מקדימה</div>
   
   <div class="preview-content" id="preview-custom">
     <div id="countdown-display">
@@ -345,9 +347,9 @@ select option { background:var(--surface2); }
     <div class="match-preview-box">
       <div class="match-preview-title">משחק הבא</div>
       <div class="match-teams-display" id="match-teams-display">
-        <div class="team-display"><span class="team-icon">🏠</span><span>-</span></div>
+        <div class="team-display"><span class="team-icon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg></span><span>-</span></div>
         <span style="color:var(--text3);font-size:.85em;">VS</span>
-        <div class="team-display"><span>-</span><span class="team-icon">✈️</span></div>
+        <div class="team-display"><span>-</span><span class="team-icon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg></span></div>
       </div>
     </div>
   </div>
@@ -359,7 +361,7 @@ select option { background:var(--surface2); }
 <div class="card">
   <div class="card-header">
     <div class="card-header-left">
-      <div class="card-icon">⚡</div>
+      <div class="card-icon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg></div>
       <div class="card-title">מצב תצוגה</div>
     </div>
   </div>
@@ -392,7 +394,7 @@ select option { background:var(--surface2); }
 <div class="card" id="custom-countdown-card">
   <div class="card-header">
     <div class="card-header-left">
-      <div class="card-icon">✏️</div>
+      <div class="card-icon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21.17 6.81a1 1 0 0 0-3.99-3.99L3.84 16.17a2 2 0 0 0-.5.83l-1.32 4.35a.5.5 0 0 0 .62.62l4.35-1.32a2 2 0 0 0 .83-.5z"/><path d="m15 5 4 4"/></svg></div>
       <div class="card-title">ספירה מותאמת</div>
     </div>
     <label class="toggle-switch">
@@ -403,7 +405,7 @@ select option { background:var(--surface2); }
   <div class="card-body" id="custom-body">
     <div class="field-group">
       <label>כותרת</label>
-      <input type="text" id="title" placeholder="🏆 גמר המונדיאל" oninput="updatePreview(); autoSave();">
+      <input type="text" id="title" placeholder="גמר המונדיאל" oninput="updatePreview(); autoSave();">
     </div>
     <div class="field-group">
       <label>תאריך ושעת יעד</label>
@@ -426,7 +428,7 @@ select option { background:var(--surface2); }
 <div class="card" id="matches-card">
   <div class="card-header">
     <div class="card-header-left">
-      <div class="card-icon">🆚</div>
+      <div class="card-icon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14.5 17.5 3 6V3h3l11.5 11.5"/><path d="M13 19l6-6"/><path d="M16 16l4 4"/><path d="M19 21l2-2"/><path d="M14.5 6.5 18 3h3v3l-3.5 3.5"/><path d="m5 14 4 4"/><path d="m7 17-3 3"/><path d="m3 19 2 2"/></svg></div>
       <div class="card-title">משחקים וחולצות</div>
     </div>
     <label class="toggle-switch">
@@ -437,9 +439,9 @@ select option { background:var(--surface2); }
   <div class="card-body" id="matches-body">
     <div class="matches-toolbar">
       <input type="text" class="matches-search" id="matches-search" placeholder="חפש קבוצה..." oninput="filterMatches()">
-      <button class="refresh-btn" onclick="loadMatches()">↻</button>
+      <button class="refresh-btn" onclick="loadMatches()" aria-label="רענן"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg></button>
     </div>
-    <div id="matches-status" class="matches-loading">⏳ טוען משחקים...</div>
+    <div id="matches-status" class="matches-loading"><svg class="ico ico-spin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12a9 9 0 1 1-6.22-8.56"/></svg> טוען משחקים...</div>
     <div class="matches-list" id="matches-list"></div>
   </div>
 </div>
@@ -448,14 +450,14 @@ select option { background:var(--surface2); }
 <div class="card">
   <div class="card-header">
     <div class="card-header-left">
-      <div class="card-icon">🖼️</div>
+      <div class="card-icon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.09-3.09a2 2 0 0 0-2.82 0L6 21"/></svg></div>
       <div class="card-title">תמונת רקע</div>
     </div>
   </div>
   <div class="card-body">
     <div class="upload-zone" id="upload-zone">
       <input type="file" id="bg-file-input" accept="image/*">
-      <div class="upload-icon">↑</div>
+      <div class="upload-icon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></svg></div>
       <div class="upload-text">גרור תמונה או לחץ</div>
       <div class="upload-sub">JPG · PNG · WEBP · עד 32MB</div>
     </div>
@@ -464,7 +466,7 @@ select option { background:var(--surface2); }
       <div class="progress-label" id="progress-label">מעלה...</div>
     </div>
     <div class="img-preview-wrap" id="bg-preview-wrap">
-      <button class="img-clear-btn" type="button" onclick="clearBgImage()">✕</button>
+      <button class="img-clear-btn" type="button" onclick="clearBgImage()" aria-label="הסר"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
       <img id="bg-preview-img" src="" alt="">
     </div>
     <input type="hidden" id="bg-image" value="">
@@ -475,7 +477,7 @@ select option { background:var(--surface2); }
 <div class="card">
   <div class="card-header">
     <div class="card-header-left">
-      <div class="card-icon">◑</div>
+      <div class="card-icon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path fill="currentColor" d="M12 2a10 10 0 0 1 0 20z"/></svg></div>
       <div class="card-title">עיצוב</div>
     </div>
   </div>
@@ -517,7 +519,7 @@ select option { background:var(--surface2); }
   <div id="pm-modal">
     <div class="pm-header">
       <div class="pm-title">בחר חולצה</div>
-      <button class="pm-close" onclick="closePM()">✕</button>
+      <button class="pm-close" onclick="closePM()" aria-label="סגור"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
     </div>
     <div class="pm-search-wrap">
       <input type="text" class="pm-search" id="pm-search" placeholder="חפש מוצר..." oninput="filterPM()">
@@ -594,7 +596,7 @@ async function loadMatches() {
   const list = document.getElementById('matches-list');
   const btn = document.querySelector('.refresh-btn');
   
-  status.textContent = '⏳ טוען משחקים...';
+  status.innerHTML = ico('loader', 'ico-spin') + ' טוען משחקים...';
   status.style.display = 'block';
   status.style.color = 'var(--text3)';
   list.innerHTML = '';
@@ -618,7 +620,7 @@ async function loadMatches() {
   } catch(e) {
     console.error(e);
     status.style.color = '#ff7070';
-    status.textContent = '✕ שגיאה בטעינת משחקים';
+    status.innerHTML = ico('alert') + ' שגיאה בטעינת משחקים';
   }
   btn.classList.remove('loading');
 }
@@ -670,9 +672,9 @@ function renderMatches() {
           <span class="match-team-name">${aName}</span>
           <img class="match-team-logo" src="${away.team.logo||DEFAULT}" onerror="this.src='${DEFAULT}'">
         </div>
-        ${isLive ? `<span class="live-badge">🔴 LIVE</span>` : `<span class="match-date-badge">${dateStr}</span>`}
+        ${isLive ? `<span class="live-badge">${ico('dot')} LIVE</span>` : `<span class="match-date-badge">${dateStr}</span>`}
         <div class="match-shirt-dot"></div>
-        <span class="match-chevron">▼</span>
+        <span class="match-chevron">${ico('chevdown')}</span>
       </div>
       <div class="match-body">
         <div class="two-col">
@@ -690,7 +692,7 @@ function renderMatches() {
             <div class="shirt-preview ${saved.home?.productName?'visible':''}" id="sp-home-${id}">
               <img src="${saved.home?.image||''}" id="spi-home-${id}">
               <span class="shirt-preview-name" id="spn-home-${id}">${saved.home?.productName||''}</span>
-              <button class="shirt-remove" onclick="removeShirt('${id}','home')">✕</button>
+              <button class="shirt-remove" onclick="removeShirt('${id}','home')" aria-label="הסר">${ico('x')}</button>
             </div>
           </div>
           <div class="shirt-card">
@@ -707,7 +709,7 @@ function renderMatches() {
             <div class="shirt-preview ${saved.away?.productName?'visible':''}" id="sp-away-${id}">
               <img src="${saved.away?.image||''}" id="spi-away-${id}">
               <span class="shirt-preview-name" id="spn-away-${id}">${saved.away?.productName||''}</span>
-              <button class="shirt-remove" onclick="removeShirt('${id}','away')">✕</button>
+              <button class="shirt-remove" onclick="removeShirt('${id}','away')" aria-label="הסר">${ico('x')}</button>
             </div>
           </div>
         </div>
@@ -819,16 +821,16 @@ async function uploadBg(file) {
     const json = await res.json();
     clearInterval(iv);
     if (json.success) {
-      fill.style.width = '100%'; label.textContent = 'הועלה ✓';
+      fill.style.width = '100%'; label.innerHTML = 'הועלה ' + ico('check');
       const url = json.data.url;
       document.getElementById('bg-image').value = url;
       document.getElementById('bg-preview-img').src = url;
       document.getElementById('bg-preview-wrap').style.display = 'block';
       setTimeout(() => prog.classList.remove('active'), 1200);
-      toast('✓ תמונה הועלתה','success');
+      toast('תמונה הועלתה','success');
       autoSave();
     } else throw new Error();
-  } catch(e) { clearInterval(iv); prog.classList.remove('active'); toast('✕ שגיאה בהעלאה','error'); }
+  } catch(e) { clearInterval(iv); prog.classList.remove('active'); toast('שגיאה בהעלאה','error'); }
 }
 function clearBgImage() {
   document.getElementById('bg-image').value = '';
@@ -876,9 +878,9 @@ function updatePreview() {
     const home = comp.competitors.find(c => c.homeAway === 'home');
     const away = comp.competitors.find(c => c.homeAway === 'away');
     document.getElementById('match-teams-display').innerHTML = `
-      <div class="team-display"><span class="team-icon">🏠</span><span>${home.team.shortDisplayName || home.team.displayName}</span></div>
+      <div class="team-display"><span class="team-icon">${ico('home')}</span><span>${home.team.shortDisplayName || home.team.displayName}</span></div>
       <span style="color:var(--text3);font-size:.85em;">VS</span>
-      <div class="team-display"><span>${away.team.shortDisplayName || away.team.displayName}</span><span class="team-icon">✈️</span></div>
+      <div class="team-display"><span>${away.team.shortDisplayName || away.team.displayName}</span><span class="team-icon">${ico('plane')}</span></div>
     `;
   }
 }
@@ -886,7 +888,7 @@ function updatePreview() {
 /* ── Toast ── */
 function toast(msg, type='success') {
   const t = document.getElementById('toast');
-  t.textContent = msg; t.className = `visible ${type}`;
+  t.textContent = ' ' + msg; t.insertAdjacentHTML('afterbegin', ico(type === 'error' ? 'alert' : 'checkcircle')); t.className = `visible ${type}`;
   setTimeout(() => t.className = '', 3500);
 }
 
@@ -900,11 +902,11 @@ function showSaveIndicator(status = 'saving') {
     text.textContent = 'שומר...';
     ind.classList.remove('success', 'error');
   } else if (status === 'success') {
-    text.textContent = '✓ נשמר';
+    text.innerHTML = ico('check') + ' נשמר';
     ind.classList.add('success');
     setTimeout(() => ind.classList.remove('active'), 2000);
   } else if (status === 'error') {
-    text.textContent = '✕ שגיאה';
+    text.innerHTML = ico('alert') + ' שגיאה';
     ind.classList.add('error');
   }
 }
@@ -960,7 +962,7 @@ async function saveSettings() {
   } catch(e) {
     console.error('Save error:', e);
     showSaveIndicator('error');
-    toast('✕ שגיאה בשמירה','error');
+    toast('שגיאה בשמירה','error');
   }
 }
 

@@ -1,0 +1,14 @@
+/* Line icons from js/icons.js: they take the text colour and size. */
+.ico { width: 1.15em; height: 1.15em; flex: none; display: inline-block; vertical-align: -0.2em; }
+.ico-spin { animation: ico-spin 1s linear infinite; }
+@keyframes ico-spin { to { transform: rotate(360deg); } }
+.ico-lg { width: 1em; height: 1em; }
+
+/* Review stars: the filled star is clipped to the rating, over a pale one. */
+.testimonial-stars .star-wrap .ico { width: 1em; height: 1em; max-width: none; vertical-align: top; }
+.testimonial-stars .star-fg, .testimonial-stars .star-bg { line-height: 0; height: 1em; }
+.testimonial-stars .star-fg { right: auto; }
+/* Places where the icon stands alone and used to be a big emoji. */
+.nav-icon .ico, .cart-icon .ico, #global-search-icon .ico { width: 1.2em; height: 1.2em; }
+.gift-delivery-card .icon .ico, .empty-icon .ico { width: 1em; height: 1em; }
+b > .ico { width: .8em; height: .8em; vertical-align: 0; }

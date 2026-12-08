@@ -153,6 +153,8 @@
 
         @media(max-width:600px) { .main{padding:14px} .topnav{padding:12px 14px} .orders-grid{grid-template-columns:1fr} .nav-right .stat-pill{display:none} }
     </style>
+    <link rel="stylesheet" href="css/icons.css">
+    <script src="js/icons.js"></script>
 </head>
 <body>
 
@@ -164,24 +166,24 @@
     </div>
     <div class="nav-right">
         <div class="stat-pill"><div class="dot"></div><span id="stat-total">טוען...</span></div>
-        <button class="refresh-btn" onclick="loadOrders()">↻ רענן</button>
+        <button class="refresh-btn" onclick="loadOrders()"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg> רענן</button>
     </div>
 </nav>
 
 <div class="main">
     <div class="toolbar">
         <div class="search-box">
-            <span class="sicon">🔍</span>
+            <span class="sicon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span>
             <input type="text" id="search-input" placeholder="חפש לפי שם, אימייל, מספר הזמנה..." oninput="renderOrders()">
         </div>
         <button class="filter-btn active" id="filter-all"    onclick="setFilter('all')">הכל</button>
         <button class="filter-btn"        id="filter-unsent" onclick="setFilter('unsent')">טרם נשלח</button>
-        <button class="filter-btn"        id="filter-sent"   onclick="setFilter('sent')">נשלח ✓</button>
+        <button class="filter-btn"        id="filter-sent"   onclick="setFilter('sent')">נשלח <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg></button>
     </div>
 
     <div id="loader" class="loader"><div class="spinner"></div><div>טוען הזמנות...</div></div>
     <div id="orders-container" class="orders-grid" style="display:none;"></div>
-    <div id="empty-state" class="empty" style="display:none;"><div class="icon">📭</div><div>לא נמצאו הזמנות</div></div>
+    <div id="empty-state" class="empty" style="display:none;"><div class="icon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg></div><div>לא נמצאו הזמנות</div></div>
 </div>
 
 <div class="toast-container" id="toast-container"></div>
@@ -189,7 +191,7 @@
 <!-- SEND MODAL -->
 <div class="modal-overlay" id="send-modal">
     <div class="modal">
-        <h2>📤 שליחת חשבונית</h2>
+        <h2><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg> שליחת חשבונית</h2>
         <div class="sub" id="modal-order-info">הזמנה #—</div>
 
         <div class="field">
@@ -197,11 +199,11 @@
             <div class="radio-group">
                 <div class="radio-opt">
                     <input type="radio" name="email-dest" id="dest-order" value="order" checked onchange="toggleCustomEmail()">
-                    <label for="dest-order">📧 מייל ההזמנה</label>
+                    <label for="dest-order"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg> מייל ההזמנה</label>
                 </div>
                 <div class="radio-opt">
                     <input type="radio" name="email-dest" id="dest-custom" value="custom" onchange="toggleCustomEmail()">
-                    <label for="dest-custom">✏️ מותאם אישית</label>
+                    <label for="dest-custom"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21.17 6.81a1 1 0 0 0-3.99-3.99L3.84 16.17a2 2 0 0 0-.5.83l-1.32 4.35a.5.5 0 0 0 .62.62l4.35-1.32a2 2 0 0 0 .83-.5z"/><path d="m15 5 4 4"/></svg> מותאם אישית</label>
                 </div>
             </div>
         </div>
@@ -214,7 +216,7 @@
         </div>
 
         <div class="modal-actions">
-            <button class="btn-send-now" onclick="confirmSend()">✈️ שלח עכשיו</button>
+            <button class="btn-send-now" onclick="confirmSend()"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg> שלח עכשיו</button>
             <button class="btn-cancel" onclick="closeModal()">ביטול</button>
         </div>
     </div>
@@ -346,9 +348,9 @@ function buildCard(o) {
         : '';
 
     const sendArea = isSent
-        ? `<div class="sent-badge">✓ חשבונית נשלחה</div>`
+        ? `<div class="sent-badge">${ico('check')} חשבונית נשלחה</div>`
         : `<div class="send-area">
-            <button class="send-btn" onclick="openModal('${o.id}', event)">📤 שלח חשבונית</button>
+            <button class="send-btn" onclick="openModal('${o.id}', event)">${ico('send')} שלח חשבונית</button>
           </div>`;
 
     return `
@@ -361,13 +363,13 @@ function buildCard(o) {
             <div class="order-total">${total}</div>
         </div>
         <div class="card-meta">
-            <span class="meta-tag">📅 ${date}</span>
-            <span class="meta-tag">📦 ${itemCount} פריטים</span>
-            <span class="meta-tag em">✉️ ${o.customerEmail || '—'}</span>
+            <span class="meta-tag">${ico('calendar')} ${date}</span>
+            <span class="meta-tag">${ico('package')} ${itemCount} פריטים</span>
+            <span class="meta-tag em">${ico('mail')} ${o.customerEmail || '—'}</span>
         </div>
         <div class="card-preview">${preview}</div>
 
-        <button class="card-expand-btn" onclick="toggleDetails('${o.id}', this)">▼ הצג פרטי הזמנה</button>
+        <button class="card-expand-btn" onclick="toggleDetails('${o.id}', this)">${ico('chevdown')} הצג פרטי הזמנה</button>
 
         <div class="card-details" id="details-${o.id}">
             <div class="detail-section">
@@ -395,7 +397,7 @@ function buildCard(o) {
 
             ${o.orderNotes && o.orderNotes !== 'אין הערות' ? `<div class="detail-section"><div class="detail-label">הערות</div><div class="detail-value">${o.orderNotes}</div></div>` : ''}
 
-            <a class="inv-link-btn" href="${invoiceURL}" target="_blank">🔗 פתח חשבונית מלאה ↗</a>
+            <a class="inv-link-btn" href="${invoiceURL}" target="_blank">${ico('link')} פתח חשבונית מלאה ${ico('external')}</a>
         </div>
 
         ${sendArea}
@@ -406,7 +408,7 @@ function buildCard(o) {
 function toggleDetails(id, btn) {
     const panel = document.getElementById('details-' + id);
     const isOpen = panel.classList.toggle('open');
-    btn.textContent = isOpen ? '▲ הסתר פרטים' : '▼ הצג פרטי הזמנה';
+    btn.innerHTML = isOpen ? ico('chevup') + ' הסתר פרטים' : ico('chevdown') + ' הצג פרטי הזמנה';
 }
 
 // ── SEND MODAL ────────────────────────────────────────────────────
@@ -442,7 +444,7 @@ async function confirmSend() {
     let toEmail = o.customerEmail;
     if (isCustom) {
         const val = document.getElementById('custom-email-input').value.trim();
-        if (!val || !val.includes('@')) { toast('⚠️ הכנס כתובת מייל תקינה', 'error'); return; }
+        if (!val || !val.includes('@')) { toast('הכנס כתובת מייל תקינה', 'error'); return; }
         toEmail = val;
     }
 
@@ -450,7 +452,7 @@ async function confirmSend() {
 
     // disable send button
     const btn = document.querySelector(`#card-${pendingOrderId || o.id} .send-btn`);
-    if (btn) { btn.disabled = true; btn.textContent = '⏳ שולח...'; }
+    if (btn) { btn.disabled = true; btn.innerHTML = ico('loader', 'ico-spin') + ' שולח...'; }
 
     try {
         const shipping  = parseFloat(o.shippingCost) || 0;
@@ -492,15 +494,15 @@ async function confirmSend() {
         const card = document.getElementById('card-' + o.id);
         if (card) {
             const sa = card.querySelector('.send-area');
-            if (sa) sa.outerHTML = `<div class="sent-badge">✓ חשבונית נשלחה ל-${toEmail}</div>`;
+            if (sa) sa.outerHTML = `<div class="sent-badge">${ico('check')} חשבונית נשלחה ל-${toEmail}</div>`;
         }
 
-        toast(`✅ נשלח בהצלחה ל-${toEmail}`, 'success');
+        toast(`נשלח בהצלחה ל-${toEmail}`, 'success');
 
     } catch (err) {
         console.error(err);
-        if (btn) { btn.disabled = false; btn.textContent = '📤 שלח חשבונית'; }
-        toast('❌ שגיאה בשליחה: ' + (err.text || err.message || 'נסה שוב'), 'error');
+        if (btn) { btn.disabled = false; btn.innerHTML = ico('send') + ' שלח חשבונית'; }
+        toast('שגיאה בשליחה: ' + (err.text || err.message || 'נסה שוב'), 'error');
     }
 }
 
@@ -530,7 +532,8 @@ function buildProductsHTML(items) {
 function toast(msg, type = 'success') {
     const t = document.createElement('div');
     t.className = `toast ${type}`;
-    t.textContent = msg;
+    t.textContent = ' ' + msg;
+    t.insertAdjacentHTML('afterbegin', ico(type === 'error' ? 'alert' : 'checkcircle'));
     document.getElementById('toast-container').appendChild(t);
     setTimeout(() => t.remove(), 4500);
 }
