@@ -1,0 +1,64 @@
+/* VIP Shirts – theme layer matching the logo: black/navy, gold, with red & blue accents */
+:root {
+  --gold: #d9a520;
+  --gold-light: #f5d061;
+  --navy: #0a1228;
+  --navy-2: #121c3c;
+  --ink: #0b0f1d;
+  --red: #dc3545;
+}
+body { background: #f3f4f8; }
+html { scroll-behavior: smooth; }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+
+#announcement-bar {
+  background: linear-gradient(90deg, var(--navy) 0%, var(--navy-2) 50%, var(--navy) 100%);
+  color: var(--gold-light);
+  border-bottom: 2px solid var(--gold);
+}
+header {
+  background: radial-gradient(ellipse at 50% 0%, #1b2a5c 0%, var(--navy) 60%, #05070f 100%);
+  border-bottom: 3px solid var(--gold);
+  box-shadow: 0 6px 28px rgba(10, 18, 40, .35), 0 2px 0 rgba(245, 208, 97, .35);
+}
+header img { filter: drop-shadow(0 6px 18px rgba(217, 165, 32, .45)); transition: transform .3s; }
+header img:hover { transform: translate3d(-50%, -50%, 0) scale(1.05); }
+
+.my-about-card { background: linear-gradient(135deg, var(--ink), var(--navy-2)); border: 1px solid var(--gold); }
+.my-about-title { color: var(--gold-light); }
+
+/* ===== Footer ===== */
+.site-footer {
+  margin-top: 50px;
+  padding: 36px 20px 28px;
+  text-align: center;
+  color: #c9cfe3;
+  background: radial-gradient(ellipse at 50% 0%, #1b2a5c 0%, var(--navy) 70%);
+  border-top: 3px solid var(--gold);
+  direction: rtl;
+}
+.site-footer-brand { display: flex; align-items: center; justify-content: center; gap: 12px; margin-bottom: 14px; }
+.site-footer-brand img { width: 64px; height: 64px; object-fit: contain; }
+.site-footer-brand span { color: var(--gold-light); font-weight: 700; font-size: 1.2em; }
+.site-footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 22px; margin: 0 0 18px; }
+.site-footer-links a { color: #c9cfe3; text-decoration: none; }
+.site-footer-links a:hover { color: var(--gold-light); }
+.site-footer-copy { font-size: .85em; opacity: .75; margin: 0 0 18px; }
+.spark-credit {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 8px 18px; border-radius: 50px; text-decoration: none;
+  color: #fff; background: rgba(255, 255, 255, .06);
+  border: 1px solid rgba(255, 255, 255, .15);
+  transition: background .25s, border-color .25s, transform .25s;
+}
+.spark-credit:hover { background: rgba(124, 58, 237, .25); border-color: #a78bfa; transform: translateY(-2px); }
+.spark-credit img { width: 28px; height: 28px; object-fit: contain; }
+.spark-credit small { opacity: .8; }
+.spark-credit strong { letter-spacing: 2px; }
+@media (max-width: 768px) { .site-footer { padding-bottom: 96px; } } /* room for mobile bottom nav */
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+
+/* Bug fix: club and cart floating buttons overlapped at the same spot */
+@media (min-width: 769px) {
+  #club-toggle-button { top: 84px; }
+}
