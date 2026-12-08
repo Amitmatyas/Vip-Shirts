@@ -326,7 +326,7 @@ th { font-family: var(--font-display); color: var(--muted); font-weight: 700; fo
 .om-bulk .btn { padding: 8px 14px !important; }
 
 .om-list { display: flex; flex-direction: column; gap: 8px; }
-.om-row { display: grid; grid-template-columns: 34px 120px minmax(140px, 1.1fr) minmax(180px, 2fr) 130px 128px 76px; gap: 12px; align-items: center; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 14px; cursor: pointer; transition: border-color .15s, box-shadow .15s; }
+.om-row { display: grid; grid-template-columns: 30px 104px minmax(120px, 1.1fr) minmax(150px, 2fr) 112px 120px 76px; gap: 10px; align-items: center; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 14px; cursor: pointer; transition: border-color .15s, box-shadow .15s; }
 .om-row:hover { border-color: var(--line-2); box-shadow: 0 6px 18px rgba(11, 11, 12, .07); }
 .om-row:focus-visible { outline: none; box-shadow: var(--ring); }
 .om-row-head { background: transparent; border: 0; padding: 0 14px; cursor: default; color: var(--muted); font-size: .8rem; font-weight: 700; }
@@ -484,7 +484,7 @@ body.om-locked { overflow: hidden; }
 .om-toast.out { opacity: 0; transform: translateY(8px); }
 @keyframes om-in { from { opacity: 0; transform: translateY(8px); } }
 
-@media (max-width: 1100px) {
+@media (max-width: 1200px) {
   .om-row { grid-template-columns: 30px 1fr 1fr 120px; grid-template-areas: "c id total status" "c cust items actions"; }
   .om-row-head { display: none; }
   .om-row > .om-check { grid-area: c; } .om-c-id { grid-area: id; } .om-c-cust { grid-area: cust; } .om-c-items { grid-area: items; }
