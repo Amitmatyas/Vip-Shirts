@@ -519,3 +519,75 @@ select { appearance: none; -webkit-appearance: none; background-image: linear-gr
 /* text must never inherit white on a light surface */
 .club-modal-body, .gift-modal-body, .cart-content, .modal-details, .contact-section, .checkout-section, .cart-totals, .coupon-section, .points-usage-section, .club-order-item, .gift-summary-box, .gift-delivery-card, .testimonials-section { color: var(--ink); }
 .club-modal-body *, .gift-modal-body *, .cart-content *:not(button):not(.total-row.grand-total):not(.total-row.grand-total *) { color: inherit; }
+
+/* ============================================================
+   PRODUCT MODAL – responsive two-column layout, no dead space
+   ============================================================ */
+#product-modal { padding: 24px; align-items: flex-start; justify-content: center; overflow-y: auto; }
+#product-modal .modal-content {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: stretch;
+  width: min(1040px, 100%); max-width: 1040px; max-height: none; margin: auto; overflow: visible !important;
+  background: var(--paper);
+}
+#product-modal .modal-image {
+  flex: none; padding: 28px; background: var(--yellow); border-left: var(--bw) solid var(--ink); align-items: flex-start; justify-content: center;
+}
+#product-modal .modal-image img {
+  position: sticky; top: 24px; width: 100%; max-width: 100%; height: auto; max-height: min(70vh, 640px); object-fit: contain; background: var(--white);
+  border: var(--bw) solid var(--ink); box-shadow: var(--sh); aspect-ratio: 1 / 1.05; opacity: 0; transition: opacity .4s var(--ease);
+}
+#product-modal .modal-image img.img-loaded { opacity: 1; }
+#product-modal .modal-details { flex: none; padding: 36px 34px 32px; display: flex; flex-direction: column; gap: 14px; align-self: start; }
+#product-modal .modal-details h2 { font-size: clamp(1.5rem, 2.6vw, 2.2rem); line-height: 1.1; margin: 0; padding-left: 44px; }
+#product-modal .modal-details .price { font-size: 1.7rem; margin: 0; }
+#product-modal .modal-details .description { margin: 0; font-size: 1rem; }
+#product-modal #custom-options-container { display: grid; gap: 14px; }
+#product-modal .option-group { margin: 0; }
+#modal-add-to-cart { margin-top: 6px; width: 100%; padding: 16px; font-size: 1.1rem; }
+#product-modal .close-product-modal { top: 14px; left: 14px; z-index: 3; }
+
+@media (max-width: 900px) and (min-width: 769px) {
+  #product-modal .modal-content { grid-template-columns: 1fr; }
+  #product-modal .modal-image { border-left: 0; border-bottom: var(--bw) solid var(--ink); padding: 22px; }
+  #product-modal .modal-image img { position: static; max-height: 46vh; width: auto; max-width: 100%; margin: 0 auto; }
+}
+@media (max-width: 768px) {
+  #product-modal { padding: 0; align-items: flex-end; }
+  #product-modal .modal-content { display: flex; flex-direction: column; width: 100%; max-width: 100%; max-height: 92vh; overflow-y: auto !important; box-shadow: none !important; border-bottom: 0 !important; margin: 0; }
+  #product-modal .modal-image { padding: 16px 16px 16px; border: 0; border-bottom: var(--bw) solid var(--ink); min-height: 0; align-items: center; flex: none; }
+  #product-modal .modal-image::before { display: none; }
+  #product-modal .modal-image img { position: static; width: auto; max-width: 100%; max-height: 34vh; margin: 0 auto; aspect-ratio: auto; box-shadow: 4px 4px 0 var(--ink); }
+  #product-modal .modal-details { padding: 18px 16px 96px; gap: 12px; }
+  #product-modal .modal-details h2 { font-size: 1.35rem; padding-left: 40px; }
+  #product-modal .modal-details .price { font-size: 1.4rem; }
+  #product-modal .close-product-modal { top: 12px; left: 12px; width: 36px; height: 36px; font-size: 1.4rem; }
+  #modal-add-to-cart { position: fixed; bottom: calc(64px + env(safe-area-inset-bottom)); left: 14px; right: 14px; width: auto; z-index: 5; margin: 0; }
+}
+
+/* ============================================================
+   TESTIMONIALS – readable cards, no clipped shadows
+   ============================================================ */
+.testimonials-section { margin: 70px auto 20px; }
+.testimonials-section h2 { color: var(--ink) !important; }
+.testimonials-viewport { padding: 6px 10px 14px; margin: 0 -10px; }
+.testimonial-card { background: var(--white) !important; color: var(--ink) !important; height: auto; min-height: 430px; border: var(--bw) solid var(--ink); box-shadow: var(--sh); }
+.testimonial-photo-wrap { background: var(--yellow) !important; padding: 12px; border-bottom: var(--bw) solid var(--ink); }
+.testimonial-photo { height: 190px; border: var(--bw) solid var(--ink); background: var(--white); }
+.testimonial-body { color: var(--ink) !important; text-align: right; padding: 16px; gap: 10px; }
+.testimonial-text { color: var(--ink) !important; font-size: .98rem; line-height: 1.55; }
+.testimonial-name { color: var(--ink) !important; font-family: var(--font-display); font-weight: 900; }
+.testimonial-stars { color: var(--ink); }
+.testimonial-stars .star-bg { color: #d6d1c2; }
+.testimonial-stars .star-fg { color: var(--ink); }
+.testimonial-stars .star-count { color: var(--ink); font-weight: 800; }
+.testimonial-product-btn { align-self: flex-start; box-shadow: 3px 3px 0 var(--ink); }
+.testimonial-card.no-product-link { min-height: 380px; }
+.testimonial-stars { background: transparent !important; padding: 0 !important; margin: 0 0 4px !important; width: auto; justify-content: flex-start; transform: none !important; }
+.testimonial-stars .star-wrap { font-size: 1.25em; }
+.testimonial-stars .star-fg { color: var(--ink) !important; }
+.testimonial-stars .star-bg { color: #d6d1c2 !important; }
+.testimonial-stars .star-count { color: var(--ink) !important; font-family: var(--font-display); }
+.testimonial-name, .testimonial-card.no-product-link .testimonial-name { background: transparent !important; padding: 0 !important; font-size: 1.05rem; margin-top: auto; border-top: 2px dashed var(--ink); padding-top: 10px !important; display: block; }
+.testimonial-card.no-product-link .testimonial-body { justify-content: flex-start; }
+.testimonial-product-btn { display: block; width: 100%; margin: 6px 0 0 !important; background: var(--ink) !important; color: var(--yellow) !important; padding: 11px !important; text-align: center; align-self: stretch; box-shadow: 4px 4px 0 var(--red) !important; }
+.testimonial-text { margin: 0 0 10px !important; min-height: 0 !important; }

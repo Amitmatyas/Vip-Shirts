@@ -58,7 +58,15 @@ let cart = [];
         let settings = null;
         const imageCache = new Map();
 
+        // Resize + WebP through an image CDN so phones don't download full-size originals.
+        // Every <img> keeps the original in data-orig and falls back to it if the CDN fails.
+        const IMG_PROXY = 'https://wsrv.nl/';
+        function imgUrl(u, w) {
+            if (!u || !/^https?:\/\//i.test(u) || u.indexOf(IMG_PROXY) === 0) return u;
+            return IMG_PROXY + '?url=' + encodeURIComponent(u) + '&w=' + w + '&output=webp&q=78&we';
+        }
         function preloadImage(url) {
+            url = imgUrl(url, 480);
             if (!url || imageCache.has(url)) return;
             const img = new Image();
             img.onload = () => imageCache.set(url, url);
@@ -208,6 +216,12 @@ function clearCart() {
         }
 
         // ===== ENHANCED CART TOGGLE WITH BUTTON STATE CHANGE =====
+        function setModalImage(url) {
+            modalProductImage.classList.remove('img-loaded');
+            modalProductImage.dataset.orig = url || '';
+            modalProductImage.dataset.failed = '';
+            modalProductImage.src = imgUrl(url, 900);
+        }
         function updateCartButton() {
             const btn = document.getElementById('cart-toggle-button');
             if (btn) {
@@ -1400,7 +1414,7 @@ document.getElementById('points-slider').addEventListener('input', (e) => {
                 const item = document.createElement('div');
                 item.className = 'search-result-item';
                 item.innerHTML = `
-                    <img src="${product.image}" alt="${product.name}" loading="lazy">
+                    <img src="${imgUrl(product.image, 120)}" data-orig="${product.image}" alt="${product.name}" loading="lazy" decoding="async">
                     <div class="search-result-info">
                         <div class="search-result-name">${highlightMatch(product.name, query)}</div>
                         ${cats ? `<div class="search-result-cats">${cats}</div>` : ''}
@@ -1470,7 +1484,7 @@ document.getElementById('points-slider').addEventListener('input', (e) => {
 
                 card.innerHTML = `
                     ${saleBadge}
-                    <img src="${product.image}" alt="${product.name}" width="400" height="440" decoding="async" ${cardIndex < 4 ? 'fetchpriority="high"' : 'loading="lazy"'}>
+                    <img src="${imgUrl(product.image, 480)}" data-orig="${product.image}" alt="${product.name}" width="400" height="440" decoding="async" ${cardIndex < 4 ? 'fetchpriority="high"' : 'loading="lazy"'}>
                     ${badgeHTML}
                     <h3>${product.name}</h3>
                     ${priceHTML}
@@ -1528,7 +1542,7 @@ document.getElementById('points-slider').addEventListener('input', (e) => {
                 const card = document.createElement('div');
                 card.className = 'category-card';
                 card.innerHTML = `
-                    <img src="${catImg}" alt="${cat}" loading="lazy">
+                    <img src="${imgUrl(catImg, 360)}" data-orig="${catImg}" alt="${cat}" loading="lazy" decoding="async">
                     <div class="cat-card-name">${cat}</div>
                 `;
                 card.addEventListener('click', () => enterCategory(cat));
@@ -1556,7 +1570,7 @@ document.getElementById('points-slider').addEventListener('input', (e) => {
                 const card = document.createElement('div');
                 card.className = 'featured-card';
                 card.innerHTML = `
-                    <img src="${product.image}" alt="${product.name}" decoding="async" ${featuredIndex < 3 ? 'fetchpriority="high"' : 'loading="lazy"'}>
+                    <img src="${imgUrl(product.image, 360)}" data-orig="${product.image}" alt="${product.name}" decoding="async" ${featuredIndex < 3 ? 'fetchpriority="high"' : 'loading="lazy"'}>
                     <div class="featured-name">${product.name}</div>
                     <div class="featured-price">${priceHTML}</div>
                 `;
@@ -1868,7 +1882,7 @@ function updateCartDisplay() {
 
                     listItem.innerHTML = `
                         <div class="cart-item-details">
-                            <img src="${item.displayImage || item.image}" alt="${item.name}">
+                            <img src="${imgUrl(item.displayImage || item.image, 140)}" data-orig="${item.displayImage || item.image}" alt="${item.name}" loading="lazy" decoding="async">
                             <div class="cart-item-info">
                                 <span><strong>${freebieTag}${item.name}</strong></span>
                                 ${optionsText ? `<span style="font-size:0.85em;color:#666;">${optionsText}</span>` : ''}
@@ -2068,7 +2082,7 @@ applyCouponBtn.addEventListener('click', async () => {
         const product = products.find(p => p.id === productId);
         if (!product) return;
 
-        modalProductImage.src = product.image;
+        setModalImage(product.image);
         modalProductImage.alt = product.name;
         modalProductTitle.textContent = product.name;
         modalProductDescription.innerHTML = (product.description || '').replace(/\n/g, '<br>');
@@ -2213,19 +2227,19 @@ if (product.customFields && product.customFields.length > 0) {
                         select.classList.add('locked-option');
                         currentProductOptions[field.name] = couponLockedOptions[field.name];
                         const lockedOption = field.options.find(o => o.value === couponLockedOptions[field.name]);
-                        if (lockedOption && lockedOption.image) modalProductImage.src = lockedOption.image;
+                        if (lockedOption && lockedOption.image) setModalImage(lockedOption.image);
                     } else if (preselectedValue) {
                         currentProductOptions[field.name] = preselectedValue;
                         const preOpt = field.options.find(o => o.value === preselectedValue);
-                        if (preOpt && preOpt.image) modalProductImage.src = preOpt.image;
+                        if (preOpt && preOpt.image) setModalImage(preOpt.image);
                         updateModalPrice();
                     }
 
                     select.addEventListener('change', (e) => {
                         currentProductOptions[field.name] = e.target.value;
                         const selectedOption = field.options.find(o => o.value === e.target.value);
-                        if (selectedOption && selectedOption.image) modalProductImage.src = selectedOption.image;
-                        else modalProductImage.src = product.image;
+                        if (selectedOption && selectedOption.image) setModalImage(selectedOption.image);
+                        else setModalImage(product.image);
                         if (!isCouponFreebie) updateModalPrice();
                     });
                     optionGroup.appendChild(select);
@@ -2322,7 +2336,7 @@ productModal.style.display = 'flex';
                 }
             }
 
-            const currentDisplayImage = modalProductImage.src;
+            const currentDisplayImage = modalProductImage.dataset.orig || modalProductImage.src;
             addToCart(currentModalProductId, { ...currentProductOptions }, currentDisplayImage, currentProductPrice, isCouponProduct);
 
             if (isCouponProduct) {
@@ -3090,7 +3104,7 @@ function renderCard(t) {
         : '';
     card.innerHTML = `
         <div class="testimonial-photo-wrap">
-            <img class="testimonial-photo" src="${t.image || 'logo.png'}" alt="${displayName}" loading="lazy">
+            <img class="testimonial-photo" src="${imgUrl(t.image || 'logo.png', 400)}" data-orig="${t.image || 'logo.png'}" alt="${displayName}" loading="lazy" decoding="async">
         </div>
         <div class="testimonial-body">
             <p class="testimonial-text">${(t.text || '').replace(/</g, '&lt;')}</p>
@@ -3500,6 +3514,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     document.addEventListener('error', e => {
         const img = e.target;
         if (img.tagName !== 'IMG' || img.dataset.failed) return;
+        if (img.dataset.orig && img.src !== img.dataset.orig) { img.src = img.dataset.orig; return; }
         img.dataset.failed = '1';
         // Product/category pictures fall back to the logo; any other broken picture is simply hidden.
         if (img.closest('.product-card, .featured-card, .category-card, .search-result-item, .modal-image, .testimonial-card, .category-filter')) {
