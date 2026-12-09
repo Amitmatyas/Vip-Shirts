@@ -73,18 +73,10 @@
   .kicked .card { opacity: 0; transform: translate(-50%, 30px); }
   .kicked .hint { pointer-events: none; animation: none; }
 
-  /* slow motion: cinema bars + label */
+  /* slow motion: cinema bars */
   .bar { position: fixed; left: 0; right: 0; height: 0; background: var(--ink); z-index: 20; transition: height .45s var(--ease); pointer-events: none; }
   .bar.t { top: 0; } .bar.b { bottom: 0; }
   .slowmo .bar { height: 9vh; }
-  .slowmo-tag {
-    position: fixed; z-index: 21; top: calc(9vh + 12px); right: 16px; opacity: 0; transition: opacity .3s;
-    font: 900 .85rem/1 var(--display); letter-spacing: .08em; background: var(--red); color: var(--white);
-    border: 2px solid var(--ink); padding: 6px 10px; box-shadow: 3px 3px 0 var(--ink); pointer-events: none;
-  }
-  .slowmo-tag::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--white); margin-left: 7px; animation: rec 1s steps(1) infinite; }
-  @keyframes rec { 50% { opacity: 0; } }
-  .slowmo .slowmo-tag { opacity: 1; }
 
   .goal-stamp {
     position: fixed; z-index: 22; top: 50%; left: 50%; pointer-events: none;
@@ -108,7 +100,7 @@
     background: var(--ink); color: var(--white); opacity: 0; visibility: hidden; transition: opacity .4s;
   }
   .final.on { opacity: 1; visibility: visible; }
-  .final .score { font: 900 clamp(1.2rem, 4vw, 1.6rem)/1 var(--display); color: var(--ink); background: var(--yellow); padding: 6px 12px; direction: ltr; }
+  .final .score { font: 900 clamp(2.6rem, 10vw, 4rem)/1 var(--display); color: var(--ink); background: var(--yellow); padding: 8px 22px; }
   .final h2 { font: 900 clamp(1.6rem, 6vw, 2.6rem)/1.1 var(--display); margin: 14px 0 0; }
   .final .count { font: 900 clamp(7rem, 30vw, 13rem)/1 var(--display); color: var(--yellow); margin: 4px 0 14px; font-variant-numeric: tabular-nums; }
   .final .count.tick { animation: tick .5s var(--ease); }
@@ -141,12 +133,11 @@
 </div>
 
 <div class="bar t"></div><div class="bar b"></div>
-<div class="slowmo-tag">הילוך איטי</div>
 <div class="flash" id="flash"></div>
 <div class="goal-stamp" aria-hidden="true">גוֹל!</div>
 
 <section class="final" id="final" aria-live="polite">
-  <span class="score">VIP 1 : 0 404</span>
+  <span class="score">1 : 0</span>
   <h2>חוזרים לחנות בעוד</h2>
   <div class="count" id="count">3</div>
   <a class="btn" href="./">לחנות עכשיו</a>
@@ -380,8 +371,8 @@
     ctx.font = `900 ${3.2 * s}px Rubik, Heebo, sans-serif`;
     ctx.fillText(scoreText, x0 + pw / 2, y0 + ph * 0.43);
     ctx.fillStyle = C.white;
-    ctx.font = `800 ${0.95 * s}px Heebo, sans-serif`;
-    ctx.fillText(scoreText === '404' ? 'הדף לא נמצא' : 'VIP 1 : 0 404', x0 + pw / 2, y0 + ph * 0.78);
+    if (scoreText === '404') { ctx.font = `800 ${0.95 * s}px Heebo, sans-serif`; ctx.fillText('הדף לא נמצא', x0 + pw / 2, y0 + ph * 0.78); }
+    else { ctx.font = `900 ${1.5 * s}px Rubik, sans-serif`; ctx.fillText('1 : 0', x0 + pw / 2, y0 + ph * 0.76); }
   }
 
   function stand() {
