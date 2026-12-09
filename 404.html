@@ -100,7 +100,7 @@
     background: var(--ink); color: var(--white); opacity: 0; visibility: hidden; transition: opacity .4s;
   }
   .final.on { opacity: 1; visibility: visible; }
-  .final .score { font: 900 clamp(2.6rem, 10vw, 4rem)/1 var(--display); color: var(--ink); background: var(--yellow); padding: 8px 22px; }
+  .final .final-logo { width: clamp(110px, 30vw, 150px); height: auto; display: block; }
   .final h2 { font: 900 clamp(1.6rem, 6vw, 2.6rem)/1.1 var(--display); margin: 14px 0 0; }
   .final .count { font: 900 clamp(7rem, 30vw, 13rem)/1 var(--display); color: var(--yellow); margin: 4px 0 14px; font-variant-numeric: tabular-nums; }
   .final .count.tick { animation: tick .5s var(--ease); }
@@ -137,7 +137,7 @@
 <div class="goal-stamp" aria-hidden="true">גוֹל!</div>
 
 <section class="final" id="final" aria-live="polite">
-  <span class="score">1 : 0</span>
+  <picture><source srcset="logo.webp" type="image/webp"><img class="final-logo" src="logo.png" alt="VIP Shirts" width="140" height="140"></picture>
   <h2>חוזרים לחנות בעוד</h2>
   <div class="count" id="count">3</div>
   <a class="btn" href="./">לחנות עכשיו</a>
