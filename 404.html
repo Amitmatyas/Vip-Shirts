@@ -1,271 +1,539 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>404 - הדף לא נמצא!</title>
-    <link rel="icon" type="image/png" href="logo.png">
-    <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;700&family=Montserrat:wght@800&display=swap" rel="stylesheet">
-    <style>
-        body {
-            font-family: 'Assistant', sans-serif;
-            background-color: #0d1117; /* רקע כהה מאוד, מודרני */
-            color: #e0e0e0; /* טקסט בהיר */
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            min-height: 100vh;
-            margin: 0;
-            text-align: center;
-            direction: rtl;
-            overflow: hidden; /* מונע גלילה לא רצויה עם אנימציות רקע */
-            position: relative; /* למיקום שכבות רקע */
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b0b0c">
+<title>404 - הדף לא נמצא | VIP Shirts</title>
+<script>
+  // 404 is served for any missing path, so links are resolved from the site root
+  // (/ on Cloudflare Pages, /Vip-Shirts/ on the GitHub Pages mirror).
+  window.VIP_ROOT = location.pathname.indexOf('/Vip-Shirts/') === 0 ? '/Vip-Shirts/' : '/';
+  document.write('<base href="' + window.VIP_ROOT + '">');
+</script>
+<link rel="icon" type="image/png" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@500;800&family=Rubik:wght@900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #f1eee6; --ink: #0b0b0c; --ink-2: #1b1b1e; --yellow: #ffd60a;
+    --red: #ff3d2e; --blue: #2457ff; --white: #fff; --muted: #6d6a62;
+    --bw: 2.5px; --sh: 6px 6px 0 var(--ink); --sh-sm: 4px 4px 0 var(--ink);
+    --display: 'Rubik', 'Heebo', Arial, sans-serif;
+    --ease: cubic-bezier(.2, .8, .2, 1);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body {
+    overflow: hidden; background: var(--paper); color: var(--ink);
+    font-family: 'Heebo', Arial, sans-serif; -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent; user-select: none;
+  }
+  body::before { /* the yellow matchday stripe, as on every page of the site */
+    content: ""; position: fixed; top: 0; left: 0; right: 0; height: 8px; z-index: 30;
+    background: var(--yellow); border-bottom: var(--bw) solid var(--ink); pointer-events: none;
+  }
+  canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; cursor: crosshair; touch-action: manipulation; }
+  :focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
 
-        /* שכבת רקע מונפשת (עבור Particles.js) */
-        #particles-js {
-            position: absolute;
-            width: 100%;
-            height: 100%;
-            top: 0;
-            left: 0;
-            z-index: 1;
-        }
+  .top {
+    position: fixed; top: 20px; left: 16px; right: 16px; z-index: 10;
+    display: flex; justify-content: space-between; align-items: center; pointer-events: none;
+  }
+  .top > * { pointer-events: auto; }
+  .logo { display: block; width: 52px; height: 52px; background: var(--white); border: var(--bw) solid var(--ink); box-shadow: var(--sh-sm); }
+  .logo img { width: 100%; height: 100%; object-fit: contain; display: block; }
 
-        .content-wrapper {
-            position: relative;
-            z-index: 2; /* כדי שהתוכן יהיה מעל שכבת החלקיקים */
-            background-color: rgba(255, 255, 255, 0.08); /* רקע קונטיינר שקוף עדין */
-            border-radius: 20px; /* פינות מעוגלות יותר */
-            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3); /* צל עמוק יותר */
-            padding: 50px;
-            max-width: 650px;
-            width: 90%;
-            animation: containerSlideIn 1s ease-out forwards; /* אנימציית כניסת הקונטיינר */
-            opacity: 0; /* מתחיל נסתר */
-            transform: translateY(20px); /* מתחיל מעט למטה */
-        }
+  .btn {
+    display: inline-flex; align-items: center; gap: .4em; cursor: pointer;
+    font: 800 1rem/1.1 var(--display); text-decoration: none;
+    background: var(--ink); color: var(--yellow); padding: .8em 1.2em;
+    border: var(--bw) solid var(--ink); border-radius: 0; box-shadow: var(--sh-sm);
+    transition: transform .2s var(--ease), box-shadow .2s var(--ease);
+  }
+  .btn:hover { transform: translate(-2px, -2px); box-shadow: var(--sh); }
+  .btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
+  .btn.light { background: var(--white); color: var(--ink); }
 
-        @keyframes containerSlideIn {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
+  .card {
+    position: fixed; z-index: 10; bottom: max(20px, env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%);
+    width: min(420px, calc(100% - 32px)); text-align: center; pointer-events: none;
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    transition: opacity .35s, transform .45s var(--ease);
+  }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .hint {
+    pointer-events: auto; margin-top: 6px; white-space: nowrap;
+    background: var(--yellow); color: var(--ink); font-size: 1.05rem;
+    animation: nudge 1.6s var(--ease) infinite;
+  }
+  @keyframes nudge { 0%, 100% { translate: 0 0; } 50% { translate: 0 -5px; } }
+  .kicked .card { opacity: 0; transform: translate(-50%, 30px); }
+  .kicked .hint { pointer-events: none; animation: none; }
 
-        .logo-container {
-            margin-bottom: 25px; /* רווח בין הלוגו ל-404 */
-            animation: logoScaleIn 0.8s ease-out forwards;
-            opacity: 0;
-            animation-delay: 0.2s;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 90px; /* גובה קטן יותר לקונטיינר הלוגו */
-        }
+  /* slow motion: cinema bars + label */
+  .bar { position: fixed; left: 0; right: 0; height: 0; background: var(--ink); z-index: 20; transition: height .45s var(--ease); pointer-events: none; }
+  .bar.t { top: 0; } .bar.b { bottom: 0; }
+  .slowmo .bar { height: 9vh; }
+  .slowmo-tag {
+    position: fixed; z-index: 21; top: calc(9vh + 12px); right: 16px; opacity: 0; transition: opacity .3s;
+    font: 900 .85rem/1 var(--display); letter-spacing: .08em; background: var(--red); color: var(--white);
+    border: 2px solid var(--ink); padding: 6px 10px; box-shadow: 3px 3px 0 var(--ink); pointer-events: none;
+  }
+  .slowmo-tag::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--white); margin-left: 7px; animation: rec 1s steps(1) infinite; }
+  @keyframes rec { 50% { opacity: 0; } }
+  .slowmo .slowmo-tag { opacity: 1; }
 
-        @keyframes logoScaleIn {
-            from { opacity: 0; transform: scale(0.8); }
-            to { opacity: 1; transform: scale(1); }
-        }
+  .goal-stamp {
+    position: fixed; z-index: 22; top: 50%; left: 50%; pointer-events: none;
+    font: 900 clamp(4rem, 17vw, 10rem)/.9 var(--display); letter-spacing: -.03em; white-space: nowrap;
+    background: var(--yellow); color: var(--ink); padding: .08em .3em .14em;
+    border: 4px solid var(--ink); box-shadow: 10px 10px 0 var(--ink);
+    transform: translate(-50%, -50%) rotate(-5deg) scale(0); opacity: 0;
+  }
+  .goal .goal-stamp { animation: stamp 1.9s var(--ease) forwards; }
+  @keyframes stamp {
+    0% { transform: translate(-50%, -50%) rotate(-5deg) scale(2.4); opacity: 0; }
+    14% { transform: translate(-50%, -50%) rotate(-5deg) scale(.92); opacity: 1; }
+    22% { transform: translate(-50%, -50%) rotate(-5deg) scale(1); }
+    80% { transform: translate(-50%, -50%) rotate(-5deg) scale(1.04); opacity: 1; }
+    100% { transform: translate(-50%, -50%) rotate(-5deg) scale(1.2); opacity: 0; }
+  }
 
-        .logo {
-            max-width: 180px; /* גודל לוגו קטן יותר */
-            height: auto;
-            object-fit: contain; /* מבטיח שהלוגו לא ייחתך */
-            /* הוסר border-radius, transition ו-box-shadow כדי להסיר מסגרת ואפקטים */
-        }
+  .final {
+    position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; text-align: center; gap: 10px; padding: 24px;
+    background: var(--ink); color: var(--white); opacity: 0; visibility: hidden; transition: opacity .4s;
+  }
+  .final.on { opacity: 1; visibility: visible; }
+  .final .score { font: 900 clamp(1.2rem, 4vw, 1.6rem)/1 var(--display); color: var(--ink); background: var(--yellow); padding: 6px 12px; direction: ltr; }
+  .final h2 { font: 900 clamp(1.6rem, 6vw, 2.6rem)/1.1 var(--display); margin: 14px 0 0; }
+  .final .count { font: 900 clamp(7rem, 30vw, 13rem)/1 var(--display); color: var(--yellow); margin: 4px 0 14px; font-variant-numeric: tabular-nums; }
+  .final .count.tick { animation: tick .5s var(--ease); }
+  @keyframes tick { from { transform: scale(1.35); } }
+  .final .btn { background: var(--yellow); color: var(--ink); border-color: var(--yellow); box-shadow: 4px 4px 0 var(--white); font-size: 1.1rem; }
 
-        .error-code {
-            font-family: 'Montserrat', sans-serif;
-            font-size: 8em;
-            color: #ef4444;
-            margin-top: 0; /* מקרב ללוגו */
-            margin-bottom: 15px;
-            font-weight: 800;
-            text-shadow: 0 0 15px rgba(239, 68, 68, 0.6);
-            animation: errorCodePulse 2s infinite alternate ease-in-out;
-            letter-spacing: 5px;
-        }
+  .flash { position: fixed; inset: 0; z-index: 25; background: var(--white); opacity: 0; pointer-events: none; }
 
-        @keyframes errorCodePulse {
-            0% { transform: scale(1); opacity: 1; }
-            100% { transform: scale(1.03); opacity: 0.9; }
-        }
-
-        .error-message {
-            font-size: 1.8em;
-            color: #c0c0c0;
-            margin-bottom: 10px; /* רווח בין שתי שורות הטקסט */
-            line-height: 1.5;
-            animation: textFadeIn 1s ease-out forwards;
-            opacity: 0;
-            animation-delay: 0.4s;
-        }
-        
-        /* ספציפית לפיסקה האחרונה לפני הכפתור כדי להגדיל רווח */
-        .error-message:last-of-type {
-            margin-bottom: 40px; /* רווח גדול יותר לפני כפתור החזרה לדף הבית */
-        }
-
-        @keyframes textFadeIn {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        .home-link {
-            display: inline-block;
-            padding: 15px 40px;
-            background: linear-gradient(45deg, #667eea, #764ba2);
-            color: white;
-            text-decoration: none;
-            border-radius: 10px;
-            transition: all 0.3s ease;
-            font-weight: 700;
-            font-size: 1.3em;
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
-            animation: linkSlideUp 1s ease-out forwards;
-            opacity: 0;
-            animation-delay: 0.8s;
-        }
-
-        @keyframes linkSlideUp {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        .home-link:hover {
-            transform: translateY(-5px) scale(1.02);
-            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.3), 0 0 30px rgba(102, 126, 234, 0.7);
-            background: linear-gradient(45deg, #764ba2, #667eea);
-        }
-    </style>
-    <link rel="stylesheet" href="css/pages.css">
+  @media (max-width: 560px) {
+    .btn { font-size: .92rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hint { animation: none; }
+    .goal .goal-stamp { animation: none; transform: translate(-50%, -50%) rotate(-5deg); opacity: 1; }
+  }
+</style>
 </head>
-<body data-page="404">
-    <div id="particles-js"></div>
+<body>
 
-    <div class="content-wrapper">
-        <div class="logo-container">
-            <img src="logo.png" alt="לוגו האתר" class="logo">
-        </div>
-        <h1 class="error-code">404</h1>
-        <p class="error-message">אופס! הדף שחיפשת לא נמצא.</p>
-        <a href="/" class="home-link">חזרה לאתר</a>
-    </div>
+<canvas id="c" aria-hidden="true"></canvas>
 
-    <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
-    <script>
-        // אתחול Particles.js
-        particlesJS('particles-js', {
-            "particles": {
-                "number": {
-                    "value": 80,
-                    "density": {
-                        "enable": true,
-                        "value_area": 800
-                    }
-                },
-                "color": {
-                    "value": "#667eea"
-                },
-                "shape": {
-                    "type": "circle",
-                    "stroke": {
-                        "width": 0,
-                        "color": "#000000"
-                    },
-                    "polygon": {
-                        "nb_sides": 5
-                    },
-                    "image": {
-                        "src": "",
-                        "width": 100,
-                        "height": 100
-                    }
-                },
-                "opacity": {
-                    "value": 0.5,
-                    "random": false,
-                    "anim": {
-                        "enable": false,
-                        "speed": 1,
-                        "opacity_min": 0.1,
-                        "sync": false
-                    }
-                },
-                "size": {
-                    "value": 3,
-                    "random": true,
-                    "anim": {
-                        "enable": false,
-                        "speed": 40,
-                        "size_min": 0.1,
-                        "sync": false
-                    }
-                },
-                "line_linked": {
-                    "enable": true,
-                    "distance": 150,
-                    "color": "#764ba2",
-                    "opacity": 0.4,
-                    "width": 1
-                },
-                "move": {
-                    "enable": true,
-                    "speed": 6,
-                    "direction": "none",
-                    "random": false,
-                    "straight": false,
-                    "out_mode": "out",
-                    "bounce": false,
-                    "attract": {
-                        "enable": false,
-                        "rotateX": 600,
-                        "rotateY": 1200
-                    }
-                }
-            },
-            "interactivity": {
-                "detect_on": "canvas",
-                "events": {
-                    "onhover": {
-                        "enable": true,
-                        "mode": "grab"
-                    },
-                    "onclick": {
-                        "enable": true,
-                        "mode": "push"
-                    },
-                    "resize": true
-                },
-                "modes": {
-                    "grab": {
-                        "distance": 200,
-                        "line_linked": {
-                            "opacity": 1
-                        }
-                    },
-                    "bubble": {
-                        "distance": 400,
-                        "size": 40,
-                        "duration": 2,
-                        "opacity": 8,
-                        "speed": 3
-                    },
-                    "repulse": {
-                        "distance": 200,
-                        "duration": 0.4
-                    },
-                    "push": {
-                        "particles_nb": 4
-                    },
-                    "remove": {
-                        "particles_nb": 2
-                    }
-                }
-            },
-            "retina_detect": true
-        });
-    </script>
+<header class="top">
+  <a class="logo" href="./" aria-label="VIP Shirts - לדף הבית"><img src="logo.png" alt="" width="52" height="52"></a>
+  <a class="btn light" href="./">חזרה לחנות</a>
+</header>
+
+<div class="card">
+  <h1 class="sr">404 - הדף לא נמצא. בעטו לשער ונחזיר אתכם לחנות.</h1>
+  <button class="btn hint" id="hint" type="button">לחצו על השער כדי לבעוט</button>
+</div>
+
+<div class="bar t"></div><div class="bar b"></div>
+<div class="slowmo-tag">הילוך איטי</div>
+<div class="flash" id="flash"></div>
+<div class="goal-stamp" aria-hidden="true">גוֹל!</div>
+
+<section class="final" id="final" aria-live="polite">
+  <span class="score">VIP 1 : 0 404</span>
+  <h2>חוזרים לחנות בעוד</h2>
+  <div class="count" id="count">3</div>
+  <a class="btn" href="./">לחנות עכשיו</a>
+</section>
+
+<script>
+(() => {
+  const HOME = window.VIP_ROOT || '/';
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const cv = document.getElementById('c');
+  const ctx = cv.getContext('2d');
+  const body = document.body;
+  const finalEl = document.getElementById('final');
+
+  const C = { paper: '#f1eee6', ink: '#0b0b0c', ink2: '#1b1b1e', yellow: '#ffd60a', red: '#ff3d2e', blue: '#2457ff', white: '#fff' };
+
+  // ---------- world (meters): ball on the penalty spot at z=0, goal line at z=11 ----------
+  const GOAL_Z = 11, NET_Z = 13, GW = 3.66, GH = 2.44, BALL_R = 0.11;
+  const BOARD_Z = 41, STAND_Z = 44, SB = { z: 46, y: 10.6, w: 15, h: 6.4 };
+  const REST = { x: 0, y: 1.3, z: -5, hz: 0.4 };
+
+  let W = 0, H = 0, F = 0;
+  const cam = reduce ? { ...REST } : { x: 0, y: 7, z: -17, hz: 0.3 };
+
+  function resize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = innerWidth; H = innerHeight;
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    F = Math.min(W * 2.1, H * 1.5);
+  }
+  addEventListener('resize', resize); resize();
+
+  // ---------- projection with near-plane clipping ----------
+  const NEAR = 0.3;
+  let shakeX = 0, shakeY = 0;
+  function P(x, y, z) {
+    const s = F / (z - cam.z);
+    return [W / 2 + (x - cam.x) * s + shakeX, H * cam.hz - (y - cam.y) * s + shakeY, s];
+  }
+  function cut(a, b, nz) {
+    const k = (nz - a[2]) / (b[2] - a[2]);
+    return [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, nz];
+  }
+  function poly(pts, fill) {
+    const nz = cam.z + NEAR, out = [];
+    for (let i = 0; i < pts.length; i++) {
+      const a = pts[i], b = pts[(i + 1) % pts.length];
+      if (a[2] >= nz) out.push(a);
+      if ((a[2] >= nz) !== (b[2] >= nz)) out.push(cut(a, b, nz));
+    }
+    if (out.length < 3) return;
+    ctx.beginPath();
+    out.forEach((p, i) => { const q = P(p[0], p[1], p[2]); i ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1]); });
+    ctx.closePath(); ctx.fillStyle = fill; ctx.fill();
+  }
+  function line(a, b) { // adds a segment to the current path
+    const nz = cam.z + NEAR;
+    if (a[2] < nz && b[2] < nz) return;
+    if (a[2] < nz) a = cut(a, b, nz); else if (b[2] < nz) b = cut(a, b, nz);
+    const p = P(a[0], a[1], a[2]), q = P(b[0], b[1], b[2]);
+    ctx.moveTo(p[0], p[1]); ctx.lineTo(q[0], q[1]);
+  }
+  const ground = (x0, z0, x1, z1, fill) => poly([[x0, 0, z0], [x1, 0, z0], [x1, 0, z1], [x0, 0, z1]], fill);
+
+  // ---------- crowd ----------
+  const FAN_COLS = [C.yellow, C.white, '#c9c4b6', '#55555c', C.red];
+  const fans = [];
+  for (let r = 0; r < 9; r++) for (let x = -44; x <= 44; x += 0.95)
+    fans.push({ x: x + (r % 2) * 0.47 + (Math.random() - .5) * .2, y: 1.7 + r * 0.72, z: STAND_Z, c: [0, 0, 0, 1, 1, 2, 2, 3, 3, 4][(Math.random() * 10) | 0], ph: Math.random() * 6.28 });
+
+  // ---------- state ----------
+  const ball = { x: 0, y: BALL_R, z: 0, vx: 0, vy: 0, vz: 0, spin: 0 };
+  const keeper = { x: 0, y: 0, rot: 0, dir: 1, t: -1, sway: 0 };
+  const net = { amp: 0, x: 0, y: 1, contact: false };
+  let state = reduce ? 'ready' : 'intro';
+  let t = 0, stateT = 0, ts = 1, flightP = 0, from = null, aim = null, hover = null;
+  let party = 0, flyFrom = null, scoreText = '404';
+
+  function setState(s) { state = s; stateT = 0; }
+
+  // ---------- input ----------
+  function aimAt(sx, sy) { // screen point -> point on the goal mouth (always on target, it's a 404 page)
+    const d = GOAL_Z - cam.z;
+    return {
+      x: Math.max(-GW + 0.35, Math.min(GW - 0.35, cam.x + (sx - W / 2) * d / F)),
+      y: Math.max(0.3, Math.min(GH - 0.3, cam.y + (H * cam.hz - sy) * d / F)),
+    };
+  }
+  function kick(target) {
+    if (state !== 'ready' && state !== 'intro') return;
+    if (state === 'intro') Object.assign(cam, REST);
+    aim = target; from = { x: ball.x, y: ball.y, z: ball.z }; flightP = 0;
+    keeper.dir = aim.x > 0.4 ? -1 : aim.x < -0.4 ? 1 : (Math.random() < .5 ? -1 : 1); keeper.t = 0;
+    body.classList.add('kicked');
+    setState('flight');
+  }
+  cv.addEventListener('pointerdown', e => kick(aimAt(e.clientX, e.clientY)));
+  cv.addEventListener('pointermove', e => { hover = e.pointerType === 'mouse' ? aimAt(e.clientX, e.clientY) : null; });
+  cv.addEventListener('pointerleave', () => { hover = null; });
+  const randomShot = () => kick({ x: (Math.random() < .5 ? -1 : 1) * (2.2 + Math.random()), y: 0.6 + Math.random() * 1.3 });
+  document.getElementById('hint').addEventListener('click', randomShot);
+  addEventListener('keydown', e => {
+    if ((e.key === ' ' || e.key === 'Enter') && e.target === document.body) { e.preventDefault(); randomShot(); }
+  });
+
+  // ---------- goal + finish ----------
+  const flash = document.getElementById('flash');
+  function goal() {
+    scoreText = 'גול!'; party = 1;
+    body.classList.add('goal');
+    flash.animate([{ opacity: .85 }, { opacity: 0 }], { duration: 450, easing: 'ease-out' });
+    setState('celebrate');
+  }
+  function finish() {
+    setState('done');
+    body.classList.remove('slowmo');
+    const cnt = document.getElementById('count');
+    finalEl.classList.add('on');
+    let n = 3;
+    const iv = setInterval(() => {
+      n--;
+      if (n <= 0) { clearInterval(iv); location.href = HOME; return; }
+      cnt.textContent = n; cnt.classList.remove('tick'); void cnt.offsetWidth; cnt.classList.add('tick');
+    }, 1000);
+  }
+
+  // ---------- update ----------
+  const lerp = (a, b, k) => a + (b - a) * k;
+  const easeOut = k => 1 - Math.pow(1 - k, 3);
+  const easeInOut = k => k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+  const FLIGHT = 0.95;
+
+  function update(dt) {
+    stateT += dt;
+    // slow motion while the ball flies in and hits the net
+    let want = 1;
+    if (!reduce) {
+      if (state === 'flight' && flightP > 0.3) want = 0.27;
+      if (state === 'celebrate' && stateT < 0.8) want = 0.27;
+    }
+    ts = lerp(ts, want, 1 - Math.exp(-dt * (want < ts ? 7 : 3)));
+    body.classList.toggle('slowmo', ts < 0.6);
+    const wdt = dt * ts;
+    t += wdt;
+
+    if (state === 'intro') {
+      const k = easeOut(Math.min(1, stateT / 1.8));
+      cam.x = 0; cam.y = lerp(7, REST.y, k); cam.z = lerp(-17, REST.z, k); cam.hz = lerp(0.3, REST.hz, k);
+      if (k >= 1) setState('ready');
+    }
+
+    if (state === 'flight') {
+      flightP = Math.min(1, flightP + wdt / FLIGHT);
+      const p = flightP, arc = 0.55 * Math.min(1, aim.y);
+      const nx = lerp(from.x, aim.x, p) + Math.sin(Math.PI * p) * 0.35 * Math.sign(aim.x || 1);
+      const ny = lerp(from.y, aim.y, p) + arc * 4 * p * (1 - p);
+      const nz = lerp(from.z, GOAL_Z, p);
+      if (wdt > 0) { ball.vx = (nx - ball.x) / wdt; ball.vy = (ny - ball.y) / wdt; }
+      ball.x = nx; ball.y = ny; ball.z = nz; ball.spin += wdt * 22;
+      if (p >= 1) { ball.vz = (GOAL_Z - from.z) / FLIGHT; goal(); }
+    }
+
+    if (state === 'celebrate' || state === 'fly') { // ball in the net
+      ball.vy -= 9.8 * wdt;
+      const back = NET_Z - 0.25;
+      net.contact = ball.z > back;
+      if (net.contact) { ball.vz -= 220 * (ball.z - back) * wdt; ball.vx *= 1 - 4 * wdt; }
+      ball.vz *= 1 - 1.2 * wdt;
+      ball.x += ball.vx * wdt; ball.y += ball.vy * wdt; ball.z += ball.vz * wdt;
+      ball.x = Math.max(-GW + .2, Math.min(GW - .2, ball.x));
+      if (ball.y < BALL_R) { ball.y = BALL_R; ball.vy = Math.abs(ball.vy) * 0.45; ball.vx *= .8; ball.vz *= .8; }
+      if (ball.z < GOAL_Z + .3) { ball.z = GOAL_Z + .3; ball.vz = Math.abs(ball.vz) * .3; }
+      ball.spin += wdt * ball.vz * 2;
+      if (net.contact) { net.amp = Math.max(net.amp, ball.z - back); net.x = ball.x; net.y = ball.y; }
+    }
+    if (!net.contact) net.amp *= Math.exp(-wdt * 3.5);
+
+    // the keeper dives the wrong way
+    if (keeper.t >= 0) {
+      keeper.t += wdt;
+      const k = Math.max(0, Math.min(1, (keeper.t - 0.12) / 0.7));
+      keeper.x = keeper.dir * 2.3 * easeOut(k);
+      keeper.y = Math.sin(Math.PI * Math.min(1, k * 1.1)) * 0.55;
+      keeper.rot = keeper.dir * 1.3 * easeOut(k);
+    } else keeper.sway = Math.sin(t * 2.4) * 0.35;
+
+    // camera chases the ball
+    if (state === 'flight' || state === 'celebrate') {
+      const follow = state === 'flight' ? Math.min(1, flightP * 1.6) : 1;
+      const tx = lerp(REST.x, ball.x * 0.75, follow), ty = lerp(REST.y, Math.max(1.05, ball.y + 0.45), follow);
+      const tz = lerp(REST.z, Math.min(GOAL_Z - 3.1, ball.z - 3.2), follow);
+      const k = 1 - Math.exp(-dt * (reduce ? 20 : 5));
+      cam.x = lerp(cam.x, tx, k); cam.y = lerp(cam.y, ty, k); cam.z = lerp(cam.z, tz, k); cam.hz = lerp(cam.hz, 0.47, k);
+      if (state === 'celebrate' && stateT > (reduce ? 1.2 : 2.3)) {
+        if (reduce) { finish(); return; }
+        flyFrom = { ...cam }; setState('fly');
+      }
+    }
+    // ...then flies into the scoreboard
+    if (state === 'fly') {
+      const k = easeInOut(Math.min(1, stateT / 1.5));
+      const d = Math.min(SB.w * F / W, SB.h * F / H) * 0.82;
+      cam.x = lerp(flyFrom.x, 0, k); cam.y = lerp(flyFrom.y, SB.y, k);
+      cam.z = lerp(flyFrom.z, SB.z - d, k); cam.hz = lerp(flyFrom.hz, 0.5, k);
+      if (stateT > 1.5) finish();
+    }
+
+    const sh = state === 'celebrate' ? Math.max(0, 1 - stateT * 1.5) * 7 : 0;
+    shakeX = (Math.random() - .5) * sh; shakeY = (Math.random() - .5) * sh;
+  }
+
+  // ---------- draw ----------
+  function scoreboard() {
+    const { z, y, w, h } = SB;
+        if (z - cam.z < NEAR) return;
+    const a = P(-w / 2, y + h / 2, z), s = a[2];
+    const x0 = a[0], y0 = a[1], pw = w * s, ph = h * s, bw = 0.32 * s;
+    ctx.fillStyle = C.ink; ctx.fillRect(x0, y0, pw, ph);
+    ctx.fillStyle = C.yellow; ctx.fillRect(x0, y0, pw, bw); ctx.fillRect(x0, y0 + ph - bw, pw, bw);
+    ctx.fillRect(x0, y0, bw, ph); ctx.fillRect(x0 + pw - bw, y0, bw, ph);
+    const g = 0.3 * s; // LED grid
+    if (g > 4 && g < 60) {
+      ctx.fillStyle = 'rgba(255,255,255,.05)';
+      for (let yy = y0 + bw + g / 2; yy < y0 + ph - bw; yy += g) for (let xx = x0 + bw + g / 2; xx < x0 + pw - bw; xx += g) {
+        if (xx > -g && xx < W && yy > -g && yy < H) ctx.fillRect(xx, yy, g * .4, g * .4);
+      }
+    }
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillStyle = C.yellow;
+    ctx.font = `900 ${3.2 * s}px Rubik, Heebo, sans-serif`;
+    ctx.fillText(scoreText, x0 + pw / 2, y0 + ph * 0.43);
+    ctx.fillStyle = C.white;
+    ctx.font = `800 ${0.95 * s}px Heebo, sans-serif`;
+    ctx.fillText(scoreText === '404' ? 'הדף לא נמצא' : 'VIP 1 : 0 404', x0 + pw / 2, y0 + ph * 0.78);
+  }
+
+  function stand() {
+    poly([[-60, 0, STAND_Z + .5], [60, 0, STAND_Z + .5], [60, 8.6, STAND_Z + .5], [-60, 8.6, STAND_Z + .5]], C.ink2);
+    poly([[-60, 8.6, STAND_Z + .5], [60, 8.6, STAND_Z + .5], [60, 9.1, STAND_Z + .5], [-60, 9.1, STAND_Z + .5]], C.yellow);
+    if (STAND_Z - cam.z < NEAR) return;
+    for (let c = 0; c < FAN_COLS.length; c++) {
+      ctx.beginPath();
+      for (const f of fans) {
+        if (f.c !== c) continue;
+        const bob = party && !reduce ? Math.abs(Math.sin(t * 9 + f.ph)) * 0.55 : Math.sin(t * 1.5 + f.ph) * 0.05;
+        const p = P(f.x, f.y + bob, f.z), r = 0.26 * p[2];
+        if (p[0] < -r * 2 || p[0] > W + r * 2) continue;
+        ctx.moveTo(p[0] + r, p[1]); ctx.arc(p[0], p[1], r, 0, 6.283);
+        ctx.rect(p[0] - r * 1.25, p[1] + r * 0.85, r * 2.5, r * 1.1); // shoulders
+      }
+      ctx.fillStyle = FAN_COLS[c]; ctx.fill();
+    }
+  }
+
+  function boards() {
+    poly([[-60, 0, BOARD_Z], [60, 0, BOARD_Z], [60, 1, BOARD_Z], [-60, 1, BOARD_Z]], C.yellow);
+    poly([[-60, 0.94, BOARD_Z], [60, 0.94, BOARD_Z], [60, 1.04, BOARD_Z], [-60, 1.04, BOARD_Z]], C.ink);
+    if (BOARD_Z - cam.z < NEAR) return;
+    const s = F / (BOARD_Z - cam.z);
+    ctx.fillStyle = C.ink; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.font = `900 ${0.6 * s}px Rubik, sans-serif`;
+    for (let x = -56; x <= 56; x += 8) {
+      const p = P(x, 0.48, BOARD_Z);
+      if (p[0] > -300 && p[0] < W + 300) ctx.fillText(x % 16 === 0 ? 'VIP SHIRTS' : 'חולצות כדורגל', p[0], p[1]);
+    }
+  }
+
+  function pitch() {
+    for (let z = -24, i = 0; z < STAND_Z + .5; z += 2.75, i++) ground(-60, z, 60, z + 2.75, i % 2 ? '#25a25c' : '#1f9152');
+    const L = 0.12, w = 'rgba(255,255,255,.92)';
+    ground(-34, GOAL_Z - L / 2, 34, GOAL_Z + L / 2, w);                  // goal line
+    ground(-9.16 - L / 2, GOAL_Z - 5.5, -9.16 + L / 2, GOAL_Z, w);      // 6-yard box
+    ground(9.16 - L / 2, GOAL_Z - 5.5, 9.16 + L / 2, GOAL_Z, w);
+    ground(-9.16, GOAL_Z - 5.5 - L / 2, 9.16, GOAL_Z - 5.5 + L / 2, w);
+    ground(-20.16 - L / 2, GOAL_Z - 16.5, -20.16 + L / 2, GOAL_Z, w);   // 18-yard box
+    ground(20.16 - L / 2, GOAL_Z - 16.5, 20.16 + L / 2, GOAL_Z, w);
+    ground(-20.16, GOAL_Z - 16.5 - L / 2, 20.16, GOAL_Z - 16.5 + L / 2, w);
+    const spot = []; for (let a = 0; a < 6.283; a += .5) spot.push([Math.cos(a) * .15, 0, Math.sin(a) * .15]);
+    poly(spot, w);
+  }
+
+  function netZ(x, y) {
+    if (net.amp < 0.002) return NET_Z;
+    const dx = x - net.x, dy = y - net.y;
+    return NET_Z + net.amp * Math.exp(-(dx * dx + dy * dy) / 0.7);
+  }
+  function goalNet() {
+    ctx.beginPath(); ctx.strokeStyle = 'rgba(255,255,255,.6)'; ctx.lineWidth = 1;
+    const step = 0.3, seg = 0.25;
+    for (let x = -GW; x <= GW + .01; x += step) for (let y = 0; y < GH; y += seg)
+      line([x, y, netZ(x, y)], [x, y + seg, netZ(x, y + seg)]);
+    for (let y = 0; y <= GH + .01; y += step) for (let x = -GW; x < GW - .01; x += seg)
+      line([x, y, netZ(x, y)], [x + seg, y, netZ(x + seg, y)]);
+    for (let x = -GW; x <= GW + .01; x += step) line([x, GH, GOAL_Z], [x, GH, netZ(x, GH)]);
+    for (let z = GOAL_Z; z <= NET_Z + .01; z += step) line([-GW, GH, z], [GW, GH, z]);
+    for (const sx of [-GW, GW]) {
+      for (let z = GOAL_Z; z <= NET_Z + .01; z += step) line([sx, 0, z], [sx, GH, z]);
+      for (let y = 0; y <= GH + .01; y += step) line([sx, y, GOAL_Z], [sx, y, NET_Z]);
+    }
+    ctx.stroke();
+  }
+
+  function posts() {
+    if (GOAL_Z - cam.z < NEAR) return;
+    const s = F / (GOAL_Z - cam.z);
+    const pr = [[-GW, 0], [-GW, GH], [GW, GH], [GW, 0]].map(p => P(p[0], p[1], GOAL_Z));
+    ctx.lineJoin = 'miter'; ctx.lineCap = 'butt';
+    for (const [col, wd] of [[C.ink, 0.12 * s + 5], [C.white, 0.12 * s]]) {
+      ctx.beginPath(); ctx.moveTo(pr[0][0], pr[0][1]);
+      for (let i = 1; i < 4; i++) ctx.lineTo(pr[i][0], pr[i][1]);
+      ctx.strokeStyle = col; ctx.lineWidth = wd; ctx.stroke();
+    }
+  }
+
+  const KEEPER_Z = GOAL_Z - 0.4;
+  function drawKeeper() {
+    if (KEEPER_Z - cam.z < NEAR) return;
+    const kx = keeper.t >= 0 ? keeper.x : keeper.sway;
+    const p = P(kx, 0.95 + keeper.y, KEEPER_Z), s = p[2];
+    ctx.save(); ctx.translate(p[0], p[1]); ctx.rotate(keeper.rot); ctx.scale(s, s);
+    ctx.lineWidth = 0.045; ctx.strokeStyle = C.ink; ctx.lineJoin = 'round';
+    const box = (x, y, w, h, c) => { ctx.fillStyle = c; ctx.fillRect(x, y, w, h); ctx.strokeRect(x, y, w, h); };
+    const up = keeper.t >= 0 ? 0.55 : 0;
+    box(-0.24, 0.05, 0.18, 0.88, C.ink); box(0.06, 0.05, 0.18, 0.88, C.ink);   // legs
+    box(-0.26, -0.15, 0.52, 0.3, C.ink);                                      // shorts
+    ctx.save(); ctx.translate(-0.28, -0.62); ctx.rotate(-0.9 - up); box(-0.6, -0.08, 0.6, 0.17, C.red); box(-0.74, -0.11, 0.16, 0.23, C.yellow); ctx.restore();
+    ctx.save(); ctx.translate(0.28, -0.62); ctx.rotate(0.9 + up); box(0, -0.08, 0.6, 0.17, C.red); box(0.58, -0.11, 0.16, 0.23, C.yellow); ctx.restore();
+    box(-0.3, -0.72, 0.6, 0.6, C.red);                                        // shirt
+    ctx.fillStyle = C.white; ctx.font = '900 0.3px Rubik, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText('1', 0, -0.42);
+    ctx.beginPath(); ctx.arc(0, -0.9, 0.15, 0, 6.283); ctx.fillStyle = '#d9a06b'; ctx.fill(); ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawBall() {
+    if (ball.z - cam.z < NEAR) return;
+    const sp = P(ball.x, 0, ball.z), sr = BALL_R * sp[2];
+    ctx.fillStyle = `rgba(0,0,0,${Math.max(0, .35 - ball.y * .12)})`;
+    ctx.beginPath(); ctx.ellipse(sp[0], sp[1], sr * 1.2, sr * .35, 0, 0, 6.283); ctx.fill();
+    const p = P(ball.x, ball.y, ball.z), r = BALL_R * p[2];
+    ctx.save(); ctx.translate(p[0], p[1]);
+    ctx.beginPath(); ctx.arc(0, 0, r, 0, 6.283); ctx.fillStyle = C.white; ctx.fill();
+    ctx.save(); ctx.clip();
+    ctx.rotate(ball.spin * 0.6);
+    const o = Math.sin(ball.spin) * r * 0.5;
+    ctx.fillStyle = C.ink;
+    const pent = (cx, cy, pr) => { ctx.beginPath(); for (let i = 0; i < 5; i++) { const a = i * 1.2566 - 1.5708; ctx.lineTo(cx + Math.cos(a) * pr, cy + Math.sin(a) * pr); } ctx.fill(); };
+    pent(o * .4, 0, r * .34);
+    for (let i = 0; i < 5; i++) { const a = i * 1.2566 + .63; pent(Math.cos(a) * r * .92 + o * .2, Math.sin(a) * r * .92, r * .3); }
+    ctx.restore();
+    ctx.fillStyle = 'rgba(0,0,0,.16)'; // fixed shading, doesn't spin
+    ctx.beginPath(); ctx.arc(0, 0, r, 0, 6.283); ctx.arc(-r * .18, -r * .18, r * .9, 0, 6.283, true); ctx.fill('evenodd');
+    ctx.beginPath(); ctx.arc(0, 0, r, 0, 6.283); ctx.lineWidth = Math.max(1.5, r * .08); ctx.strokeStyle = C.ink; ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawAim() {
+    if (!hover || state !== 'ready') return;
+    const p = P(hover.x, hover.y, GOAL_Z), r = 0.28 * p[2];
+    ctx.lineWidth = 5; ctx.strokeStyle = C.ink;
+    ctx.beginPath(); ctx.arc(p[0], p[1], r, 0, 6.283); ctx.stroke();
+    ctx.lineWidth = 2.5; ctx.strokeStyle = C.yellow;
+    ctx.beginPath(); ctx.arc(p[0], p[1], r, 0, 6.283); ctx.stroke();
+    ctx.fillStyle = C.yellow; ctx.strokeStyle = C.ink; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.arc(p[0], p[1], 3, 0, 6.283); ctx.fill(); ctx.stroke();
+  }
+
+  function draw() {
+    ctx.fillStyle = C.paper; ctx.fillRect(0, 0, W, H);
+    stand(); scoreboard(); pitch(); boards();
+    goalNet();
+    if (ball.z > KEEPER_Z) { drawBall(); drawKeeper(); } else drawKeeper();
+    posts();
+    if (ball.z <= KEEPER_Z) drawBall();
+    drawAim();
+  }
+
+  // ---------- loop ----------
+  let last = performance.now();
+  function frame(now) {
+    const dt = Math.min(0.05, (now - last) / 1000); last = now;
+    if (state !== 'done') { update(dt); draw(); }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
 </body>
 </html>
