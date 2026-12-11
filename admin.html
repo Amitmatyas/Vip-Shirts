@@ -1915,15 +1915,10 @@ return product.price;
 // IMAGE UPLOAD
 // ============================================
 async function uploadImageToImgBB(file) {
-    const formData = new FormData();
-    formData.append('image', file);
     try {
-        const response = await fetch(window.VIPDB_URL + "/api/upload", { method: 'POST', body: formData });
-        const data = await response.json();
-        if (data.success) return data.data.url;
-        else throw new Error('Upload failed');
+        return await firebase.uploadImage(file); // sends the admin login token (js/vipdb.js)
     } catch (error) {
-        console.error('ImgBB upload error:', error);
+        console.error('Image upload error:', error);
         throw error;
     }
 }
